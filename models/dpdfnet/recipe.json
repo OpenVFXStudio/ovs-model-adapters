@@ -63,7 +63,7 @@
   "builds": {
     "nvidia": {
       "state": "tried",
-      "limits": "Runs on the processor: a card brings it nothing. Under strong noise the voice gets up to 1 dB quieter and its high notes up to 3 dB. A very deep voice (under about 100 Hz) can come out thinner.",
+      "limits": "Runs on the processor: a card brings it nothing. In one of our 30 test sounds (a strong fan) the voice came out 1.03 dB quieter, just over our limit of 1 dB; under strong noise its high notes get up to 3 dB quieter. Judged by measuring only, nobody has listened yet. A very deep voice (under about 100 Hz) can come out thinner.",
       "tried": [
         {
           "date": "2026-12-23",
@@ -89,7 +89,7 @@
           "note": "The same 30 sounds as Voice Isolator's: 9 to 23 dB nearer to the clean speech, the voice within 1.1 dB, noise in the pauses 36 dB down or more. 0.5 GB of memory."
         }
       ],
-      "limits": "Under strong noise the voice gets up to 1 dB quieter and its high notes up to 3 dB. A very deep voice (under about 100 Hz) can come out thinner."
+      "limits": "In one of our 30 test sounds (a strong fan) the voice came out 1.03 dB quieter, just over our limit of 1 dB; under strong noise its high notes get up to 3 dB quieter. Judged by measuring only, nobody has listened yet. A very deep voice (under about 100 Hz) can come out thinner."
     },
     "mac": {
       "state": "not-tried"

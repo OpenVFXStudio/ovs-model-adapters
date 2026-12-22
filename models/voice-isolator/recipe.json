@@ -63,7 +63,7 @@
   "builds": {
     "nvidia": {
       "state": "tried",
-      "limits": "Up to 3.6 GB of the card's memory. A stereo sound takes twice as long.",
+      "limits": "Up to 3.6 GB of the card's memory. A stereo sound takes twice as long. Judged by measuring only, nobody has listened yet.",
       "tried": [
         {
           "date": "2026-12-23",
