@@ -15,7 +15,7 @@ In Open VFX Studio, open the model library, pick it and press **Install**. Or gi
 
 | Graphics card | State | |
 | --- | --- | --- |
-| NVIDIA | Not tried yet | Memory not measured yet.<br>4 GB of graphics memory. |
+| NVIDIA | Tried | 60 s of speech, two channels alike, 7.5 s (2026-12-23, RTX 5090, Windows, driver 621.24). 30 sounds, English and Korean voices made by computers, clean and with a fan, street noise and key clicks: 11 to 24 dB nearer to the clean speech, the voice within 0.2 dB, noise in the pauses 36 dB down or more.<br>Up to 3.6 GB of the card's memory. A stereo sound takes twice as long.<br>4 GB of graphics memory. |
 | AMD | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Intel | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Mac | Not tried yet | Runs on the processor, not on Apple's graphics.<br>4 GB of memory. |
@@ -25,7 +25,7 @@ In Open VFX Studio, open the model library, pick it and press **Install**. Or gi
 
 ## Good to know
 
-Inworld Voice Isolator v1.5 (Inworld AI, 2026-12-22, Apache-2.0), its speech network only (64.0M of 130.9M parameters). OVS runs it from Remove noise in the Sound tab and from remove_noise; there is nothing else to set. 'everyone' is the makers' policy 'both', 'main voice' their 'foreground': when two people speak at once the louder one stays, one a few dB quieter goes, two about as loud usually both stay (model card). It works in windows of 8 s that share 2 s, on one channel: a stereo sound takes twice as long, left and right each by itself. It rebuilds nothing the recording lost, such as missing high notes, and the room's reverberation stays. Not for songs: singing and the music go through another part of these weights that this adapter leaves out. The makers' figures come from their own test set, which is not public; how it does on Korean speech is not known yet. Sources: https://huggingface.co/inworld/voice-isolator-v1.5 , https://github.com/inworld-ai/voice-isolator
+Inworld Voice Isolator v1.5 (Inworld AI, 2026-12-22, Apache-2.0), its speech network only (64.0M of 130.9M parameters). OVS runs it from Remove noise in the Sound tab and from remove_noise; there is nothing else to set. 'everyone' is the makers' policy 'both', 'main voice' their 'foreground': when two people speak at once the louder one stays, one a few dB quieter goes, two about as loud usually both stay (model card). It works in windows of 8 s that share 2 s, on one channel: a stereo sound takes twice as long, left and right each by itself. It rebuilds nothing the recording lost, such as missing high notes, and the room's reverberation stays. Not for songs: singing and the music go through another part of these weights that this adapter leaves out. The makers' figures come from their own test set, which is not public; measured by us on 30 sounds, it does as well on Korean speech as on English (the voices were made by computers). Sources: https://huggingface.co/inworld/voice-isolator-v1.5 , https://github.com/inworld-ai/voice-isolator
 
 ## What is downloaded
 

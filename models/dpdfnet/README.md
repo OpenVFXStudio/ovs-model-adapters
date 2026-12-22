@@ -15,17 +15,17 @@ In Open VFX Studio, open the model library, pick it and press **Install**. Or gi
 
 | Graphics card | State | |
 | --- | --- | --- |
-| NVIDIA | Not tried yet | Runs on the processor: a card brings it nothing.<br>0 GB of graphics memory. |
+| NVIDIA | Tried | 60 s of speech, two channels alike, 16.4 s (2026-12-23, RTX 5090 (not used), Windows, driver 621.24). The same 30 sounds as Voice Isolator's: 9 to 23 dB nearer to the clean speech, the voice within 1.1 dB, noise in the pauses 36 dB down or more. 0.5 GB of memory.<br>Runs on the processor: a card brings it nothing. Under strong noise the voice gets up to 1 dB quieter and its high notes up to 3 dB. A very deep voice (under about 100 Hz) can come out thinner.<br>0 GB of graphics memory. |
 | AMD | Without the card | This model has no part for a graphics card; it runs on the processor. |
 | Intel | Without the card | This model has no part for a graphics card; it runs on the processor. |
 | Mac | Not tried yet | 0 GB of memory. |
-| No card | Not tried yet | 0 GB of memory. |
+| No card | Tried | 60 s of speech, two channels alike, 16.4 s (2026-12-23, AMD Ryzen 7 9800X3D 8-Core Processor, one core, Windows, driver none). The same 30 sounds as Voice Isolator's: 9 to 23 dB nearer to the clean speech, the voice within 1.1 dB, noise in the pauses 36 dB down or more. 0.5 GB of memory.<br>Under strong noise the voice gets up to 1 dB quieter and its high notes up to 3 dB. A very deep voice (under about 100 Hz) can come out thinner.<br>0 GB of memory. |
 
 *Not tried yet*: it is made for that card, and nobody has written down a run there. OVS says so and asks before it installs. Removing a model takes its files with it.
 
 ## Good to know
 
-DPDFNet (Ceva, 2025-12, Apache-2.0), the 48 kHz model with 8 blocks (3.6M parameters), run as ONNX on the processor as the makers recommend. OVS runs it from Remove noise in the Sound tab and from remove_noise; there is nothing else to set. Made for noise around speech: it does not take other people's voices out, so it cannot keep the main voice alone, and it is no tool for songs. It hears only what came before (made for live calls), so expect less than from a big model that hears what follows as well. One channel at a time: a stereo sound takes twice as long. How it does on Korean speech is not known yet. Sources: https://huggingface.co/Ceva-IP/DPDFNet , https://github.com/ceva-ip/DPDFNet , https://arxiv.org/abs/2512.16420
+DPDFNet (Ceva, 2025-12, Apache-2.0), the 48 kHz model with 8 blocks (3.6M parameters), run as ONNX on the processor as the makers recommend. OVS runs it from Remove noise in the Sound tab and from remove_noise; there is nothing else to set. Made for noise around speech: it does not take other people's voices out, so it cannot keep the main voice alone, and it is no tool for songs. It hears only what came before (made for live calls), so expect less than from a big model that hears what follows as well. One channel at a time: a stereo sound takes twice as long. Measured by us on 30 sounds, it does as well on Korean speech as on English (the voices were made by computers). It makes what lies under about 100 Hz quieter, so a very deep voice can come out thinner. Sources: https://huggingface.co/Ceva-IP/DPDFNet , https://github.com/ceva-ip/DPDFNet , https://arxiv.org/abs/2512.16420
 
 ## What is downloaded
 

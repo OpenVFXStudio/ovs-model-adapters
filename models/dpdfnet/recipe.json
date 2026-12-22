@@ -12,7 +12,7 @@
   "needsOvs": "0.2.0",
   "summary": "Takes noise out of speech on the processor. Very small, so it suits a PC without a graphics card. Keeps everyone who talks.",
   "summaryKo": "말소리에서 잡음을 지워요. 아주 작아서 그래픽카드가 없는 PC에 맞아요. 말하는 사람은 모두 남겨요.",
-  "guide": "DPDFNet (Ceva, 2025-12, Apache-2.0), the 48 kHz model with 8 blocks (3.6M parameters), run as ONNX on the processor as the makers recommend. OVS runs it from Remove noise in the Sound tab and from remove_noise; there is nothing else to set. Made for noise around speech: it does not take other people's voices out, so it cannot keep the main voice alone, and it is no tool for songs. It hears only what came before (made for live calls), so expect less than from a big model that hears what follows as well. One channel at a time: a stereo sound takes twice as long. How it does on Korean speech is not known yet. Sources: https://huggingface.co/Ceva-IP/DPDFNet , https://github.com/ceva-ip/DPDFNet , https://arxiv.org/abs/2512.16420",
+  "guide": "DPDFNet (Ceva, 2025-12, Apache-2.0), the 48 kHz model with 8 blocks (3.6M parameters), run as ONNX on the processor as the makers recommend. OVS runs it from Remove noise in the Sound tab and from remove_noise; there is nothing else to set. Made for noise around speech: it does not take other people's voices out, so it cannot keep the main voice alone, and it is no tool for songs. It hears only what came before (made for live calls), so expect less than from a big model that hears what follows as well. One channel at a time: a stereo sound takes twice as long. Measured by us on 30 sounds, it does as well on Korean speech as on English (the voices were made by computers). It makes what lies under about 100 Hz quieter, so a very deep voice can come out thinner. Sources: https://huggingface.co/Ceva-IP/DPDFNet , https://github.com/ceva-ip/DPDFNet , https://arxiv.org/abs/2512.16420",
   "license": "Apache-2.0",
   "commercial": true,
   "reviewed": true,
@@ -62,11 +62,34 @@
   "output": "audio",
   "builds": {
     "nvidia": {
-      "state": "not-tried",
-      "limits": "Runs on the processor: a card brings it nothing."
+      "state": "tried",
+      "limits": "Runs on the processor: a card brings it nothing. Under strong noise the voice gets up to 1 dB quieter and its high notes up to 3 dB. A very deep voice (under about 100 Hz) can come out thinner.",
+      "tried": [
+        {
+          "date": "2026-12-23",
+          "system": "windows",
+          "card": "RTX 5090 (not used)",
+          "driver": "621.24",
+          "work": "60 s of speech, two channels alike",
+          "seconds": 16.4,
+          "note": "The same 30 sounds as Voice Isolator's: 9 to 23 dB nearer to the clean speech, the voice within 1.1 dB, noise in the pauses 36 dB down or more. 0.5 GB of memory."
+        }
+      ]
     },
     "cpu": {
-      "state": "not-tried"
+      "state": "tried",
+      "tried": [
+        {
+          "date": "2026-12-23",
+          "system": "windows",
+          "card": "AMD Ryzen 7 9800X3D 8-Core Processor, one core",
+          "driver": "none",
+          "work": "60 s of speech, two channels alike",
+          "seconds": 16.4,
+          "note": "The same 30 sounds as Voice Isolator's: 9 to 23 dB nearer to the clean speech, the voice within 1.1 dB, noise in the pauses 36 dB down or more. 0.5 GB of memory."
+        }
+      ],
+      "limits": "Under strong noise the voice gets up to 1 dB quieter and its high notes up to 3 dB. A very deep voice (under about 100 Hz) can come out thinner."
     },
     "mac": {
       "state": "not-tried"
