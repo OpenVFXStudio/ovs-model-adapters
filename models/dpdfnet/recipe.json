@@ -1,0 +1,83 @@
+{
+  "id": "dpdfnet",
+  "name": "DPDFNet-8 48 kHz",
+  "kind": "audio",
+  "capabilities": [
+    "clean-sound"
+  ],
+  "job": {
+    "id": "clean-sound",
+    "contract": 1
+  },
+  "needsOvs": "0.2.0",
+  "summary": "Takes noise out of speech on the processor. Very small, so it suits a PC without a graphics card. Keeps everyone who talks.",
+  "summaryKo": "말소리에서 잡음을 지워요. 아주 작아서 그래픽카드가 없는 PC에 맞아요. 말하는 사람은 모두 남겨요.",
+  "guide": "DPDFNet (Ceva, 2025-12, Apache-2.0), the 48 kHz model with 8 blocks (3.6M parameters), run as ONNX on the processor as the makers recommend. OVS runs it from Remove noise in the Sound tab and from remove_noise; there is nothing else to set. Made for noise around speech: it does not take other people's voices out, so it cannot keep the main voice alone, and it is no tool for songs. It hears only what came before (made for live calls), so expect less than from a big model that hears what follows as well. One channel at a time: a stereo sound takes twice as long. How it does on Korean speech is not known yet. Sources: https://huggingface.co/Ceva-IP/DPDFNet , https://github.com/ceva-ip/DPDFNet , https://arxiv.org/abs/2512.16420",
+  "license": "Apache-2.0",
+  "commercial": true,
+  "reviewed": true,
+  "vramGb": 0,
+  "diskGb": 0.02,
+  "platforms": {},
+  "python": {
+    "torch": false,
+    "packages": [
+      "numpy==2.5.5",
+      "onnxruntime==1.32.0"
+    ],
+    "lock": "lock.txt"
+  },
+  "files": [
+    {
+      "repo": "Ceva-IP/DPDFNet",
+      "revision": "dd6818d00f50c836fed43a6243ebe49116de5964",
+      "allow": [
+        "onnx/dpdfnet8_48khz_hr.onnx"
+      ],
+      "sha256": {
+        "onnx/dpdfnet8_48khz_hr.onnx": "7b3afbb260a08fe9af3d16e3bda992971be1e7e951d1dee7c2d235f5c43f5631"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "audio",
+      "type": "asset",
+      "label": "Sound",
+      "required": true,
+      "accepts": [
+        "audio"
+      ]
+    },
+    {
+      "id": "keep",
+      "type": "choice",
+      "label": "Keep",
+      "options": [
+        "everyone"
+      ],
+      "default": "everyone"
+    }
+  ],
+  "output": "audio",
+  "builds": {
+    "nvidia": {
+      "state": "not-tried",
+      "limits": "Runs on the processor: a card brings it nothing."
+    },
+    "cpu": {
+      "state": "not-tried"
+    },
+    "mac": {
+      "state": "not-tried"
+    },
+    "amd": {
+      "state": "does-not-run",
+      "why": "This model has no part for a graphics card; it runs on the processor."
+    },
+    "intel": {
+      "state": "does-not-run",
+      "why": "This model has no part for a graphics card; it runs on the processor."
+    }
+  }
+}
