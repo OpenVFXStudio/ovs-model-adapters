@@ -15,7 +15,7 @@ In Open VFX Studio, open the model library, pick it and press **Install**. Or gi
 
 | Graphics card | State | |
 | --- | --- | --- |
-| NVIDIA | Not tried yet | 6 GB of graphics memory. |
+| NVIDIA | Tried | 32 frames of 320x240 at side 768, 9 points, 4.6 s (2026-12-23, RTX 5090, Windows, driver 621.24). Middle distance 0.1 px, 95 % within 0.24 px; 10 of 51 covered places called seen. 6.0 GB of the card's memory.<br>Says of about one covered point in five that it is seen.<br>7 GB of graphics memory. |
 | AMD | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Intel | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Mac | Not tried yet | 6 GB of memory. |

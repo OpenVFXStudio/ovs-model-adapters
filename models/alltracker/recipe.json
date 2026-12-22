@@ -60,7 +60,20 @@
   "output": "points",
   "builds": {
     "nvidia": {
-      "state": "not-tried"
+      "state": "tried",
+      "tried": [
+        {
+          "date": "2026-12-23",
+          "system": "windows",
+          "card": "RTX 5090",
+          "driver": "621.24",
+          "work": "32 frames of 320x240 at side 768, 9 points",
+          "seconds": 4.6,
+          "note": "Middle distance 0.1 px, 95 % within 0.24 px; 10 of 51 covered places called seen. 6.0 GB of the card's memory."
+        }
+      ],
+      "limits": "Says of about one covered point in five that it is seen.",
+      "vramGb": 7
     },
     "cpu": {
       "state": "not-tried",

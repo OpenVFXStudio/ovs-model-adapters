@@ -20,7 +20,7 @@ small connection between OVS and a model. The model itself comes from the people
 | --- | --- | :-: | :-: | :-: | :-: | :-: | --- |
 | Clean up sound | [DPDFNet-8 48 kHz](models/dpdfnet/README.md)<br><sub>Takes noise out of speech on the processor.</sub> | ○ | CPU | CPU | ○ | ○ | Apache-2.0 |
 | Clean up sound | [Voice Isolator v1.5](models/voice-isolator/README.md)<br><sub>Takes noise, music and other sounds out of speech and keeps the room it was said in.</sub> | ○ | CPU | CPU | ○ | ○ | Apache-2.0 |
-| Follow points | [AllTracker](models/alltracker/README.md)<br><sub>Follows points through a whole video, forwards and back from the frame they are on, and says when one is hidden.</sub> | ○ | CPU | CPU | ○ | ○ | MIT |
+| Follow points | [AllTracker](models/alltracker/README.md)<br><sub>Follows points through a whole video, forwards and back from the frame they are on, and says when one is hidden.</sub> | ✓ | CPU | CPU | ○ | ○ | MIT |
 | Cut out things | [SAM 2.1 (large)](models/sam2-hiera-large/README.md)<br><sub>Picks an object by a click and follows it. OVS has the connection; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
 | Remove the background | [BiRefNet](models/birefnet/README.md)<br><sub>Cuts out people and the main subject, hair included. OVS has the connection; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | MIT |
 | Find things by words | [Grounding DINO (tiny)](models/grounding-dino-tiny/README.md)<br><sub>Finds things by words, like "trash can". OVS has the connection; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |

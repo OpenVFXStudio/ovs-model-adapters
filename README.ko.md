@@ -20,7 +20,7 @@
 | --- | --- | :-: | :-: | :-: | :-: | :-: | --- |
 | 소리 깨끗하게 | [DPDFNet-8 48 kHz](models/dpdfnet/README.md)<br><sub>말소리에서 잡음을 지워요.</sub> | ○ | CPU | CPU | ○ | ○ | Apache-2.0 |
 | 소리 깨끗하게 | [Voice Isolator v1.5](models/voice-isolator/README.md)<br><sub>말소리에서 잡음과 음악 같은 다른 소리를 지우고, 말한 곳의 울림은 그대로 둬요.</sub> | ○ | CPU | CPU | ○ | ○ | Apache-2.0 |
-| 점 따라가기 | [AllTracker](models/alltracker/README.md)<br><sub>영상 속 점들이 앞뒤로 어디에 있는지 끝까지 따라가고, 가려진 때도 알려 줘요.</sub> | ○ | CPU | CPU | ○ | ○ | MIT |
+| 점 따라가기 | [AllTracker](models/alltracker/README.md)<br><sub>영상 속 점들이 앞뒤로 어디에 있는지 끝까지 따라가고, 가려진 때도 알려 줘요.</sub> | ✓ | CPU | CPU | ○ | ○ | MIT |
 | 물체 오려내기 | [SAM 2.1 (large)](models/sam2-hiera-large/README.md)<br><sub>클릭한 물체를 골라 클립 내내 따라가요. 연결부만 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
 | 배경 지우기 | [BiRefNet](models/birefnet/README.md)<br><sub>사람과 주인공을 머리카락까지 오려내요. 연결부만 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ✓ | CPU | CPU | ○ | ✓ | MIT |
 | 말로 물체 찾기 | [Grounding DINO (tiny)](models/grounding-dino-tiny/README.md)<br><sub>"쓰레기통"처럼 말로 물체를 찾아요. 연결부만 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
