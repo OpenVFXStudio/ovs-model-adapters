@@ -1,0 +1,84 @@
+{
+  "id": "alltracker",
+  "name": "AllTracker",
+  "kind": "points",
+  "capabilities": [
+    "track-points"
+  ],
+  "summary": "Follows points through a whole video, forwards and back from the frame they are on, and says when one is hidden.",
+  "summaryKo": "영상 속 점들이 앞뒤로 어디에 있는지 끝까지 따라가고, 가려진 때도 알려 줘요.",
+  "guide": "Made for OVS's Follow object (track_object), which gives it the points and reads the answer; it makes no media by itself. It follows every point of the picture in windows of 16 frames and refines them 4 times, as its makers' own example does, at 768 pixels on the longer side (512 in the processor build). A point counts as seen when what the model says of \"visible\" times \"sure\" is 0.6 or more, the makers' own measure. Weak at: things without pattern, very fast motion blur, and something hidden for more than about a window of frames, after which it may hold on to a neighbour. Sources: https://github.com/aharley/alltracker and https://arxiv.org/abs/2506.07310",
+  "license": "mit",
+  "commercial": true,
+  "vramGb": 6,
+  "diskGb": 0.066,
+  "platforms": {},
+  "needsOvs": "0.2.0",
+  "job": {
+    "id": "track-points",
+    "contract": 1
+  },
+  "python": {
+    "torch": true,
+    "packages": []
+  },
+  "files": [
+    {
+      "repo": "aharley/alltracker",
+      "revision": "c8ba31225828cab9ec512d0627f0f826e641a877",
+      "allow": [
+        "alltracker.pth"
+      ],
+      "sha256": {
+        "alltracker.pth": "ffd9ebcfb6d206d594b646999a150540f92c049cf9b2bf940facf7123f62aa1d"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "video",
+      "type": "asset",
+      "label": "Video",
+      "required": true,
+      "accepts": [
+        "video"
+      ]
+    },
+    {
+      "id": "points",
+      "type": "text",
+      "label": "Points on that frame, as JSON [[x, y], ...] in the video's pixels",
+      "required": true
+    },
+    {
+      "id": "atFrame",
+      "type": "integer",
+      "label": "The frame the points are on, from 0",
+      "required": true
+    }
+  ],
+  "output": "points",
+  "builds": {
+    "nvidia": {
+      "state": "not-tried"
+    },
+    "cpu": {
+      "state": "not-tried",
+      "settings": {
+        "side": 512
+      },
+      "limits": "Slow: for short pieces. Works at 512 pixels on the longer side instead of 768."
+    },
+    "mac": {
+      "state": "not-tried"
+    },
+    "amd": {
+      "state": "does-not-run",
+      "why": "OVS has no PyTorch for this card yet; the model runs on the processor."
+    },
+    "intel": {
+      "state": "does-not-run",
+      "why": "OVS has no PyTorch for this card yet; the model runs on the processor."
+    }
+  }
+}
