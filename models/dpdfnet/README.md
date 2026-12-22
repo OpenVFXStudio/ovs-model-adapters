@@ -1,0 +1,34 @@
+<!-- Made from the entries by scripts/collection.mjs in OpenVFXStudio/Open-VFX-Studio. Change recipe.json, not this page. -->
+# DPDFNet-8 48 kHz
+
+Takes noise out of speech on the processor. Very small, so it suits a PC without a graphics card. Keeps everyone who talks.
+
+**Licence of the model:** Apache-2.0 · **Download:** about 20 MB
+
+## Use it
+
+In Open VFX Studio, open the model library, pick it and press **Install**. Or give your agent this sentence:
+
+> In Open VFX Studio, install the model DPDFNet-8 48 kHz (`ovs.dpdfnet`) from the model library, then remove the noise from the clip I have selected.
+
+## On your PC
+
+| Graphics card | State | |
+| --- | --- | --- |
+| NVIDIA | Not tried yet | Runs on the processor: a card brings it nothing.<br>0 GB of graphics memory. |
+| AMD | Without the card | This model has no part for a graphics card; it runs on the processor. |
+| Intel | Without the card | This model has no part for a graphics card; it runs on the processor. |
+| Mac | Not tried yet | 0 GB of memory. |
+| No card | Not tried yet | 0 GB of memory. |
+
+*Not tried yet*: it is made for that card, and nobody has written down a run there. OVS says so and asks before it installs. Removing a model takes its files with it.
+
+## Good to know
+
+DPDFNet (Ceva, 2025-12, Apache-2.0), the 48 kHz model with 8 blocks (3.6M parameters), run as ONNX on the processor as the makers recommend. OVS runs it from Remove noise in the Sound tab and from remove_noise; there is nothing else to set. Made for noise around speech: it does not take other people's voices out, so it cannot keep the main voice alone, and it is no tool for songs. It hears only what came before (made for live calls), so expect less than from a big model that hears what follows as well. One channel at a time: a stereo sound takes twice as long. How it does on Korean speech is not known yet. Sources: https://huggingface.co/Ceva-IP/DPDFNet , https://github.com/ceva-ip/DPDFNet , https://arxiv.org/abs/2512.16420
+
+## What is downloaded
+
+- [Ceva-IP/DPDFNet](https://huggingface.co/Ceva-IP/DPDFNet/tree/dd6818d00f50c836fed43a6243ebe49116de5964) at `dd6818d00f50`: onnx/dpdfnet8_48khz_hr.onnx
+
+Each file's SHA-256 is in [recipe.json](recipe.json). Needs Open VFX Studio 0.2.0 or newer.

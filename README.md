@@ -18,6 +18,8 @@ small connection between OVS and a model. The model itself comes from the people
 
 | For | Model | NVIDIA | AMD | Intel | Mac | No card | Licence |
 | --- | --- | :-: | :-: | :-: | :-: | :-: | --- |
+| Clean up sound | [DPDFNet-8 48 kHz](models/dpdfnet/README.md)<br><sub>Takes noise out of speech on the processor.</sub> | ○ | CPU | CPU | ○ | ○ | Apache-2.0 |
+| Clean up sound | [Voice Isolator v1.5](models/voice-isolator/README.md)<br><sub>Takes noise, music and other sounds out of speech and keeps the room it was said in.</sub> | ○ | CPU | CPU | ○ | ○ | Apache-2.0 |
 | Follow points | [AllTracker](models/alltracker/README.md)<br><sub>Follows points through a whole video, forwards and back from the frame they are on, and says when one is hidden.</sub> | ○ | CPU | CPU | ○ | ○ | MIT |
 | Cut out things | [SAM 2.1 (large)](models/sam2-hiera-large/README.md)<br><sub>Picks an object by a click and follows it. Comes with OVS.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
 | Remove the background | [BiRefNet](models/birefnet/README.md)<br><sub>Cuts out people and the main subject, hair included. Comes with OVS.</sub> | ✓ | CPU | CPU | ○ | ✓ | MIT |
