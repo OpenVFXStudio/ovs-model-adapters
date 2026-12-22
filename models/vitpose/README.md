@@ -7,7 +7,7 @@ Finds people and their body joints. 17 points, to guide a ControlNet with their 
 
 ## Use it
 
-It comes with Open VFX Studio: open the model library and press **Install**. Or give your agent this sentence:
+OVS has the connection already; the model is downloaded when you install it. In Open VFX Studio, open the model library and press **Install**. Or give your agent this sentence:
 
 > In Open VFX Studio, install the model ViTPose (body pose) (`vitpose`) from the model library, then find the pose of the person in my clip.
 

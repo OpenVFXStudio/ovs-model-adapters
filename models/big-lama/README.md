@@ -7,7 +7,7 @@ Paints an object out of a video. Frame by frame: busy backgrounds may flicker. W
 
 ## Use it
 
-It comes with Open VFX Studio: open the model library and press **Install**. Or give your agent this sentence:
+OVS has the connection already; the model is downloaded when you install it. In Open VFX Studio, open the model library and press **Install**. Or give your agent this sentence:
 
 > In Open VFX Studio, install the model LaMa (big) (`big-lama`) from the model library, then remove the thing I point at from my video.
 

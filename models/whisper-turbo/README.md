@@ -7,7 +7,7 @@ Captions from speech, timed to each word. About 100 languages, Korean and Englis
 
 ## Use it
 
-It comes with Open VFX Studio: open the model library and press **Install**. Or give your agent this sentence:
+OVS has the connection already; the model is downloaded when you install it. In Open VFX Studio, open the model library and press **Install**. Or give your agent this sentence:
 
 > In Open VFX Studio, install the model Whisper large-v3 turbo (`whisper-turbo`) from the model library, then make captions for my video.
 
