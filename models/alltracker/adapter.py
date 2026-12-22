@@ -28,6 +28,9 @@ ITERS = 4
 SEEN = 0.6
 #: The longer side the network works at. The makers' own tests use 512 to 1024.
 SIDE = 768
+#: The most it takes of side times side, as in a 4:3 picture: the likeness maps grow with the square of the area (measured
+#: on the card: 6 GB for 4:3, 3.7 GB for 16:9, and 10.5 GB for a square one without this).
+AREA = 0.7
 
 
 class Permute(nn.Module):
@@ -361,7 +364,8 @@ def generate(inputs, out, report):
     first = int(inputs["atFrame"])
     own = settings()
     w, h = video_size(path)
-    scale = int(own.get("side", SIDE)) / max(w, h)
+    side = int(own.get("side", SIDE))
+    scale = min(side / max(w, h), side * (AREA / (w * h)) ** 0.5)
     size = tuple(max(8, round(v * scale / 8) * 8) for v in (w, h))
     # A pixel's middle lies at a whole number for the network, half a pixel in from the edge for OVS.
     by = torch.tensor([size[0] / w, size[1] / h])
