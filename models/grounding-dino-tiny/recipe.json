@@ -1,0 +1,121 @@
+{
+  "id": "grounding-dino-tiny",
+  "name": "Grounding DINO (tiny)",
+  "kind": "objects",
+  "capabilities": [
+    "detect"
+  ],
+  "summary": "Finds things by words, like \"trash can\". Gives their boxes, so a click is not needed to pick them.",
+  "summaryKo": "\"쓰레기통\"처럼 말로 물체를 찾아요. 찾은 위치를 상자로 알려줘서 클릭하지 않아도 골라져요.",
+  "guide": "Query: short English noun phrases for what to find (\"man in a red shirt\", \"trash can\"); several things separated by periods. The card says queries must be lowercase and end with a period: OVS does that for you. It returns boxes with scores; give a box to make_mask (SAM 2.1) for the exact shape. Source: https://huggingface.co/IDEA-Research/grounding-dino-tiny",
+  "license": "Apache-2.0",
+  "commercial": true,
+  "reviewed": true,
+  "vramGb": 2,
+  "diskGb": 0.7,
+  "python": {
+    "torch": true,
+    "packages": [
+      "transformers>=5",
+      "accelerate>=1.16",
+      "pillow",
+      "numpy"
+    ]
+  },
+  "files": [
+    {
+      "repo": "IDEA-Research/grounding-dino-tiny",
+      "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+      "allow": [
+        "added_tokens.json",
+        "config.json",
+        "model.safetensors",
+        "preprocessor_config.json",
+        "special_tokens_map.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.txt"
+      ],
+      "sha256": {
+        "added_tokens.json": "909e96cb32d92ce728a01bc99850cbba26196d74115c17ebeb019275412588f2",
+        "config.json": "eec82c5ab66e16df12a9a212e68ac011779927c2536cf9078658e35d85f0c67a",
+        "model.safetensors": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3",
+        "preprocessor_config.json": "8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60",
+        "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+        "tokenizer_config.json": "d40ab645b68211910b9170d22433d43186a6ec8ee6fd10ba170524b25bf4fb56",
+        "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "source",
+      "type": "asset",
+      "label": "Image or video",
+      "required": true,
+      "accepts": [
+        "image",
+        "video"
+      ]
+    },
+    {
+      "id": "query",
+      "type": "text",
+      "label": "What to find",
+      "required": true,
+      "hint": "English words, e.g. \"trash can\""
+    },
+    {
+      "id": "atSec",
+      "type": "number",
+      "label": "At (seconds)",
+      "min": 0,
+      "default": 0
+    }
+  ],
+  "output": "objects",
+  "runner": "detect",
+  "repo": "IDEA-Research/grounding-dino-tiny",
+  "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+  "shipped": true,
+  "needsOvs": "0.2.0",
+  "builds": {
+    "nvidia": {
+      "state": "tried",
+      "tried": [
+        {
+          "date": "2026-12-07",
+          "system": "windows",
+          "card": "RTX 5090",
+          "work": "Finding a thing in a video by words",
+          "note": "The driver and the time were not written down."
+        }
+      ]
+    },
+    "amd": {
+      "state": "does-not-run",
+      "why": "OVS has no PyTorch for this card yet; the model runs on the processor."
+    },
+    "intel": {
+      "state": "does-not-run",
+      "why": "OVS has no PyTorch for this card yet; the model runs on the processor."
+    },
+    "mac": {
+      "state": "not-tried"
+    },
+    "cpu": {
+      "state": "tried",
+      "tried": [
+        {
+          "date": "2026-12-16",
+          "system": "windows",
+          "card": "processor, with the graphics card hidden",
+          "work": "The short run OVS makes after installing it",
+          "note": "It took 2 to 20 seconds; the processor and the exact time were not written down."
+        }
+      ],
+      "limits": "Much slower than with a graphics card."
+    }
+  }
+}

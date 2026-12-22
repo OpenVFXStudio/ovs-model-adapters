@@ -1,0 +1,101 @@
+{
+  "id": "big-lama",
+  "name": "LaMa (big)",
+  "kind": "inpaint",
+  "capabilities": [
+    "inpaint"
+  ],
+  "summary": "Paints an object out of a video. Frame by frame: busy backgrounds may flicker. Weights: TorchScript port of advimman/lama.",
+  "summaryKo": "영상에서 물체를 지워요. 프레임마다 따로 칠해서 복잡한 배경은 깜빡일 수 있어요. 가중치: advimman/lama의 TorchScript 포트.",
+  "guide": "Give the clip and the mask of what to remove (make it with make_mask). It paints each frame on its own, so busy or moving backgrounds may flicker; it works best on small objects over plain backgrounds. Source: https://github.com/advimman/lama",
+  "license": "Apache-2.0",
+  "commercial": true,
+  "reviewed": true,
+  "vramGb": 2,
+  "diskGb": 0.2,
+  "python": {
+    "torch": true,
+    "packages": [
+      "pillow",
+      "numpy"
+    ]
+  },
+  "files": [
+    {
+      "repo": "JosephCatrambone/big-lama-torchscript",
+      "revision": "7dfbdc6dc27602d370909e8688f8f84404a1f995",
+      "allow": [
+        "lama.pt"
+      ],
+      "sha256": {
+        "lama.pt": "79ed9fa18680ca19a269eb88fc4f708fb6580197b2220a51d3e000eb0ffdf33b"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "source",
+      "type": "asset",
+      "label": "Image or video",
+      "required": true,
+      "accepts": [
+        "image",
+        "video"
+      ]
+    },
+    {
+      "id": "mask",
+      "type": "asset",
+      "label": "Mask",
+      "required": true,
+      "accepts": [
+        "image",
+        "video"
+      ]
+    }
+  ],
+  "output": "video",
+  "runner": "inpaint",
+  "repo": "JosephCatrambone/big-lama-torchscript",
+  "revision": "7dfbdc6dc27602d370909e8688f8f84404a1f995",
+  "shipped": true,
+  "needsOvs": "0.2.0",
+  "builds": {
+    "nvidia": {
+      "state": "tried",
+      "tried": [
+        {
+          "date": "2026-12-07",
+          "system": "windows",
+          "card": "RTX 5090",
+          "work": "Removing a thing from a video",
+          "note": "The driver and the time were not written down."
+        }
+      ]
+    },
+    "amd": {
+      "state": "does-not-run",
+      "why": "OVS has no PyTorch for this card yet; the model runs on the processor."
+    },
+    "intel": {
+      "state": "does-not-run",
+      "why": "OVS has no PyTorch for this card yet; the model runs on the processor."
+    },
+    "mac": {
+      "state": "not-tried"
+    },
+    "cpu": {
+      "state": "tried",
+      "tried": [
+        {
+          "date": "2026-12-16",
+          "system": "windows",
+          "card": "processor, with the graphics card hidden",
+          "work": "The short run OVS makes after installing it",
+          "note": "It took 2 to 20 seconds; the processor and the exact time were not written down."
+        }
+      ],
+      "limits": "Much slower than with a graphics card."
+    }
+  }
+}

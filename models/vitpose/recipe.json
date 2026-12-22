@@ -1,0 +1,110 @@
+{
+  "id": "vitpose",
+  "name": "ViTPose (body pose)",
+  "kind": "pose",
+  "capabilities": [
+    "pose"
+  ],
+  "summary": "Finds people and their body joints. 17 points, to guide a ControlNet with their pose.",
+  "summaryKo": "사람을 찾아 몸의 관절을 알려줘요. 17곳이고, ControlNet에 포즈를 알려줄 때 써요.",
+  "guide": "Input: an image or a video frame. It finds each person (RT-DETR) and then their body joints (ViTPose, COCO-17: nose, eyes, ears, shoulders, elbows, wrists, hips, knees, ankles). OVS adds the neck as the midpoint of the shoulders and draws the OpenPose-style picture a pose ControlNet expects; the joints stay as data so they can be moved. Body only: no hands or face. Python packages: transformers, accelerate, pillow, numpy and scipy (BSD-3-Clause), which transformers' ViTPose image processor needs. Sources: https://huggingface.co/usyd-community/vitpose-base-simple and https://huggingface.co/PekingU/rtdetr_r50vd",
+  "license": "Apache-2.0",
+  "commercial": true,
+  "reviewed": true,
+  "vramGb": 1,
+  "diskGb": 0.52,
+  "python": {
+    "torch": true,
+    "packages": [
+      "transformers>=5",
+      "accelerate>=1.16",
+      "pillow",
+      "numpy",
+      "scipy"
+    ]
+  },
+  "files": [
+    {
+      "repo": "usyd-community/vitpose-base-simple",
+      "revision": "a93ac0c67e0b7e2c55287d21d4c460c8f3c54d45",
+      "allow": [
+        "config.json",
+        "model.safetensors",
+        "preprocessor_config.json"
+      ],
+      "sha256": {
+        "config.json": "72fc2f0fc29eef43e87aa0ddd4c1269c5226ae157a99d0057019dd40129fed7c",
+        "model.safetensors": "85375373893ddd3641f3912821073e53f5435f9e966e1dca59d004454bfe4fdf",
+        "preprocessor_config.json": "9b11cadc98c30b968a70cc1658ce1fbd74b721b0f21402a2ff8bc1dc9d1474a0"
+      }
+    },
+    {
+      "repo": "PekingU/rtdetr_r50vd",
+      "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+      "allow": [
+        "config.json",
+        "model.safetensors",
+        "preprocessor_config.json"
+      ],
+      "sha256": {
+        "config.json": "2ed2a305c51eef46715eb755a02b2a266ecfb752936cc9574bb5714601c2742d",
+        "model.safetensors": "5263d5521eff3e356f6cd8a371fd5dfb891725beda5f713674f79669115cdc64",
+        "preprocessor_config.json": "ffb4b9461a1dad746be8f0f9c8330ed7743a1ba5fba4f75c232cd281b3d4c64a"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "source",
+      "type": "asset",
+      "label": "Image or video",
+      "required": true,
+      "accepts": [
+        "image",
+        "video"
+      ]
+    },
+    {
+      "id": "atSec",
+      "type": "number",
+      "label": "At (seconds)",
+      "min": 0,
+      "default": 0
+    }
+  ],
+  "output": "pose",
+  "runner": "pose",
+  "repo": "usyd-community/vitpose-base-simple",
+  "revision": "a93ac0c67e0b7e2c55287d21d4c460c8f3c54d45",
+  "shipped": true,
+  "needsOvs": "0.2.0",
+  "builds": {
+    "nvidia": {
+      "state": "not-tried"
+    },
+    "amd": {
+      "state": "does-not-run",
+      "why": "OVS has no PyTorch for this card yet; the model runs on the processor."
+    },
+    "intel": {
+      "state": "does-not-run",
+      "why": "OVS has no PyTorch for this card yet; the model runs on the processor."
+    },
+    "mac": {
+      "state": "not-tried"
+    },
+    "cpu": {
+      "state": "tried",
+      "tried": [
+        {
+          "date": "2026-12-16",
+          "system": "windows",
+          "card": "processor, with the graphics card hidden",
+          "work": "The short run OVS makes after installing it",
+          "note": "It took 2 to 20 seconds; the processor and the exact time were not written down."
+        }
+      ],
+      "limits": "Much slower than with a graphics card."
+    }
+  }
+}

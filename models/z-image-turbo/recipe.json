@@ -1,0 +1,100 @@
+{
+  "id": "z-image-turbo",
+  "name": "Z-Image Turbo",
+  "kind": "image",
+  "capabilities": [
+    "text-to-image"
+  ],
+  "summary": "Images in a few seconds, with readable lettering. Photoreal or illustrated; letters in English and Chinese.",
+  "summaryKo": "몇 초 만에 이미지를 만들고, 글자도 잘 써요. 사진 같은 그림과 일러스트, 영어와 중국어 글자에 강해요.",
+  "guide": "Prompt: one long, detailed description in natural sentences (subject, setting, lighting, style, composition), as the official example does, in English or Chinese. It renders English and Chinese lettering accurately, so write the exact words to show. Turbo runs without guidance (0, per the card), so a negative prompt has no effect: describe what you want instead. OVS uses the card's settings (9 steps = 8 denoising passes). Pick aspect 16:9, 9:16 or 1:1; keep the seed to change one thing at a time. Source: https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+  "family": "z-image-turbo",
+  "license": "Apache-2.0",
+  "commercial": true,
+  "reviewed": true,
+  "vramGb": 20,
+  "diskGb": 33,
+  "python": {
+    "torch": true,
+    "packages": [
+      "diffusers>=0.43",
+      "transformers>=5",
+      "accelerate>=1.16",
+      "sentencepiece",
+      "pillow",
+      "peft>=0.17"
+    ]
+  },
+  "files": [
+    {
+      "repo": "Tongyi-MAI/Z-Image-Turbo",
+      "allow": [
+        "model_index.json",
+        "scheduler/*",
+        "tokenizer/*",
+        "transformer/config.json"
+      ],
+      "revision": "f332072aa78be7aecdf3ee76d5c247082da564a6"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "prompt",
+      "type": "text",
+      "label": "Prompt",
+      "required": true,
+      "hint": "What the picture shows, in a sentence or two."
+    },
+    {
+      "id": "aspect",
+      "type": "choice",
+      "label": "Shape",
+      "options": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "default": "16:9"
+    },
+    {
+      "id": "seed",
+      "type": "integer",
+      "label": "Seed",
+      "min": 0,
+      "max": 2147483647,
+      "hint": "Same seed and prompt, same picture."
+    }
+  ],
+  "output": "image",
+  "shipped": true,
+  "needsOvs": "0.2.0",
+  "builds": {
+    "nvidia": {
+      "state": "tried",
+      "tried": [
+        {
+          "date": "2026-12-07",
+          "system": "windows",
+          "card": "RTX 5090",
+          "work": "A picture from words",
+          "note": "The driver and the time were not written down."
+        }
+      ]
+    },
+    "amd": {
+      "state": "does-not-run",
+      "why": "It needs an NVIDIA card."
+    },
+    "intel": {
+      "state": "does-not-run",
+      "why": "It needs an NVIDIA card."
+    },
+    "mac": {
+      "state": "not-tried"
+    },
+    "cpu": {
+      "state": "does-not-run",
+      "why": "It needs a graphics card."
+    }
+  }
+}

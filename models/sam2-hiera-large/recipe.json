@@ -1,0 +1,120 @@
+{
+  "id": "sam2-hiera-large",
+  "name": "SAM 2.1 (large)",
+  "kind": "mask",
+  "capabilities": [
+    "segment"
+  ],
+  "summary": "Picks an object by a click and follows it. A box works too. The mask is for cut-outs, titles behind people and object removal.",
+  "summaryKo": "클릭한 물체를 골라 클립 내내 따라가요. 상자로도 골라요. 오려내기, 사람 뒤로 가는 자막, 물체 지우기에 쓰는 마스크예요.",
+  "guide": "Pick an object with a click on it (a positive point) or a box around it; add negative clicks to leave parts out; one object per mask. On a clip it follows the object through the frames from where you picked it. Source: https://huggingface.co/facebook/sam2.1-hiera-large",
+  "license": "Apache-2.0",
+  "commercial": true,
+  "reviewed": true,
+  "vramGb": 4,
+  "diskGb": 0.9,
+  "python": {
+    "torch": true,
+    "packages": [
+      "transformers>=5",
+      "accelerate>=1.16",
+      "pillow",
+      "numpy"
+    ]
+  },
+  "files": [
+    {
+      "repo": "facebook/sam2.1-hiera-large",
+      "revision": "665f8e2ad61cf5f53d65644ff27c8ee525124610",
+      "allow": [
+        "config.json",
+        "model.safetensors",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "video_preprocessor_config.json"
+      ],
+      "sha256": {
+        "config.json": "00446988cf4d617118d2d347eabe2c46aebed744628facdd540508be30b69ec3",
+        "model.safetensors": "dc407dce21301fd94abb395c5099b4f2c455fdc8a8f261ac3d0ea6d4cd197230",
+        "preprocessor_config.json": "6ebf229ee259368ce4a8d4f2fe893a72b053023710853e257253939e601f583d",
+        "processor_config.json": "f8a68e865cfad115c1c2763f3d93eca7b1c622da06da2a9273eb437fb2389b6d",
+        "video_preprocessor_config.json": "9fccfe5f464ec38c2f236d0e6a68e95511c80c22132fc2fa4b9f7b65f24fad95"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "source",
+      "type": "asset",
+      "label": "Image or video",
+      "required": true,
+      "accepts": [
+        "image",
+        "video"
+      ]
+    },
+    {
+      "id": "box",
+      "type": "text",
+      "label": "Box",
+      "hint": "x,y,w,h from 0 to 1 (left, top, width, height)"
+    },
+    {
+      "id": "points",
+      "type": "text",
+      "label": "Points",
+      "hint": "x,y pairs from 0 to 1, separated by ;"
+    },
+    {
+      "id": "atSec",
+      "type": "number",
+      "label": "At (seconds)",
+      "min": 0,
+      "default": 0
+    }
+  ],
+  "output": "mask",
+  "runner": "sam-mask",
+  "repo": "facebook/sam2.1-hiera-large",
+  "revision": "665f8e2ad61cf5f53d65644ff27c8ee525124610",
+  "shipped": true,
+  "needsOvs": "0.2.0",
+  "builds": {
+    "nvidia": {
+      "state": "tried",
+      "tried": [
+        {
+          "date": "2026-12-07",
+          "system": "windows",
+          "card": "RTX 5090",
+          "work": "A mask of a thing in a video, followed through the clip",
+          "note": "The driver and the time were not written down."
+        }
+      ]
+    },
+    "amd": {
+      "state": "does-not-run",
+      "why": "OVS has no PyTorch for this card yet; the model runs on the processor."
+    },
+    "intel": {
+      "state": "does-not-run",
+      "why": "OVS has no PyTorch for this card yet; the model runs on the processor."
+    },
+    "mac": {
+      "state": "not-tried"
+    },
+    "cpu": {
+      "state": "tried",
+      "tried": [
+        {
+          "date": "2026-12-16",
+          "system": "windows",
+          "card": "processor, with the graphics card hidden",
+          "work": "The short run OVS makes after installing it",
+          "note": "It took 2 to 20 seconds; the processor and the exact time were not written down."
+        }
+      ],
+      "limits": "Much slower than with a graphics card."
+    }
+  }
+}
