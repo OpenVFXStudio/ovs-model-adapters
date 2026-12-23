@@ -1,0 +1,34 @@
+<!-- Made from the entries by scripts/collection.mjs in OpenVFXStudio/Open-VFX-Studio. Change recipe.json, not this page. -->
+# Cohere Transcribe 2
+
+Captions from speech, timed to each word. Fewer wrong words in Japanese, and it stays quiet where nobody speaks. 14 languages, Korean and English included.
+
+**Licence of the model:** Apache-2.0 · **Download:** about 4.31 GB
+
+## Use it
+
+In Open VFX Studio, open the model library, pick it and press **Install**. Or give your agent this sentence:
+
+> In Open VFX Studio, install the model Cohere Transcribe 2 (`ovs.cohere-transcribe-2`) from the model library, then make captions for my video.
+
+## On your PC
+
+| Graphics card | State | |
+| --- | --- | --- |
+| NVIDIA | Not tried yet | 6 GB of graphics memory. |
+| AMD | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
+| Intel | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
+| Mac | Not tried yet | 6 GB of memory. |
+| No card | Not tried yet | Slow, and needs about 9 GB of memory.<br>6 GB of memory. |
+
+*Not tried yet*: it is made for that card, and nobody has written down a run there. OVS says so and asks before it installs. Removing a model takes its files with it.
+
+## Good to know
+
+Input: an audio or video asset. 14 languages: ar de el en es fr it ja ko nl pl pt vi zh; for any other take Whisper. Set the language when you know it: left at auto it finds one for each piece of up to 29 s, and where two languages meet inside a piece it can leave some words out. Against Whisper large-v3 turbo on the same recordings (ours, 2026-12-23): level in clean Korean and English, about 1 wrong character in 400 of clean Japanese against 10, word starts within about 0.02 s against 0.05 s, and no invented text over silence, noise or music. Weak at: several people talking at once, or loud voices behind the speaker: it can leave whole sentences out, or write down the voices behind; read the captions back, and use Remove noise first. It writes numbers as digits. About 1 s for 50 s of sound on an RTX 5090. Sources: https://huggingface.co/CohereLabs/cohere-transcribe-2.0
+
+## What is downloaded
+
+- [CohereLabs/cohere-transcribe-2.0](https://huggingface.co/CohereLabs/cohere-transcribe-2.0/tree/e7a14c47621a0b2f905fe22e42f601ac0e218201) at `e7a14c47621a`: alignment_tokenizer/tokenizer.json, alignment_tokenizer/tokenizer_config.json, chat_template.jinja, config.json, generation_config.json, model.safetensors, processor_config.json, special_tokens_map.json, tokenizer.json, tokenizer_config.json
+
+Each file's SHA-256 is in [recipe.json](recipe.json). Needs Open VFX Studio 0.2.0 or newer.

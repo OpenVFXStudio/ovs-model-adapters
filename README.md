@@ -29,6 +29,7 @@ small connection between OVS and a model. The model itself comes from the people
 | Depth and pose | [Depth Anything V2 (small)](models/depth-anything-v2-small/README.md)<br><sub>Makes a depth picture from an image or video. OVS has the connection; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
 | Depth and pose | [ViTPose (body pose)](models/vitpose/README.md)<br><sub>Finds people and their body joints. OVS has the connection; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
 | Depth and pose | [DWPose (body, hands and face)](models/dwpose/README.md)<br><sub>Finds people and their body, hand and face points. OVS has the connection; the model is downloaded.</sub> | ○ | CPU | CPU | ○ | ✓ | COCO-WholeBody (CC BY-NC 4.0) training data (not for commercial use) |
+| Captions | [Cohere Transcribe 2](models/cohere-transcribe-2/README.md)<br><sub>Captions from speech, timed to each word.</sub> | ○ | CPU | CPU | ○ | ○ | Apache-2.0 |
 | Captions | [Whisper large-v3 turbo](models/whisper-turbo/README.md)<br><sub>Captions from speech, timed to each word. OVS has the connection; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | MIT |
 | Pictures | [Z-Image Turbo](models/z-image-turbo/README.md)<br><sub>Images in a few seconds, with readable lettering. OVS has the connection; the model is downloaded.</sub> | ✓ | – | – | ○ | – | Apache-2.0 |
 
