@@ -83,8 +83,18 @@
       "state": "not-tried"
     },
     "cpu": {
-      "state": "not-tried",
-      "limits": "Slow: for short clips."
+      "state": "tried",
+      "limits": "Slow: for short clips.",
+      "tried": [
+        {
+          "date": "2026-12-23",
+          "system": "windows",
+          "card": "AMD Ryzen 7 9800X3D 8-Core Processor, three threads",
+          "work": "0.5 s of 240 x 134 film made twice as large, in OVS",
+          "seconds": 7.6,
+          "note": "The time holds starting Python and the model."
+        }
+      ]
     },
     "mac": {
       "state": "not-tried"

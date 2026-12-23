@@ -15,11 +15,11 @@ In Open VFX Studio, open the model library, pick it and press **Install**. Or gi
 
 | Graphics card | State | |
 | --- | --- | --- |
-| NVIDIA | Not tried yet | 3 GB of graphics memory. |
+| NVIDIA | Tried | 3 s of 1920 x 1080 film at a quarter speed (12 s made), in OVS, 31.5 s (2026-12-23, RTX 5090, Windows, driver 621.24). Six clips of 24 and 30 frames a second at half and a quarter speed, one with a cut and one with fast motion, 27.6 to 49.1 s each: every real picture stays in its place, the cut stays clean, preview and export are the same.<br>About 3 GB of the card's memory. A face or a hand that moves very fast close to the camera smears at its edge for a few frames.<br>3 GB of graphics memory. |
 | AMD | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Intel | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Mac | Not tried yet | 3 GB of memory. |
-| No card | Not tried yet | Slow: for short pieces.<br>3 GB of memory. |
+| No card | Tried | 1 s of 480 x 270 film at a quarter speed (4 s made), in OVS, 17.6 s (2026-12-23, AMD Ryzen 7 9800X3D 8-Core Processor, three threads, Windows). The time holds starting Python and the model.<br>Slow: for short pieces.<br>3 GB of memory. |
 
 *Not tried yet*: it is made for that card, and nobody has written down a run there. OVS says so and asks before it installs. Removing a model takes its files with it.
 

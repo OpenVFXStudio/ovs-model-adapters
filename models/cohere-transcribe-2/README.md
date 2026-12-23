@@ -19,7 +19,7 @@ In Open VFX Studio, open the model library, pick it and press **Install**. Or gi
 | AMD | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Intel | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Mac | Not tried yet | 6 GB of memory. |
-| No card | Not tried yet | Slow, and needs about 9 GB of memory.<br>6 GB of memory. |
+| No card | Tried | 13 s of Korean speech, in OVS, 23.9 s (2026-12-23, AMD Ryzen 7 9800X3D 8-Core Processor, three threads, Windows). The time holds starting Python and the model.<br>Slow, and needs about 9 GB of memory.<br>6 GB of memory. |
 
 *Not tried yet*: it is made for that card, and nobody has written down a run there. OVS says so and asks before it installs. Removing a model takes its files with it.
 

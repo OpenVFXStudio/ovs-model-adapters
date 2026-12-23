@@ -54,12 +54,34 @@
   "output": "video",
   "builds": {
     "nvidia": {
-      "state": "not-tried",
-      "vramGb": 3
+      "state": "tried",
+      "vramGb": 3,
+      "tried": [
+        {
+          "date": "2026-12-23",
+          "system": "windows",
+          "card": "RTX 5090",
+          "driver": "621.24",
+          "work": "3 s of 1920 x 1080 film at a quarter speed (12 s made), in OVS",
+          "seconds": 31.5,
+          "note": "Six clips of 24 and 30 frames a second at half and a quarter speed, one with a cut and one with fast motion, 27.6 to 49.1 s each: every real picture stays in its place, the cut stays clean, preview and export are the same."
+        }
+      ],
+      "limits": "About 3 GB of the card's memory. A face or a hand that moves very fast close to the camera smears at its edge for a few frames."
     },
     "cpu": {
-      "state": "not-tried",
-      "limits": "Slow: for short pieces."
+      "state": "tried",
+      "limits": "Slow: for short pieces.",
+      "tried": [
+        {
+          "date": "2026-12-23",
+          "system": "windows",
+          "card": "AMD Ryzen 7 9800X3D 8-Core Processor, three threads",
+          "work": "1 s of 480 x 270 film at a quarter speed (4 s made), in OVS",
+          "seconds": 17.6,
+          "note": "The time holds starting Python and the model."
+        }
+      ]
     },
     "mac": {
       "state": "not-tried"
