@@ -25,7 +25,7 @@ OVS has the connection already; the model is downloaded when you install it. In 
 
 ## Good to know
 
-Input: an audio or video asset. Set the language when you know it; otherwise it detects it (per the card). OVS times each word. As the card warns, it can invent or repeat text over silence or music: read the captions back and fix them. Source: https://huggingface.co/openai/whisper-large-v3-turbo
+Input: an audio or video asset. Set the language when you know it; otherwise it detects it (per the card). OVS times each word. As the card warns, it can invent or repeat text over silence or music: read the captions back and fix them. Take it first for Korean, for a language you do not know and for all that Cohere Transcribe 2 does not have; for Japanese and English Cohere made fewer mistakes in our tries. Source: https://huggingface.co/openai/whisper-large-v3-turbo
 
 ## What is downloaded
 
