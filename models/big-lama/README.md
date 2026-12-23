@@ -15,7 +15,7 @@ OVS has the connection already; the model is downloaded when you install it. In 
 
 | Graphics card | State | |
 | --- | --- | --- |
-| NVIDIA | Tried | A patch painted over in one picture of 1920x1080 (the middle one of 51), 0.24 s (2026-12-23, RTX 5090, Windows, driver 621.24). The pictures are those of the published TorchScript file, at most 8 of 255 apart.<br>The card's memory grows with the picture: 3.6 GB at 1920x1080, 10 GB or more at 3840x2160.<br>4 GB of graphics memory. |
+| NVIDIA | Tried | A patch painted over in one picture of 1920x1080 (the middle one of 51), 0.24 s (2026-12-23, RTX 5090, Windows, driver 621.24). The pictures are those of the published TorchScript file, at most 8 of 255 apart.<br>The card's memory grows with the picture: 3.1 GB at 1920x1080, 10 GB or more at 3840x2160.<br>4 GB of graphics memory. |
 | AMD | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Intel | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Mac | Not tried yet | 4 GB of memory. |
@@ -25,7 +25,7 @@ OVS has the connection already; the model is downloaded when you install it. In 
 
 ## Good to know
 
-Give the clip and the mask of what to remove (make it with make_mask). It paints each frame on its own, so busy or moving backgrounds may flicker; it works best on small objects over plain backgrounds. The graphics memory grows with the picture: about 4 GB at 1920x1080, 10 GB or more at 3840x2160. Source: https://github.com/advimman/lama
+Give the clip and the mask of what to remove (make it with make_mask). It paints each frame on its own, so busy or moving backgrounds may flicker; it works best on small objects over plain backgrounds. The graphics memory grows with the picture: about 3 GB at 1920x1080, 10 GB or more at 3840x2160. Source: https://github.com/advimman/lama
 
 ## What is downloaded
 
