@@ -59,7 +59,7 @@
   ],
   "output": "points",
   "builds": {
-    "nvidia": {
+    "cuda": {
       "state": "tried",
       "tried": [
         {
@@ -82,14 +82,14 @@
       },
       "limits": "Slow: for short pieces. Works at 512 pixels on the longer side instead of 768."
     },
-    "mac": {
+    "mps": {
       "state": "not-tried"
     },
-    "amd": {
+    "rocm": {
       "state": "does-not-run",
       "why": "OVS has no PyTorch for this card yet; the model runs on the processor."
     },
-    "intel": {
+    "xpu": {
       "state": "does-not-run",
       "why": "OVS has no PyTorch for this card yet; the model runs on the processor."
     }

@@ -1,0 +1,10 @@
+<!-- Made from the entries by scripts/collection.mjs in OpenVFXStudio/Open-VFX-Studio. Change recipe.json, not this page. -->
+# Follow points
+
+[All models](../README.md) · [한국어](follow-points.ko.md)
+
+✓ tried on a real PC (its page says which) · ○ made for it, not tried yet: OVS asks before it installs · CPU: works without the card, slower · – does not run
+
+| Model | NVIDIA | AMD | Intel | Mac | No card | Licence |
+| --- | :-: | :-: | :-: | :-: | :-: | --- |
+| [AllTracker](../models/alltracker/README.md)<br><sub>Follows points through a whole video, forwards and back from the frame they are on, and says when one is hidden.</sub> | ✓ | CPU | CPU | ○ | ○ | MIT |

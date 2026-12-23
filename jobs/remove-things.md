@@ -1,0 +1,10 @@
+<!-- Made from the entries by scripts/collection.mjs in OpenVFXStudio/Open-VFX-Studio. Change recipe.json, not this page. -->
+# Remove things
+
+[All models](../README.md) · [한국어](remove-things.ko.md)
+
+✓ tried on a real PC (its page says which) · ○ made for it, not tried yet: OVS asks before it installs · CPU: works without the card, slower · – does not run
+
+| Model | NVIDIA | AMD | Intel | Mac | No card | Licence |
+| --- | :-: | :-: | :-: | :-: | :-: | --- |
+| [LaMa (big)](../models/big-lama/README.md)<br><sub>Paints an object out of a video. OVS has the connection; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |

@@ -15,10 +15,10 @@ OVS has the connection already; the model is downloaded when you install it. In 
 
 | Graphics card | State | |
 | --- | --- | --- |
-| NVIDIA | Tried | A mask of a thing in a video, followed through the clip (2026-12-07, RTX 5090, Windows). The driver and the time were not written down.<br>A person followed through 10 s of 1920x1080 at 24 frames a second, 53.6 s (2026-12-23, RTX 5090, Windows, driver 621.24). Starting included. 1.6 GB of the card's memory, 0.1 GB of it for the last 7 seconds; the PC's own memory grows by about 70 MB a second of clip.<br>4 GB of graphics memory. |
-| AMD | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
-| Intel | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
-| Mac | Not tried yet | 4 GB of memory. |
+| NVIDIA (CUDA) | Tried | A mask of a thing in a video, followed through the clip (2026-12-07, RTX 5090, Windows). The driver and the time were not written down.<br>A person followed through 10 s of 1920x1080 at 24 frames a second, 53.6 s (2026-12-23, RTX 5090, Windows, driver 621.24). Starting included. 1.6 GB of the card's memory, 0.1 GB of it for the last 7 seconds; the PC's own memory grows by about 70 MB a second of clip.<br>4 GB of graphics memory. |
+| AMD (ROCm) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
+| Intel (XPU) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
+| Mac (MPS) | Not tried yet | 4 GB of memory. |
 | No card | Tried | The short run OVS makes after installing it (2026-12-16, processor, with the graphics card hidden, Windows). It took 2 to 20 seconds; the processor and the exact time were not written down.<br>Much slower than with a graphics card.<br>4 GB of memory. |
 
 *Not tried yet*: it is made for that card, and nobody has written down a run there. OVS says so and asks before it installs. Removing a model takes its files with it.

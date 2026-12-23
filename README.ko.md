@@ -6,8 +6,10 @@
 [Open VFX Studio](https://github.com/OpenVFXStudio/Open-VFX-Studio)(OVS)에서 바로 쓸 수 있는 모델이에요. 여기에는 OVS와 모델을 잇는
 작은 파일만 있어요. 모델은 설치할 때 만든 사람들의 Hugging Face나 GitHub 페이지에서 받아요.
 
+<!-- notice -->
 > **OVS 0.2.0부터 쓸 수 있어요. 0.2.0은 아직 나오지 않았어요.** 0.1.9에서는 여기 있는 모델을 설치할 수 없어요. OVS가 읽는 서명된 목록은 0.2.0과
 > 함께 나와요. 그때까지는 준비 중인 내용이에요.
+<!-- /notice -->
 
 ## 설치
 
@@ -17,25 +19,19 @@
 
 ## 모델
 
-✓ 실제 PC에서 써 봤어요(어떤 PC인지는 모델 페이지에) · ○ 맞게 만들었지만 아직 써 보지 않았어요(설치하기 전에 OVS가 물어봐요) · CPU: 그래픽카드 없이 돌아가요(느려요) · – 안 돌아가요
-
-| 하는 일 | 모델 | NVIDIA | AMD | Intel | Mac | 그래픽카드 없음 | 라이선스 |
-| --- | --- | :-: | :-: | :-: | :-: | :-: | --- |
-| 소리 깨끗하게 | [DPDFNet-8 48 kHz](models/dpdfnet/README.md)<br><sub>말소리에서 잡음을 지워요.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
-| 소리 깨끗하게 | [Voice Isolator v1.5](models/voice-isolator/README.md)<br><sub>말소리에서 잡음과 음악 같은 다른 소리를 지우고, 말한 곳의 울림은 그대로 둬요.</sub> | ✓ | CPU | CPU | ○ | ○ | Apache-2.0 |
-| 점 따라가기 | [AllTracker](models/alltracker/README.md)<br><sub>영상 속 점들이 앞뒤로 어디에 있는지 끝까지 따라가고, 가려진 때도 알려 줘요.</sub> | ✓ | CPU | CPU | ○ | ○ | MIT |
-| 물체 오려내기 | [SAM 2.1 (large)](models/sam2-hiera-large/README.md)<br><sub>클릭한 물체를 골라 클립 내내 따라가요. 연결부만 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
-| 배경 지우기 | [BiRefNet](models/birefnet/README.md)<br><sub>사람과 주인공을 머리카락까지 오려내요. 연결부만 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ✓ | CPU | CPU | ○ | ✓ | MIT |
-| 말로 물체 찾기 | [Grounding DINO (tiny)](models/grounding-dino-tiny/README.md)<br><sub>"쓰레기통"처럼 말로 물체를 찾아요. 연결부만 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
-| 물체 지우기 | [LaMa (big)](models/big-lama/README.md)<br><sub>영상에서 물체를 지워요. 연결부만 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
-| 화질 높이기 | [Real-ESRGAN (fast)](models/real-esrgan/README.md)<br><sub>영상을 키우고 윤곽을 깨끗하게 해요.</sub> | ✓ | CPU | CPU | ○ | ✓ | BSD-3-Clause |
-| 부드러운 슬로 모션 | [RIFE 4.26](models/rife/README.md)<br><sub>두 프레임 사이의 프레임을 만들어 슬로 모션이 끊기지 않게 해요.</sub> | ✓ | CPU | CPU | ○ | ✓ | MIT |
-| 깊이와 포즈 | [Depth Anything V2 (small)](models/depth-anything-v2-small/README.md)<br><sub>그림이나 영상에서 깊이 그림을 만들어요. 연결부만 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
-| 깊이와 포즈 | [ViTPose (body pose)](models/vitpose/README.md)<br><sub>사람을 찾아 몸의 관절을 알려줘요. 연결부만 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
-| 깊이와 포즈 | [DWPose (body, hands and face)](models/dwpose/README.md)<br><sub>사람의 몸, 손, 얼굴 위치를 찾아요. 연결부만 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ○ | CPU | CPU | ○ | ✓ | COCO-WholeBody (CC BY-NC 4.0) training data (상업적으로 쓸 수 없어요) |
-| 자막 | [Cohere Transcribe 2](models/cohere-transcribe-2/README.md)<br><sub>말소리로 자막을 만들고, 단어마다 시간을 맞춰요.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
-| 자막 | [Whisper large-v3 turbo](models/whisper-turbo/README.md)<br><sub>말소리로 자막을 만들고, 단어마다 시간을 맞춰요. 연결부만 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ✓ | CPU | CPU | ○ | ✓ | MIT |
-| 그림 | [Z-Image Turbo](models/z-image-turbo/README.md)<br><sub>몇 초 만에 이미지를 만들고, 글자도 잘 써요. 연결부만 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ✓ | – | – | ○ | – | Apache-2.0 |
+| 하는 일 | 모델 수 |  |
+| --- | --: | --- |
+| [소리 깨끗하게](jobs/clean-up-sound.ko.md) | 2 | DPDFNet-8 48 kHz, Voice Isolator v1.5 |
+| [점 따라가기](jobs/follow-points.ko.md) | 1 | AllTracker |
+| [물체 오려내기](jobs/cut-out-things.ko.md) | 1 | SAM 2.1 (large) |
+| [배경 지우기](jobs/remove-the-background.ko.md) | 1 | BiRefNet |
+| [말로 물체 찾기](jobs/find-things-by-words.ko.md) | 1 | Grounding DINO (tiny) |
+| [물체 지우기](jobs/remove-things.ko.md) | 1 | LaMa (big) |
+| [화질 높이기](jobs/upscale.ko.md) | 1 | Real-ESRGAN (fast) |
+| [부드러운 슬로 모션](jobs/smooth-slow-motion.ko.md) | 1 | RIFE 4.26 |
+| [깊이와 포즈](jobs/depth-and-pose.ko.md) | 3 | Depth Anything V2 (small), DWPose (body, hands and face), ViTPose (body pose) |
+| [자막](jobs/captions.ko.md) | 2 | Cohere Transcribe 2, Whisper large-v3 turbo |
+| [그림](jobs/pictures.ko.md) | 1 | Z-Image Turbo |
 
 ## 이 목록은 이렇게 관리해요
 

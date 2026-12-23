@@ -15,10 +15,10 @@ In Open VFX Studio, open the model library, pick it and press **Install**. Or gi
 
 | Graphics card | State | |
 | --- | --- | --- |
-| NVIDIA | Tried | 60 s of speech, two channels alike, 16.4 s (2026-12-23, RTX 5090 (not used), Windows, driver 621.24). The same 30 sounds as Voice Isolator's: 9 to 23 dB nearer to the clean speech, the voice within 1.1 dB, noise in the pauses 36 dB down or more. 0.5 GB of memory.<br>Runs on the processor: a card brings it nothing. In one of our 30 test sounds (a strong fan) the voice came out 1.03 dB quieter, just over our limit of 1 dB; under strong noise its high notes get up to 3 dB quieter. Judged by measuring only, nobody has listened yet. A very deep voice (under about 100 Hz) can come out thinner.<br>0 GB of graphics memory. |
-| AMD | Without the card | This model has no part for a graphics card; it runs on the processor. |
-| Intel | Without the card | This model has no part for a graphics card; it runs on the processor. |
-| Mac | Not tried yet | 0 GB of memory. |
+| NVIDIA (CUDA) | Tried | 60 s of speech, two channels alike, 16.4 s (2026-12-23, RTX 5090 (not used), Windows, driver 621.24). The same 30 sounds as Voice Isolator's: 9 to 23 dB nearer to the clean speech, the voice within 1.1 dB, noise in the pauses 36 dB down or more. 0.5 GB of memory.<br>Runs on the processor: a card brings it nothing. In one of our 30 test sounds (a strong fan) the voice came out 1.03 dB quieter, just over our limit of 1 dB; under strong noise its high notes get up to 3 dB quieter. Judged by measuring only, nobody has listened yet. A very deep voice (under about 100 Hz) can come out thinner.<br>0 GB of graphics memory. |
+| AMD (ROCm) | Without the card | This model has no part for a graphics card; it runs on the processor. |
+| Intel (XPU) | Without the card | This model has no part for a graphics card; it runs on the processor. |
+| Mac (MPS) | Not tried yet | 0 GB of memory. |
 | No card | Tried | 60 s of speech, two channels alike, 16.4 s (2026-12-23, AMD Ryzen 7 9800X3D 8-Core Processor, one core, Windows, driver none). The same 30 sounds as Voice Isolator's: 9 to 23 dB nearer to the clean speech, the voice within 1.1 dB, noise in the pauses 36 dB down or more. 0.5 GB of memory.<br>In one of our 30 test sounds (a strong fan) the voice came out 1.03 dB quieter, just over our limit of 1 dB; under strong noise its high notes get up to 3 dB quieter. Judged by measuring only, nobody has listened yet. A very deep voice (under about 100 Hz) can come out thinner.<br>0 GB of memory. |
 
 *Not tried yet*: it is made for that card, and nobody has written down a run there. OVS says so and asks before it installs. Removing a model takes its files with it.

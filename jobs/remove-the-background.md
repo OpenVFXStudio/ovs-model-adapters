@@ -1,0 +1,10 @@
+<!-- Made from the entries by scripts/collection.mjs in OpenVFXStudio/Open-VFX-Studio. Change recipe.json, not this page. -->
+# Remove the background
+
+[All models](../README.md) · [한국어](remove-the-background.ko.md)
+
+✓ tried on a real PC (its page says which) · ○ made for it, not tried yet: OVS asks before it installs · CPU: works without the card, slower · – does not run
+
+| Model | NVIDIA | AMD | Intel | Mac | No card | Licence |
+| --- | :-: | :-: | :-: | :-: | :-: | --- |
+| [BiRefNet](../models/birefnet/README.md)<br><sub>Cuts out people and the main subject, hair included. OVS has the connection; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | MIT |

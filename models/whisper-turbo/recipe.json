@@ -89,7 +89,7 @@
   "shipped": true,
   "needsOvs": "0.2.0",
   "builds": {
-    "nvidia": {
+    "cuda": {
       "state": "tried",
       "tried": [
         {
@@ -110,15 +110,15 @@
         }
       ]
     },
-    "amd": {
+    "rocm": {
       "state": "does-not-run",
       "why": "OVS has no PyTorch for this card yet; the model runs on the processor."
     },
-    "intel": {
+    "xpu": {
       "state": "does-not-run",
       "why": "OVS has no PyTorch for this card yet; the model runs on the processor."
     },
-    "mac": {
+    "mps": {
       "state": "not-tried"
     },
     "cpu": {

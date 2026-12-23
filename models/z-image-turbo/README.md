@@ -15,10 +15,10 @@ OVS has the connection already; the model is downloaded when you install it. In 
 
 | Graphics card | State | |
 | --- | --- | --- |
-| NVIDIA | Tried | A picture from words (2026-12-07, RTX 5090, Windows). The driver and the time were not written down.<br>20 GB of graphics memory. |
-| AMD | Does not run | It needs an NVIDIA card. |
-| Intel | Does not run | It needs an NVIDIA card. |
-| Mac | Not tried yet | 20 GB of memory. |
+| NVIDIA (CUDA) | Tried | A picture from words (2026-12-07, RTX 5090, Windows). The driver and the time were not written down.<br>20 GB of graphics memory. |
+| AMD (ROCm) | Does not run | It needs an NVIDIA card. |
+| Intel (XPU) | Does not run | It needs an NVIDIA card. |
+| Mac (MPS) | Not tried yet | 20 GB of memory. |
 | No card | Does not run | It needs a graphics card. |
 
 *Not tried yet*: it is made for that card, and nobody has written down a run there. OVS says so and asks before it installs. Removing a model takes its files with it.

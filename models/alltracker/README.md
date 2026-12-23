@@ -15,10 +15,10 @@ In Open VFX Studio, open the model library, pick it and press **Install**. Or gi
 
 | Graphics card | State | |
 | --- | --- | --- |
-| NVIDIA | Tried | 32 frames of 320x240 at side 768, 9 points, 4.6 s (2026-12-23, RTX 5090, Windows, driver 621.24). Middle distance 0.1 px, 95 % within 0.24 px; 10 of 51 covered places called seen. 6.0 GB of the card's memory.<br>Says of about one covered point in five that it is seen.<br>7 GB of graphics memory. |
-| AMD | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
-| Intel | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
-| Mac | Not tried yet | 6 GB of memory. |
+| NVIDIA (CUDA) | Tried | 32 frames of 320x240 at side 768, 9 points, 4.6 s (2026-12-23, RTX 5090, Windows, driver 621.24). Middle distance 0.1 px, 95 % within 0.24 px; 10 of 51 covered places called seen. 6.0 GB of the card's memory.<br>Says of about one covered point in five that it is seen.<br>7 GB of graphics memory. |
+| AMD (ROCm) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
+| Intel (XPU) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
+| Mac (MPS) | Not tried yet | 6 GB of memory. |
 | No card | Not tried yet | Slow: for short pieces. Works at 512 pixels on the longer side instead of 768.<br>6 GB of memory. |
 
 *Not tried yet*: it is made for that card, and nobody has written down a run there. OVS says so and asks before it installs. Removing a model takes its files with it.

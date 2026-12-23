@@ -1,0 +1,10 @@
+<!-- Made from the entries by scripts/collection.mjs in OpenVFXStudio/Open-VFX-Studio. Change recipe.json, not this page. -->
+# Smooth slow motion
+
+[All models](../README.md) · [한국어](smooth-slow-motion.ko.md)
+
+✓ tried on a real PC (its page says which) · ○ made for it, not tried yet: OVS asks before it installs · CPU: works without the card, slower · – does not run
+
+| Model | NVIDIA | AMD | Intel | Mac | No card | Licence |
+| --- | :-: | :-: | :-: | :-: | :-: | --- |
+| [RIFE 4.26](../models/rife/README.md)<br><sub>Makes the frames between two frames, so slow motion does not stutter.</sub> | ✓ | CPU | CPU | ○ | ✓ | MIT |

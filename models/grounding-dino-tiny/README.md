@@ -15,10 +15,10 @@ OVS has the connection already; the model is downloaded when you install it. In 
 
 | Graphics card | State | |
 | --- | --- | --- |
-| NVIDIA | Tried | Finding a thing in a video by words (2026-12-07, RTX 5090, Windows). The driver and the time were not written down.<br>"open sign" found in one picture of 1920x1080, 13.1 s (2026-12-23, RTX 5090, Windows, driver 621.24). Starting included. 2.9 GB of the card's memory.<br>3 GB of graphics memory. |
-| AMD | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
-| Intel | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
-| Mac | Not tried yet | 3 GB of memory. |
+| NVIDIA (CUDA) | Tried | Finding a thing in a video by words (2026-12-07, RTX 5090, Windows). The driver and the time were not written down.<br>"open sign" found in one picture of 1920x1080, 13.1 s (2026-12-23, RTX 5090, Windows, driver 621.24). Starting included. 2.9 GB of the card's memory.<br>3 GB of graphics memory. |
+| AMD (ROCm) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
+| Intel (XPU) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
+| Mac (MPS) | Not tried yet | 3 GB of memory. |
 | No card | Tried | The short run OVS makes after installing it (2026-12-16, processor, with the graphics card hidden, Windows). It took 2 to 20 seconds; the processor and the exact time were not written down.<br>Much slower than with a graphics card.<br>3 GB of memory. |
 
 *Not tried yet*: it is made for that card, and nobody has written down a run there. OVS says so and asks before it installs. Removing a model takes its files with it.

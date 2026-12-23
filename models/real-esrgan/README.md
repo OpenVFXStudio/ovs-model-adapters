@@ -15,10 +15,10 @@ In Open VFX Studio, open the model library, pick it and press **Install**. Or gi
 
 | Graphics card | State | |
 | --- | --- | --- |
-| NVIDIA | Tried | 2 s of 854 x 480 film (48 frames) made 1920 x 1080, from the button in OVS to the finished clip, 9.9 s (2026-12-23, RTX 5090, Windows, driver 621.24). The time holds starting Python and the model and OVS's own previews of the new file. One undo brings the small clip back. The colours stay as they were.<br>About 1.2 GB of the card's memory. Fine cloth and skin come out a little smoother than filmed.<br>2 GB of graphics memory. |
-| AMD | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
-| Intel | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
-| Mac | Not tried yet | 2 GB of memory. |
+| NVIDIA (CUDA) | Tried | 2 s of 854 x 480 film (48 frames) made 1920 x 1080, from the button in OVS to the finished clip, 9.9 s (2026-12-23, RTX 5090, Windows, driver 621.24). The time holds starting Python and the model and OVS's own previews of the new file. One undo brings the small clip back. The colours stay as they were.<br>About 1.2 GB of the card's memory. Fine cloth and skin come out a little smoother than filmed.<br>2 GB of graphics memory. |
+| AMD (ROCm) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
+| Intel (XPU) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
+| Mac (MPS) | Not tried yet | 2 GB of memory. |
 | No card | Tried | 0.5 s of 240 x 134 film made twice as large, in OVS, 7.6 s (2026-12-23, AMD Ryzen 7 9800X3D 8-Core Processor, three threads, Windows). The time holds starting Python and the model.<br>Slow: for short clips.<br>2 GB of memory. |
 
 *Not tried yet*: it is made for that card, and nobody has written down a run there. OVS says so and asks before it installs. Removing a model takes its files with it.

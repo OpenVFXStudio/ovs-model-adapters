@@ -15,10 +15,10 @@ In Open VFX Studio, open the model library, pick it and press **Install**. Or gi
 
 | Graphics card | State | |
 | --- | --- | --- |
-| NVIDIA | Tried | 60 s of speech, two channels alike, 7.5 s (2026-12-23, RTX 5090, Windows, driver 621.24). 30 sounds, English and Korean voices made by computers, clean and with a fan, street noise and key clicks: 11 to 24 dB nearer to the clean speech, the voice within 0.2 dB, noise in the pauses 36 dB down or more.<br>Up to 3.6 GB of the card's memory. A stereo sound takes twice as long. Judged by measuring only, nobody has listened yet.<br>4 GB of graphics memory. |
-| AMD | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
-| Intel | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
-| Mac | Not tried yet | Runs on the processor, not on Apple's graphics.<br>4 GB of memory. |
+| NVIDIA (CUDA) | Tried | 60 s of speech, two channels alike, 7.5 s (2026-12-23, RTX 5090, Windows, driver 621.24). 30 sounds, English and Korean voices made by computers, clean and with a fan, street noise and key clicks: 11 to 24 dB nearer to the clean speech, the voice within 0.2 dB, noise in the pauses 36 dB down or more.<br>Up to 3.6 GB of the card's memory. A stereo sound takes twice as long. Judged by measuring only, nobody has listened yet.<br>4 GB of graphics memory. |
+| AMD (ROCm) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
+| Intel (XPU) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
+| Mac (MPS) | Not tried yet | Runs on the processor, not on Apple's graphics.<br>4 GB of memory. |
 | No card | Not tried yet | Slow: several times as long as the sound itself. Not measured yet.<br>4 GB of memory. |
 
 *Not tried yet*: it is made for that card, and nobody has written down a run there. OVS says so and asks before it installs. Removing a model takes its files with it.

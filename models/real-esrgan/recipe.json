@@ -79,7 +79,7 @@
   ],
   "output": "video",
   "builds": {
-    "nvidia": {
+    "cuda": {
       "state": "tried",
       "tried": [
         {
@@ -109,14 +109,14 @@
         }
       ]
     },
-    "mac": {
+    "mps": {
       "state": "not-tried"
     },
-    "amd": {
+    "rocm": {
       "state": "does-not-run",
       "why": "OVS has no PyTorch for this card yet; the model runs on the processor."
     },
-    "intel": {
+    "xpu": {
       "state": "does-not-run",
       "why": "OVS has no PyTorch for this card yet; the model runs on the processor."
     }

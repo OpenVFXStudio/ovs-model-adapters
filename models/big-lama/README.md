@@ -15,10 +15,10 @@ OVS has the connection already; the model is downloaded when you install it. In 
 
 | Graphics card | State | |
 | --- | --- | --- |
-| NVIDIA | Tried | A patch painted over in one picture of 1920x1080 (the middle one of 51), 0.24 s (2026-12-23, RTX 5090, Windows, driver 621.24). The pictures are those of the published TorchScript file, at most 8 of 255 apart.<br>The card's memory grows with the picture: 3.1 GB at 1920x1080, 10 GB or more at 3840x2160.<br>4 GB of graphics memory. |
-| AMD | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
-| Intel | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
-| Mac | Not tried yet | 4 GB of memory. |
+| NVIDIA (CUDA) | Tried | A patch painted over in one picture of 1920x1080 (the middle one of 51), 0.24 s (2026-12-23, RTX 5090, Windows, driver 621.24). The pictures are those of the published TorchScript file, at most 8 of 255 apart.<br>The card's memory grows with the picture: 3.1 GB at 1920x1080, 10 GB or more at 3840x2160.<br>4 GB of graphics memory. |
+| AMD (ROCm) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
+| Intel (XPU) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
+| Mac (MPS) | Not tried yet | 4 GB of memory. |
 | No card | Tried | A patch painted over in one picture of 960x540 (the middle one of 3), 3.7 s (2026-12-23, AMD Ryzen 7 9800X3D 8-Core Processor, Windows). The pictures are those of the published TorchScript file, bit for bit.<br>Much slower than with a graphics card.<br>4 GB of memory. |
 
 *Not tried yet*: it is made for that card, and nobody has written down a run there. OVS says so and asks before it installs. Removing a model takes its files with it.

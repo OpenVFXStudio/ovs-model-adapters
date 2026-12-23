@@ -69,7 +69,7 @@
   "shipped": true,
   "needsOvs": "0.2.0",
   "builds": {
-    "nvidia": {
+    "cuda": {
       "state": "tried",
       "tried": [
         {
@@ -81,15 +81,15 @@
         }
       ]
     },
-    "amd": {
+    "rocm": {
       "state": "does-not-run",
       "why": "It needs an NVIDIA card."
     },
-    "intel": {
+    "xpu": {
       "state": "does-not-run",
       "why": "It needs an NVIDIA card."
     },
-    "mac": {
+    "mps": {
       "state": "not-tried"
     },
     "cpu": {

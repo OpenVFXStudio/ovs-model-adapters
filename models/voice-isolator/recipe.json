@@ -61,7 +61,7 @@
   ],
   "output": "audio",
   "builds": {
-    "nvidia": {
+    "cuda": {
       "state": "tried",
       "limits": "Up to 3.6 GB of the card's memory. A stereo sound takes twice as long. Judged by measuring only, nobody has listened yet.",
       "tried": [
@@ -81,15 +81,15 @@
       "state": "not-tried",
       "limits": "Slow: several times as long as the sound itself. Not measured yet."
     },
-    "mac": {
+    "mps": {
       "state": "not-tried",
       "limits": "Runs on the processor, not on Apple's graphics."
     },
-    "amd": {
+    "rocm": {
       "state": "does-not-run",
       "why": "OVS has no PyTorch for this card yet; the model runs on the processor."
     },
-    "intel": {
+    "xpu": {
       "state": "does-not-run",
       "why": "OVS has no PyTorch for this card yet; the model runs on the processor."
     }

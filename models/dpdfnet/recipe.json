@@ -61,7 +61,7 @@
   ],
   "output": "audio",
   "builds": {
-    "nvidia": {
+    "cuda": {
       "state": "tried",
       "limits": "Runs on the processor: a card brings it nothing. In one of our 30 test sounds (a strong fan) the voice came out 1.03 dB quieter, just over our limit of 1 dB; under strong noise its high notes get up to 3 dB quieter. Judged by measuring only, nobody has listened yet. A very deep voice (under about 100 Hz) can come out thinner.",
       "tried": [
@@ -91,14 +91,14 @@
       ],
       "limits": "In one of our 30 test sounds (a strong fan) the voice came out 1.03 dB quieter, just over our limit of 1 dB; under strong noise its high notes get up to 3 dB quieter. Judged by measuring only, nobody has listened yet. A very deep voice (under about 100 Hz) can come out thinner."
     },
-    "mac": {
+    "mps": {
       "state": "not-tried"
     },
-    "amd": {
+    "rocm": {
       "state": "does-not-run",
       "why": "This model has no part for a graphics card; it runs on the processor."
     },
-    "intel": {
+    "xpu": {
       "state": "does-not-run",
       "why": "This model has no part for a graphics card; it runs on the processor."
     }

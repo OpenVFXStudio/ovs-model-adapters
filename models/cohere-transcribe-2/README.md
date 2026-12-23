@@ -15,10 +15,10 @@ In Open VFX Studio, open the model library, pick it and press **Install**. Or gi
 
 | Graphics card | State | |
 | --- | --- | --- |
-| NVIDIA | Tried | captions from 80 s of Japanese speech, in OVS, 15.8 s (2026-12-23, RTX 5090, Windows, driver 621.24). Also 76 s of Korean in 34.3 s (the first run) and 69 s of English in 15.5 s. The times hold starting Python and the model. Made voices without noise: 1 wrong character in 428 of Japanese, none in 408 of Korean, none in 814 of English.<br>About 5.4 GB of the card's memory at most.<br>6 GB of graphics memory. |
-| AMD | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
-| Intel | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
-| Mac | Not tried yet | 6 GB of memory. |
+| NVIDIA (CUDA) | Tried | captions from 80 s of Japanese speech, in OVS, 15.8 s (2026-12-23, RTX 5090, Windows, driver 621.24). Also 76 s of Korean in 34.3 s (the first run) and 69 s of English in 15.5 s. The times hold starting Python and the model. Made voices without noise: 1 wrong character in 428 of Japanese, none in 408 of Korean, none in 814 of English.<br>About 5.4 GB of the card's memory at most.<br>6 GB of graphics memory. |
+| AMD (ROCm) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
+| Intel (XPU) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
+| Mac (MPS) | Not tried yet | 6 GB of memory. |
 | No card | Tried | 13 s of Korean speech, in OVS, 23.9 s (2026-12-23, AMD Ryzen 7 9800X3D 8-Core Processor, three threads, Windows). The time holds starting Python and the model.<br>Slow, and needs about 9 GB of memory.<br>6 GB of memory. |
 
 *Not tried yet*: it is made for that card, and nobody has written down a run there. OVS says so and asks before it installs. Removing a model takes its files with it.
