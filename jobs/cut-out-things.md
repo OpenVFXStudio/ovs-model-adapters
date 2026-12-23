@@ -7,4 +7,4 @@
 
 | Model | NVIDIA | AMD | Intel | Mac | No card | Licence |
 | --- | :-: | :-: | :-: | :-: | :-: | --- |
-| [SAM 2.1 (large)](../models/sam2-hiera-large/README.md)<br><sub>Picks an object by a click and follows it. OVS has the connection; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
+| [SAM 2.1 (large)](../models/sam2-hiera-large/README.md)<br><sub>Picks an object by a click and follows it. OVS has the adapter; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |

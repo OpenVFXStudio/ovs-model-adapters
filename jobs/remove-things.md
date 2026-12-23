@@ -7,4 +7,4 @@
 
 | Model | NVIDIA | AMD | Intel | Mac | No card | Licence |
 | --- | :-: | :-: | :-: | :-: | :-: | --- |
-| [LaMa (big)](../models/big-lama/README.md)<br><sub>Paints an object out of a video. OVS has the connection; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
+| [LaMa (big)](../models/big-lama/README.md)<br><sub>Paints an object out of a video. OVS has the adapter; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |

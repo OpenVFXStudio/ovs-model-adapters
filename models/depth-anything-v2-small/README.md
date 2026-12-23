@@ -7,7 +7,7 @@ Makes a depth picture from an image or video. Near is bright. For a depth Contro
 
 ## Use it
 
-OVS has the connection already; the model is downloaded when you install it. In Open VFX Studio, open the model library and press **Install**. Or give your agent this sentence:
+OVS has the adapter already; the model is downloaded when you install it. In Open VFX Studio, open the model library and press **Install**. Or give your agent this sentence:
 
 > In Open VFX Studio, install the model Depth Anything V2 (small) (`depth-anything-v2-small`) from the model library, then make a depth picture of my clip.
 

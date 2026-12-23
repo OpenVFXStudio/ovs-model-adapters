@@ -7,4 +7,4 @@
 
 | Model | NVIDIA | AMD | Intel | Mac | No card | Licence |
 | --- | :-: | :-: | :-: | :-: | :-: | --- |
-| [Z-Image Turbo](../models/z-image-turbo/README.md)<br><sub>Images in a few seconds, with readable lettering. OVS has the connection; the model is downloaded.</sub> | ✓ | – | – | ○ | – | Apache-2.0 |
+| [Z-Image Turbo](../models/z-image-turbo/README.md)<br><sub>Images in a few seconds, with readable lettering. OVS has the adapter; the model is downloaded.</sub> | ✓ | – | – | ○ | – | Apache-2.0 |

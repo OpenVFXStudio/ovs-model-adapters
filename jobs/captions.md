@@ -8,4 +8,4 @@
 | Model | NVIDIA | AMD | Intel | Mac | No card | Licence |
 | --- | :-: | :-: | :-: | :-: | :-: | --- |
 | [Cohere Transcribe 2](../models/cohere-transcribe-2/README.md)<br><sub>Captions from speech, timed to each word.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
-| [Whisper large-v3 turbo](../models/whisper-turbo/README.md)<br><sub>Captions from speech, timed to each word. OVS has the connection; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | MIT |
+| [Whisper large-v3 turbo](../models/whisper-turbo/README.md)<br><sub>Captions from speech, timed to each word. OVS has the adapter; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | MIT |

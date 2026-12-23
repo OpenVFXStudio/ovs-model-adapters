@@ -1,10 +1,10 @@
 <!-- Made from the entries by scripts/collection.mjs in OpenVFXStudio/Open-VFX-Studio. Change recipe.json, not this page. -->
-# Open VFX Studio 모델 모음
+# Open VFX Studio 모델 어댑터
 
 [English](README.md)
 
-[Open VFX Studio](https://github.com/OpenVFXStudio/Open-VFX-Studio)(OVS)에서 바로 쓸 수 있는 모델이에요. 여기에는 OVS와 모델을 잇는
-작은 파일만 있어요. 모델은 설치할 때 만든 사람들의 Hugging Face나 GitHub 페이지에서 받아요.
+어댑터는 [Open VFX Studio](https://github.com/OpenVFXStudio/Open-VFX-Studio)(OVS)가 내 PC에서 AI 모델을 돌릴 수 있게 이어 주는 작은 코드예요.
+**모델은 여기 없어요.** 설치를 누르면 OVS가 어댑터는 여기서, 모델은 만든 사람들의 Hugging Face나 GitHub 페이지에서 받아요.
 
 <!-- notice -->
 > **OVS 0.2.0부터 쓸 수 있어요. 0.2.0은 아직 나오지 않았어요.** 0.1.9에서는 여기 있는 모델을 설치할 수 없어요. OVS가 읽는 서명된 목록은 0.2.0과
@@ -13,13 +13,13 @@
 
 ## 설치
 
-1. OVS에서 모델 라이브러리를 열고, 모델을 골라 **설치**를 누르세요. 내 그래픽카드에 맞는 파일만 받아요.
+1. OVS에서 모델 라이브러리를 열고, 모델을 골라 **설치**를 누르세요. 내 그래픽카드에 맞는 어댑터만 받아요.
 2. 또는 아래에서 모델 페이지를 열고, 거기 있는 한 문장을 에이전트에게 그대로 전해 주세요.
-3. 맞는 모델이 없으면 에이전트에게 원하는 모델을 말하세요. 내 PC에서 직접 연결해 줘요.
+3. 맞는 모델이 없으면 에이전트에게 원하는 모델을 말하세요. 내 PC에서 어댑터를 직접 만들어 줘요.
 
 ## 모델
 
-| 하는 일 | 모델 수 |  |
+| 하는 일 | 어댑터 수 |  |
 | --- | --: | --- |
 | [소리 깨끗하게](jobs/clean-up-sound.ko.md) | 2 | DPDFNet-8 48 kHz, Voice Isolator v1.5 |
 | [점 따라가기](jobs/follow-points.ko.md) | 1 | AllTracker |
@@ -39,5 +39,5 @@
 - 파일마다 버전을 고정하고, 받을 때 SHA-256으로 확인해요. 목록에는 서명이 있어서, 누가 바꾼 목록은 OVS가 받지 않아요.
 - 업데이트는 라이브러리에서 알려만 줘요. OVS가 마음대로 바꾸지 않아요.
 
-연결 파일은 OVS와 같은 [AGPL-3.0](LICENSE)이에요. 만든 사람들의 코드를 따른 연결에는 그 LICENSE를 함께 넣어요.
-모델은 저마다 만든 사람들의 라이선스를 따르고, 위 표에 적혀 있어요.
+어댑터는 OVS와 같은 [AGPL-3.0](LICENSE)이에요. 만든 사람들의 코드를 따른 어댑터에는 그 LICENSE를 함께 넣어요.
+모델은 저마다 만든 사람들의 라이선스를 따르고, 모델 페이지에 적혀 있어요.

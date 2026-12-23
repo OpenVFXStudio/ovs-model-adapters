@@ -7,7 +7,7 @@ Cuts out people and the main subject, hair included.
 
 ## Use it
 
-OVS has the connection already; the model is downloaded when you install it. In Open VFX Studio, open the model library and press **Install**. Or give your agent this sentence:
+OVS has the adapter already; the model is downloaded when you install it. In Open VFX Studio, open the model library and press **Install**. Or give your agent this sentence:
 
 > In Open VFX Studio, install the model BiRefNet (`birefnet`) from the model library, then remove the background of my clip.
 

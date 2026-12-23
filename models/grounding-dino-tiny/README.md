@@ -7,7 +7,7 @@ Finds things by words, like "trash can". Gives their boxes, so a click is not ne
 
 ## Use it
 
-OVS has the connection already; the model is downloaded when you install it. In Open VFX Studio, open the model library and press **Install**. Or give your agent this sentence:
+OVS has the adapter already; the model is downloaded when you install it. In Open VFX Studio, open the model library and press **Install**. Or give your agent this sentence:
 
 > In Open VFX Studio, install the model Grounding DINO (tiny) (`grounding-dino-tiny`) from the model library, then find what I describe in my video.
 

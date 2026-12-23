@@ -7,7 +7,7 @@ Images in a few seconds, with readable lettering. Photoreal or illustrated; lett
 
 ## Use it
 
-OVS has the connection already; the model is downloaded when you install it. In Open VFX Studio, open the model library and press **Install**. Or give your agent this sentence:
+OVS has the adapter already; the model is downloaded when you install it. In Open VFX Studio, open the model library and press **Install**. Or give your agent this sentence:
 
 > In Open VFX Studio, install the model Z-Image Turbo (`z-image-turbo`) from the model library, then make a picture for my video.
 

@@ -7,7 +7,7 @@ Finds people and their body, hand and face points. For a finer pose guide. Non-c
 
 ## Use it
 
-OVS has the connection already; the model is downloaded when you install it. In Open VFX Studio, open the model library and press **Install**. Or give your agent this sentence:
+OVS has the adapter already; the model is downloaded when you install it. In Open VFX Studio, open the model library and press **Install**. Or give your agent this sentence:
 
 > In Open VFX Studio, install the model DWPose (body, hands and face) (`dwpose`) from the model library, then find the pose, hands and face of the person in my clip.
 

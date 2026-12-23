@@ -7,4 +7,4 @@
 
 | 모델 | NVIDIA | AMD | Intel | Mac | 그래픽카드 없음 | 라이선스 |
 | --- | :-: | :-: | :-: | :-: | :-: | --- |
-| [Z-Image Turbo](../models/z-image-turbo/README.md)<br><sub>몇 초 만에 이미지를 만들고, 글자도 잘 써요. 연결부만 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ✓ | – | – | ○ | – | Apache-2.0 |
+| [Z-Image Turbo](../models/z-image-turbo/README.md)<br><sub>몇 초 만에 이미지를 만들고, 글자도 잘 써요. 어댑터는 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ✓ | – | – | ○ | – | Apache-2.0 |
