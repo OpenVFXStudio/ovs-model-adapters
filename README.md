@@ -4,7 +4,7 @@
 [한국어](README.ko.md)
 
 Models that are ready to use in [Open VFX Studio](https://github.com/OpenVFXStudio/Open-VFX-Studio) (OVS). Each folder here holds only the
-small connection between OVS and a model. The model itself comes from the people who made it, on Hugging Face, when you install it.
+small connection between OVS and a model. The model itself comes from the people who made it, from Hugging Face or GitHub, when you install it.
 
 ## Install
 
@@ -25,6 +25,7 @@ small connection between OVS and a model. The model itself comes from the people
 | Remove the background | [BiRefNet](models/birefnet/README.md)<br><sub>Cuts out people and the main subject, hair included. OVS has the connection; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | MIT |
 | Find things by words | [Grounding DINO (tiny)](models/grounding-dino-tiny/README.md)<br><sub>Finds things by words, like "trash can". OVS has the connection; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
 | Remove things | [LaMa (big)](models/big-lama/README.md)<br><sub>Paints an object out of a video. OVS has the connection; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
+| Upscale | [Real-ESRGAN (fast)](models/real-esrgan/README.md)<br><sub>Makes a video larger and its edges cleaner, quickly and on small graphics cards.</sub> | ○ | CPU | CPU | ○ | ○ | BSD-3-Clause |
 | Smooth slow motion | [RIFE 4.26](models/rife/README.md)<br><sub>Makes the frames between two frames, so slow motion does not stutter.</sub> | ○ | CPU | CPU | ○ | ○ | MIT |
 | Depth and pose | [Depth Anything V2 (small)](models/depth-anything-v2-small/README.md)<br><sub>Makes a depth picture from an image or video. OVS has the connection; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
 | Depth and pose | [ViTPose (body pose)](models/vitpose/README.md)<br><sub>Finds people and their body joints. OVS has the connection; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |

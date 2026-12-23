@@ -1,7 +1,7 @@
 <!-- Made from the entries by scripts/collection.mjs in OpenVFXStudio/Open-VFX-Studio. Change recipe.json, not this page. -->
 # BiRefNet
 
-Cuts out people and the main subject, hair included. Runs its own code from the download (reviewed by OVS, pinned).
+Cuts out people and the main subject, hair included.
 
 **Licence of the model:** MIT · **Download:** about 500 MB
 
@@ -15,11 +15,11 @@ OVS has the connection already; the model is downloaded when you install it. In 
 
 | Graphics card | State | |
 | --- | --- | --- |
-| NVIDIA | Tried | A cut-out of the subject (2026-12-07, RTX 5090, Windows). The driver and the time were not written down.<br>The person cut out of 10 s of 1920x1080 at 24 frames a second, 64.9 s (2026-12-23, RTX 5090, Windows, driver 621.24). Starting included. 3.5 GB of the card's memory.<br>4 GB of graphics memory. |
+| NVIDIA | Tried | One picture of 1280x720 cut out (the middle one of 99), 0.11 s (2026-12-23, RTX 5090, Windows, driver 621.24). 3.0 GB of the card's memory. The masks are those of the makers' own code, but for the rounding of half precision.<br>4 GB of graphics memory. |
 | AMD | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Intel | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Mac | Not tried yet | 4 GB of memory. |
-| No card | Tried | The short run OVS makes after installing it (2026-12-16, processor, with the graphics card hidden, Windows). It took 2 to 20 seconds; the processor and the exact time were not written down.<br>Much slower than with a graphics card.<br>4 GB of memory. |
+| No card | Tried | One picture of 1920x1080 cut out (the middle one of 3), 20.6 s (2026-12-23, AMD Ryzen 7 9800X3D 8-Core Processor, Windows). The masks are those of the makers' own code, at most 1 of 255 apart.<br>Much slower than with a graphics card.<br>4 GB of memory. |
 
 *Not tried yet*: it is made for that card, and nobody has written down a run there. OVS says so and asks before it installs. Removing a model takes its files with it.
 
@@ -29,6 +29,6 @@ No prompt: it cuts out the main subject of the picture (people, hair included); 
 
 ## What is downloaded
 
-- [ZhengPeng7/BiRefNet](https://huggingface.co/ZhengPeng7/BiRefNet/tree/e2bf8e4460fc8fa32bba5ea4d94b3233d367b0e4) at `e2bf8e4460fc`: BiRefNet_config.py, birefnet.py, config.json, model.safetensors
+- [ZhengPeng7/BiRefNet](https://huggingface.co/ZhengPeng7/BiRefNet/tree/e2bf8e4460fc8fa32bba5ea4d94b3233d367b0e4) at `e2bf8e4460fc`: model.safetensors
 
 Each file's SHA-256 is in [recipe.json](recipe.json). Needs Open VFX Studio 0.2.0 or newer.
