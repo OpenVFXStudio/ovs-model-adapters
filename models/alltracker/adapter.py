@@ -316,14 +316,14 @@ def video_size(path: str) -> tuple[int, int]:
 
     hidden = 0x08000000 if os.name == "nt" else 0
     out = subprocess.run(
-        [ffmpeg(), "-nostdin", "-hide_banner", "-loglevel", "error", "-i", path, "-map", "0:v:0", "-frames:v", "1", "-c:v", "ppm",
+        [ffmpeg(), "-nostdin", "-hide_banner", "-loglevel", "error", "-i", path, "-map", "0:v:0", "-frames:v", "1", "-c:v", "png",
          "-f", "image2pipe", "-"],
         capture_output=True, check=False, creationflags=hidden,
     )  # fmt: skip
-    words = out.stdout[:32].split()
-    if len(words) < 3 or words[0] != b"P6":
+    head = out.stdout[:24]
+    if len(head) < 24 or not head.startswith(b"\x89PNG"):
         raise RuntimeError(f"Could not read the video: {out.stderr.decode(errors='replace').strip()[:300]}")
-    return int(words[1]), int(words[2])
+    return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
 
 
 def settings() -> dict:
