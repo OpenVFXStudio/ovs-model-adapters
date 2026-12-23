@@ -1,0 +1,76 @@
+{
+  "id": "rife",
+  "name": "RIFE 4.26",
+  "kind": "video",
+  "capabilities": [
+    "frames-between"
+  ],
+  "summary": "Makes the frames between two frames, so slow motion does not stutter. Small and quick.",
+  "summaryKo": "두 프레임 사이의 프레임을 만들어 슬로 모션이 끊기지 않게 해요. 작고 빨라요.",
+  "guide": "Made for OVS's Smooth in the Speed tab (set_speed with smooth: true), which gives it the real frames and says which moments between them are wanted; it makes no media by itself. It can make any moment, not only the middle. It looks for the motion at the picture's own size, from 2560 x 1600 pixels on at half of it, as its makers advise for 4K. Weak at: hands and thin things that move fast or cross, which smear a little; the slower the clip is filmed (24 or 30 frames a second), the more. Sources: https://github.com/hzwer/Practical-RIFE , https://huggingface.co/hzwer/RIFE and https://arxiv.org/abs/2011.06294",
+  "license": "mit",
+  "commercial": true,
+  "vramGb": 3,
+  "diskGb": 0.023,
+  "platforms": {},
+  "needsOvs": "0.2.0",
+  "job": {
+    "id": "frames-between",
+    "contract": 1
+  },
+  "python": {
+    "torch": true,
+    "packages": []
+  },
+  "files": [
+    {
+      "repo": "hzwer/RIFE",
+      "revision": "01fdc7e97404120c243c3ea7b427046e5dc7643e",
+      "allow": [
+        "RIFEv4.26_0921.zip"
+      ],
+      "sha256": {
+        "RIFEv4.26_0921.zip": "1fa9b9cda3d9b8c3e301359e2595960902f97bf926c08598b0e9957a3f3f760e"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "video",
+      "type": "asset",
+      "label": "Video",
+      "required": true,
+      "accepts": [
+        "video"
+      ]
+    },
+    {
+      "id": "between",
+      "type": "text",
+      "label": "The moments wanted, as JSON [[a, t], ...]: between frame a and the next, t of the way",
+      "required": true
+    }
+  ],
+  "output": "video",
+  "builds": {
+    "nvidia": {
+      "state": "not-tried",
+      "vramGb": 3
+    },
+    "cpu": {
+      "state": "not-tried",
+      "limits": "Slow: for short pieces."
+    },
+    "mac": {
+      "state": "not-tried"
+    },
+    "amd": {
+      "state": "does-not-run",
+      "why": "OVS has no PyTorch for this card yet; the model runs on the processor."
+    },
+    "intel": {
+      "state": "does-not-run",
+      "why": "OVS has no PyTorch for this card yet; the model runs on the processor."
+    }
+  }
+}

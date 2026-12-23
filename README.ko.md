@@ -25,6 +25,7 @@
 | 배경 지우기 | [BiRefNet](models/birefnet/README.md)<br><sub>사람과 주인공을 머리카락까지 오려내요. 연결부만 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ✓ | CPU | CPU | ○ | ✓ | MIT |
 | 말로 물체 찾기 | [Grounding DINO (tiny)](models/grounding-dino-tiny/README.md)<br><sub>"쓰레기통"처럼 말로 물체를 찾아요. 연결부만 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
 | 물체 지우기 | [LaMa (big)](models/big-lama/README.md)<br><sub>영상에서 물체를 지워요. 연결부만 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
+| 부드러운 슬로 모션 | [RIFE 4.26](models/rife/README.md)<br><sub>두 프레임 사이의 프레임을 만들어 슬로 모션이 끊기지 않게 해요.</sub> | ○ | CPU | CPU | ○ | ○ | MIT |
 | 깊이와 포즈 | [Depth Anything V2 (small)](models/depth-anything-v2-small/README.md)<br><sub>그림이나 영상에서 깊이 그림을 만들어요. 연결부만 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
 | 깊이와 포즈 | [ViTPose (body pose)](models/vitpose/README.md)<br><sub>사람을 찾아 몸의 관절을 알려줘요. 연결부만 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
 | 깊이와 포즈 | [DWPose (body, hands and face)](models/dwpose/README.md)<br><sub>사람의 몸, 손, 얼굴 위치를 찾아요. 연결부만 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ○ | CPU | CPU | ○ | ✓ | COCO-WholeBody (CC BY-NC 4.0) training data (상업적으로 쓸 수 없어요) |
