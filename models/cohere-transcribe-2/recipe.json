@@ -92,7 +92,20 @@
   "output": "captions",
   "builds": {
     "nvidia": {
-      "state": "not-tried"
+      "state": "tried",
+      "tried": [
+        {
+          "date": "2026-12-23",
+          "system": "windows",
+          "card": "RTX 5090",
+          "driver": "621.24",
+          "work": "captions from 80 s of Japanese speech, in OVS",
+          "seconds": 15.8,
+          "note": "Also 76 s of Korean in 34.3 s (the first run) and 69 s of English in 15.5 s. The times hold starting Python and the model. Made voices without noise: 1 wrong character in 428 of Japanese, none in 408 of Korean, none in 814 of English."
+        }
+      ],
+      "limits": "About 5.4 GB of the card's memory at most.",
+      "vramGb": 6
     },
     "cpu": {
       "state": "tried",

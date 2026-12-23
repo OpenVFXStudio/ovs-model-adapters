@@ -15,7 +15,7 @@ In Open VFX Studio, open the model library, pick it and press **Install**. Or gi
 
 | Graphics card | State | |
 | --- | --- | --- |
-| NVIDIA | Not tried yet | 6 GB of graphics memory. |
+| NVIDIA | Tried | captions from 80 s of Japanese speech, in OVS, 15.8 s (2026-12-23, RTX 5090, Windows, driver 621.24). Also 76 s of Korean in 34.3 s (the first run) and 69 s of English in 15.5 s. The times hold starting Python and the model. Made voices without noise: 1 wrong character in 428 of Japanese, none in 408 of Korean, none in 814 of English.<br>About 5.4 GB of the card's memory at most.<br>6 GB of graphics memory. |
 | AMD | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Intel | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Mac | Not tried yet | 6 GB of memory. |

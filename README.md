@@ -25,12 +25,12 @@ small connection between OVS and a model. The model itself comes from the people
 | Remove the background | [BiRefNet](models/birefnet/README.md)<br><sub>Cuts out people and the main subject, hair included. OVS has the connection; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | MIT |
 | Find things by words | [Grounding DINO (tiny)](models/grounding-dino-tiny/README.md)<br><sub>Finds things by words, like "trash can". OVS has the connection; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
 | Remove things | [LaMa (big)](models/big-lama/README.md)<br><sub>Paints an object out of a video. OVS has the connection; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
-| Upscale | [Real-ESRGAN (fast)](models/real-esrgan/README.md)<br><sub>Makes a video larger and its edges cleaner, quickly and on small graphics cards.</sub> | ○ | CPU | CPU | ○ | ✓ | BSD-3-Clause |
+| Upscale | [Real-ESRGAN (fast)](models/real-esrgan/README.md)<br><sub>Makes a video larger and its edges cleaner, quickly and on small graphics cards.</sub> | ✓ | CPU | CPU | ○ | ✓ | BSD-3-Clause |
 | Smooth slow motion | [RIFE 4.26](models/rife/README.md)<br><sub>Makes the frames between two frames, so slow motion does not stutter.</sub> | ✓ | CPU | CPU | ○ | ✓ | MIT |
 | Depth and pose | [Depth Anything V2 (small)](models/depth-anything-v2-small/README.md)<br><sub>Makes a depth picture from an image or video. OVS has the connection; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
 | Depth and pose | [ViTPose (body pose)](models/vitpose/README.md)<br><sub>Finds people and their body joints. OVS has the connection; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
 | Depth and pose | [DWPose (body, hands and face)](models/dwpose/README.md)<br><sub>Finds people and their body, hand and face points. OVS has the connection; the model is downloaded.</sub> | ○ | CPU | CPU | ○ | ✓ | COCO-WholeBody (CC BY-NC 4.0) training data (not for commercial use) |
-| Captions | [Cohere Transcribe 2](models/cohere-transcribe-2/README.md)<br><sub>Captions from speech, timed to each word.</sub> | ○ | CPU | CPU | ○ | ✓ | Apache-2.0 |
+| Captions | [Cohere Transcribe 2](models/cohere-transcribe-2/README.md)<br><sub>Captions from speech, timed to each word.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
 | Captions | [Whisper large-v3 turbo](models/whisper-turbo/README.md)<br><sub>Captions from speech, timed to each word. OVS has the connection; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | MIT |
 | Pictures | [Z-Image Turbo](models/z-image-turbo/README.md)<br><sub>Images in a few seconds, with readable lettering. OVS has the connection; the model is downloaded.</sub> | ✓ | – | – | ○ | – | Apache-2.0 |
 
