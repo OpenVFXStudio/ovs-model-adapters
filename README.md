@@ -6,6 +6,9 @@
 Models that are ready to use in [Open VFX Studio](https://github.com/OpenVFXStudio/Open-VFX-Studio) (OVS). Each folder here holds only the
 small connection between OVS and a model. The model itself comes from the people who made it, from Hugging Face or GitHub, when you install it.
 
+> **From OVS 0.2.0 on, which is not out yet.** OVS 0.1.9 cannot install from here. The signed list that OVS reads comes with 0.2.0;
+> until then this page shows what is being made ready.
+
 ## Install
 
 1. In OVS, open the model library, pick a model and press **Install**. OVS takes the files for your graphics card and leaves the rest.
