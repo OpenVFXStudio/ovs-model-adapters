@@ -11,7 +11,7 @@
   "license": "Apache-2.0",
   "commercial": true,
   "reviewed": true,
-  "vramGb": 1,
+  "vramGb": 2,
   "diskGb": 0.52,
   "python": {
     "torch": true,
@@ -80,7 +80,18 @@
   "needsOvs": "0.2.0",
   "builds": {
     "nvidia": {
-      "state": "not-tried"
+      "state": "tried",
+      "tried": [
+        {
+          "date": "2026-12-23",
+          "system": "windows",
+          "card": "RTX 5090",
+          "driver": "621.24",
+          "work": "Pose of one picture of 1920x1080, a person walking; ten pictures one after the other",
+          "seconds": 9.5,
+          "note": "9 to 12 s each, starting included. The joints were on the body in all ten; once it drew a second skeleton on a ponytail. 1.2 GB of the card's memory."
+        }
+      ]
     },
     "amd": {
       "state": "does-not-run",

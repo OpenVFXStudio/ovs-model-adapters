@@ -7,11 +7,11 @@
   ],
   "summary": "Paints an object out of a video. Frame by frame: busy backgrounds may flicker. Weights: TorchScript port of advimman/lama.",
   "summaryKo": "영상에서 물체를 지워요. 프레임마다 따로 칠해서 복잡한 배경은 깜빡일 수 있어요. 가중치: advimman/lama의 TorchScript 포트.",
-  "guide": "Give the clip and the mask of what to remove (make it with make_mask). It paints each frame on its own, so busy or moving backgrounds may flicker; it works best on small objects over plain backgrounds. Source: https://github.com/advimman/lama",
+  "guide": "Give the clip and the mask of what to remove (make it with make_mask). It paints each frame on its own, so busy or moving backgrounds may flicker; it works best on small objects over plain backgrounds. The graphics memory grows with the picture: about 3 GB at 1920x1080, 10 GB at 3840x2160. Source: https://github.com/advimman/lama",
   "license": "Apache-2.0",
   "commercial": true,
   "reviewed": true,
-  "vramGb": 2,
+  "vramGb": 4,
   "diskGb": 0.2,
   "python": {
     "torch": true,
@@ -70,8 +70,18 @@
           "card": "RTX 5090",
           "work": "Removing a thing from a video",
           "note": "The driver and the time were not written down."
+        },
+        {
+          "date": "2026-12-23",
+          "system": "windows",
+          "card": "RTX 5090",
+          "driver": "621.24",
+          "work": "A sign removed from 10 s of 1920x1080 at 24 frames a second, following it with SAM 2.1 included",
+          "seconds": 158.4,
+          "note": "Starting included."
         }
-      ]
+      ],
+      "limits": "The card's memory grows with the picture: 3.2 GB at 1920x1080, about 10 GB at 3840x2160."
     },
     "amd": {
       "state": "does-not-run",

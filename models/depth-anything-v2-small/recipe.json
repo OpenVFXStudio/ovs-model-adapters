@@ -11,7 +11,7 @@
   "license": "Apache-2.0",
   "commercial": true,
   "reviewed": true,
-  "vramGb": 1,
+  "vramGb": 2,
   "diskGb": 0.1,
   "python": {
     "torch": true,
@@ -66,6 +66,15 @@
           "card": "RTX 5090",
           "work": "A depth picture",
           "note": "The driver and the time were not written down."
+        },
+        {
+          "date": "2026-12-23",
+          "system": "windows",
+          "card": "RTX 5090",
+          "driver": "621.24",
+          "work": "Depth of one picture of 1920x1080",
+          "seconds": 7.7,
+          "note": "Starting included. 1.2 GB of the card's memory."
         }
       ]
     },

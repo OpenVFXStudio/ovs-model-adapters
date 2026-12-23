@@ -15,7 +15,7 @@ OVS has the connection already; the model is downloaded when you install it. In 
 
 | Graphics card | State | |
 | --- | --- | --- |
-| NVIDIA | Tried | Captions from speech (2026-12-07, RTX 5090, Windows). The driver and the time were not written down.<br>6 GB of graphics memory. |
+| NVIDIA | Tried | Captions from speech (2026-12-07, RTX 5090, Windows). The driver and the time were not written down.<br>20 s of speech written down with the time of every word, 11.4 s (2026-12-23, RTX 5090, Windows, driver 621.24). Starting included; 8.5 to 13.6 s for four recordings of 10 to 20 s, English and Korean. About 5.5 GB of the card's memory.<br>6 GB of graphics memory. |
 | AMD | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Intel | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Mac | Not tried yet | 6 GB of memory. |

@@ -15,7 +15,7 @@ OVS has the connection already; the model is downloaded when you install it. In 
 
 | Graphics card | State | |
 | --- | --- | --- |
-| NVIDIA | Tried | A mask of a thing in a video, followed through the clip (2026-12-07, RTX 5090, Windows). The driver and the time were not written down.<br>4 GB of graphics memory. |
+| NVIDIA | Tried | A mask of a thing in a video, followed through the clip (2026-12-07, RTX 5090, Windows). The driver and the time were not written down.<br>A person followed through 10 s of 1920x1080 at 24 frames a second, 53.6 s (2026-12-23, RTX 5090, Windows, driver 621.24). Starting included. 1.6 GB of the card's memory, 0.1 GB of it for the last 7 seconds; the PC's own memory grows by about 70 MB a second of clip.<br>4 GB of graphics memory. |
 | AMD | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Intel | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Mac | Not tried yet | 4 GB of memory. |

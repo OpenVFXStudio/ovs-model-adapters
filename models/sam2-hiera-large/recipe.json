@@ -89,6 +89,15 @@
           "card": "RTX 5090",
           "work": "A mask of a thing in a video, followed through the clip",
           "note": "The driver and the time were not written down."
+        },
+        {
+          "date": "2026-12-23",
+          "system": "windows",
+          "card": "RTX 5090",
+          "driver": "621.24",
+          "work": "A person followed through 10 s of 1920x1080 at 24 frames a second",
+          "seconds": 53.6,
+          "note": "Starting included. 1.6 GB of the card's memory, 0.1 GB of it for the last 7 seconds; the PC's own memory grows by about 70 MB a second of clip."
         }
       ]
     },

@@ -12,7 +12,7 @@
   "license": "MIT",
   "commercial": true,
   "reviewed": true,
-  "vramGb": 3,
+  "vramGb": 4,
   "diskGb": 0.5,
   "python": {
     "torch": true,
@@ -73,6 +73,15 @@
           "card": "RTX 5090",
           "work": "A cut-out of the subject",
           "note": "The driver and the time were not written down."
+        },
+        {
+          "date": "2026-12-23",
+          "system": "windows",
+          "card": "RTX 5090",
+          "driver": "621.24",
+          "work": "The person cut out of 10 s of 1920x1080 at 24 frames a second",
+          "seconds": 64.9,
+          "note": "Starting included. 3.5 GB of the card's memory."
         }
       ]
     },

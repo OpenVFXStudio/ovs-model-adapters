@@ -11,7 +11,7 @@
   "license": "Apache-2.0",
   "commercial": true,
   "reviewed": true,
-  "vramGb": 2,
+  "vramGb": 3,
   "diskGb": 0.7,
   "python": {
     "torch": true,
@@ -90,6 +90,15 @@
           "card": "RTX 5090",
           "work": "Finding a thing in a video by words",
           "note": "The driver and the time were not written down."
+        },
+        {
+          "date": "2026-12-23",
+          "system": "windows",
+          "card": "RTX 5090",
+          "driver": "621.24",
+          "work": "\"open sign\" found in one picture of 1920x1080",
+          "seconds": 13.1,
+          "note": "Starting included. 2.9 GB of the card's memory."
         }
       ]
     },

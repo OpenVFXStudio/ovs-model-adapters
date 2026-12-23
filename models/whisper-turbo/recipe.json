@@ -98,6 +98,15 @@
           "card": "RTX 5090",
           "work": "Captions from speech",
           "note": "The driver and the time were not written down."
+        },
+        {
+          "date": "2026-12-23",
+          "system": "windows",
+          "card": "RTX 5090",
+          "driver": "621.24",
+          "work": "20 s of speech written down with the time of every word",
+          "seconds": 11.4,
+          "note": "Starting included; 8.5 to 13.6 s for four recordings of 10 to 20 s, English and Korean. About 5.5 GB of the card's memory."
         }
       ]
     },
