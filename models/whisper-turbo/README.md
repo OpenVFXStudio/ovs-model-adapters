@@ -3,7 +3,7 @@
 
 Captions from speech, timed to each word. About 100 languages, Korean and English included.
 
-**Licence of the model:** MIT · **Download:** about 5 GB
+**Licence of the model:** MIT · **Download:** about 1.62 GB
 
 ## Use it
 
