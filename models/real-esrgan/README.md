@@ -1,0 +1,35 @@
+<!-- Made from the entries by scripts/collection.mjs in OpenVFXStudio/Open-VFX-Studio. Change recipe.json, not this page. -->
+# Real-ESRGAN (fast)
+
+Makes a video larger and its edges cleaner, quickly and on small graphics cards.
+
+**Licence of the model:** BSD-3-Clause · **Download:** about 10 MB
+
+## Use it
+
+In Open VFX Studio, open the model library, pick it and press **Install**. Or give your agent this sentence:
+
+> In Open VFX Studio, install the model Real-ESRGAN (fast) (`ovs.real-esrgan`) from the model library, then make my clip larger and sharper.
+
+## On your PC
+
+| Graphics card | State | |
+| --- | --- | --- |
+| NVIDIA | Not tried yet | 2 GB of graphics memory. |
+| AMD | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
+| Intel | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
+| Mac | Not tried yet | 2 GB of memory. |
+| No card | Not tried yet | Slow: for short clips.<br>2 GB of memory. |
+
+*Not tried yet*: it is made for that card, and nobody has written down a run there. OVS says so and asks before it installs. Removing a model takes its files with it.
+
+## Good to know
+
+Real-ESRGAN general x4v3 (Xintao Wang and others, 2022, BSD 3-Clause), the makers' small network for any kind of picture. OVS runs it from Upscale and from upscale_clip, which say the size; there is no prompt. It draws every frame four times as large by itself, then brings it to the size asked for; each frame's colour and light are kept from the source. The makers publish two sets of weights and mix them: "clean" 100 takes out the most noise and compression and can look smooth, 0 leaves the grain. 50 is the usual one. What to expect, measured by us on clips of 1920x1080: about 2 to 5 seconds for 49 frames and under 1 GB of memory on an RTX 5090; drawn pictures and lettering gain the most; faces and small detail are sharpened, not made anew. It is made for speed: a badly damaged or very old video needs a larger model. Sources: https://github.com/xinntao/Real-ESRGAN , https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.5.0 , https://arxiv.org/abs/2107.10833
+
+## What is downloaded
+
+- [xinntao/Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.5.0), its makers' release v0.2.5.0: realesr-general-x4v3.pth
+- [xinntao/Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.5.0), its makers' release v0.2.5.0: realesr-general-wdn-x4v3.pth
+
+Each file's SHA-256 is in [recipe.json](recipe.json). Needs Open VFX Studio 0.2.0 or newer.
