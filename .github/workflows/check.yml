@@ -2,9 +2,9 @@
 # maintainer's PC (scripts/collection.mjs release): a key kept here would sign whatever somebody pushes who got into
 # the GitHub account.
 name: check
-# Until OVS 0.2.0 is out it is started by hand only: the script it runs comes to the public program with that release.
-# Then: `push:` and `pull_request:` in place of `workflow_dispatch:`.
 on:
+  push:
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
