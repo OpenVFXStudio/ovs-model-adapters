@@ -7,11 +7,6 @@ An adapter is the small piece of code that lets [Open VFX Studio](https://github
 on your PC. **There are no models in here.** When you install one, OVS takes its adapter from this page and downloads the model itself from
 the people who made it, on Hugging Face or GitHub.
 
-<!-- notice -->
-> **From OVS 0.2.0 on, which is not out yet.** OVS 0.1.9 cannot install from here. The signed list that OVS reads comes with 0.2.0;
-> until then this page shows what is being made ready.
-<!-- /notice -->
-
 ## Install
 
 1. In OVS, open the model library, pick a model and press **Install**. OVS takes the adapter for your graphics card and leaves the rest.
