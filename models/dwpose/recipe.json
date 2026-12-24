@@ -75,7 +75,17 @@
       "why": "OVS has no PyTorch for this card yet; the model runs on the processor."
     },
     "mps": {
-      "state": "not-tried"
+      "state": "tried",
+      "tried": [
+        {
+          "date": "2026-12-24",
+          "system": "macos",
+          "card": "Apple M1 Pro with 32 GB",
+          "work": "One picture, from OVS",
+          "seconds": 1.5,
+          "note": "3.6 s the first time. It runs on the processor. Its person finder passed over a drawn person; with the place given by hand the joints were right. Not tried with a photo."
+        }
+      ]
     },
     "cpu": {
       "state": "tried",

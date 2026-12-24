@@ -18,10 +18,8 @@ OVS has the adapter already; the model is downloaded when you install it. In Ope
 | NVIDIA (CUDA) | Tried | One picture of 1280x720 cut out (the middle one of 99), 0.11 s (2026-12-23, RTX 5090, Windows, driver 621.24). 3.0 GB of the card's memory. The masks are those of the makers' own code, but for the rounding of half precision.<br>4 GB of graphics memory. |
 | AMD (ROCm) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Intel (XPU) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
-| Mac (MPS) | Not tried yet | 4 GB of memory. |
+| Mac (MPS) | Tried | A one-second clip cut out, from the button in OVS (60 frames with the room at both ends), 89 s (2026-12-24, Apple M1 Pro with 32 GB, macOS). About 1.5 s a frame. The masks are those of the processor but for the rounding of half precision.<br>6 GB of memory. |
 | No card | Tried | One picture of 1920x1080 cut out (the middle one of 3), 20.6 s (2026-12-23, AMD Ryzen 7 9800X3D 8-Core Processor, Windows). The masks are those of the makers' own code, at most 1 of 255 apart.<br>Much slower than with a graphics card.<br>4 GB of memory. |
-
-*Not tried yet*: it is made for that card, and nobody has written down a run there. OVS says so and asks before it installs. Removing a model takes its files with it.
 
 ## Good to know
 

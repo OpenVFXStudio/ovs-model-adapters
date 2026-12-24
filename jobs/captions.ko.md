@@ -8,4 +8,4 @@
 | 모델 | NVIDIA | AMD | Intel | Mac | 그래픽카드 없음 | 라이선스 |
 | --- | :-: | :-: | :-: | :-: | :-: | --- |
 | [Cohere Transcribe 2](../models/cohere-transcribe-2/README.md)<br><sub>말소리로 자막을 만들고, 단어마다 시간을 맞춰요.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
-| [Whisper large-v3 turbo](../models/whisper-turbo/README.md)<br><sub>말소리로 자막을 만들고, 단어마다 시간을 맞춰요. 어댑터는 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ✓ | CPU | CPU | ○ | ✓ | MIT |
+| [Whisper large-v3 turbo](../models/whisper-turbo/README.md)<br><sub>말소리로 자막을 만들고, 단어마다 시간을 맞춰요. 어댑터는 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ✓ | CPU | CPU | ✓ | ✓ | MIT |

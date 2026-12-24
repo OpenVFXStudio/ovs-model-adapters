@@ -7,4 +7,4 @@
 
 | 모델 | NVIDIA | AMD | Intel | Mac | 그래픽카드 없음 | 라이선스 |
 | --- | :-: | :-: | :-: | :-: | :-: | --- |
-| [BiRefNet](../models/birefnet/README.md)<br><sub>사람과 주인공을 머리카락까지 오려내요. 어댑터는 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ✓ | CPU | CPU | ○ | ✓ | MIT |
+| [BiRefNet](../models/birefnet/README.md)<br><sub>사람과 주인공을 머리카락까지 오려내요. 어댑터는 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ✓ | CPU | CPU | ✓ | ✓ | MIT |

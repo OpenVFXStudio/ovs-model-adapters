@@ -18,7 +18,7 @@ OVS has the adapter already; the model is downloaded when you install it. In Ope
 | NVIDIA (CUDA) | Not tried yet | 1 GB of graphics memory. |
 | AMD (ROCm) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Intel (XPU) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
-| Mac (MPS) | Not tried yet | 1 GB of memory. |
+| Mac (MPS) | Tried | One picture, from OVS, 1.5 s (2026-12-24, Apple M1 Pro with 32 GB, macOS). 3.6 s the first time. It runs on the processor. Its person finder passed over a drawn person; with the place given by hand the joints were right. Not tried with a photo.<br>1 GB of memory. |
 | No card | Tried | The short run OVS makes after installing it (2026-12-16, processor, with the graphics card hidden, Windows). It took 2 to 20 seconds; the processor and the exact time were not written down.<br>Much slower than with a graphics card.<br>1 GB of memory. |
 
 *Not tried yet*: it is made for that card, and nobody has written down a run there. OVS says so and asks before it installs. Removing a model takes its files with it.

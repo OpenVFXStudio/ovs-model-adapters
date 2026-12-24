@@ -110,7 +110,18 @@
       "why": "OVS has no PyTorch for this card yet; the model runs on the processor."
     },
     "mps": {
-      "state": "not-tried"
+      "state": "tried",
+      "tried": [
+        {
+          "date": "2026-12-24",
+          "system": "macos",
+          "card": "Apple M1 Pro with 32 GB",
+          "work": "One picture, the model's start included",
+          "seconds": 10,
+          "note": "1.7 s a frame when it follows something through a clip."
+        }
+      ],
+      "vramGb": 6
     },
     "cpu": {
       "state": "tried",

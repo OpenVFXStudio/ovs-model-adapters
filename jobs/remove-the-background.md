@@ -7,4 +7,4 @@
 
 | Model | NVIDIA | AMD | Intel | Mac | No card | Licence |
 | --- | :-: | :-: | :-: | :-: | :-: | --- |
-| [BiRefNet](../models/birefnet/README.md)<br><sub>Cuts out people and the main subject, hair included. OVS has the adapter; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | MIT |
+| [BiRefNet](../models/birefnet/README.md)<br><sub>Cuts out people and the main subject, hair included. OVS has the adapter; the model is downloaded.</sub> | ✓ | CPU | CPU | ✓ | ✓ | MIT |

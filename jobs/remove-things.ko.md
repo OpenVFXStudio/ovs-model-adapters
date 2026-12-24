@@ -7,4 +7,4 @@
 
 | 모델 | NVIDIA | AMD | Intel | Mac | 그래픽카드 없음 | 라이선스 |
 | --- | :-: | :-: | :-: | :-: | :-: | --- |
-| [LaMa (big)](../models/big-lama/README.md)<br><sub>영상에서 물체를 지워요. 어댑터는 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
+| [LaMa (big)](../models/big-lama/README.md)<br><sub>영상에서 물체를 지워요. 어댑터는 OVS에 있고, 모델은 설치할 때 받아요.</sub> | ✓ | CPU | CPU | ✓ | ✓ | Apache-2.0 |

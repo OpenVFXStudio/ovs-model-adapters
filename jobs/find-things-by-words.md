@@ -7,4 +7,4 @@
 
 | Model | NVIDIA | AMD | Intel | Mac | No card | Licence |
 | --- | :-: | :-: | :-: | :-: | :-: | --- |
-| [Grounding DINO (tiny)](../models/grounding-dino-tiny/README.md)<br><sub>Finds things by words, like "trash can". OVS has the adapter; the model is downloaded.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
+| [Grounding DINO (tiny)](../models/grounding-dino-tiny/README.md)<br><sub>Finds things by words, like "trash can". OVS has the adapter; the model is downloaded.</sub> | ✓ | CPU | CPU | ✓ | ✓ | Apache-2.0 |
