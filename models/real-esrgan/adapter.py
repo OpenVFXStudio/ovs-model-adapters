@@ -61,11 +61,25 @@ def video_size(path: str) -> tuple[int, int]:
     return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
 
 
+def means(x, size):
+    """`adaptive_avg_pool2d`, which PyTorch does on Apple's graphics only where the sizes divide: there the same means by hand."""
+    if x.device.type != "mps" or not (x.shape[2] % size[0] or x.shape[3] % size[1]):
+        return F.adaptive_avg_pool2d(x, size)
+    for dim, few in ((2, size[0]), (3, size[1])):
+        many = x.shape[dim]
+        at = torch.arange(few)[:, None]
+        k = torch.arange(many)[None]
+        of = ((k >= at * many // few) & (k < -(-(at + 1) * many // few))).float()
+        of = (of / of.sum(1, keepdim=True)).to(x)
+        x = of @ x if dim == 2 else x @ of.T
+    return x
+
+
 def own_colours(big, x):
     """`big` with the colour and light of `x`: the network shifts both a little."""
     h, w = x.shape[2:]
     few = (max(1, h // AREA), max(1, w // AREA))
-    off = F.adaptive_avg_pool2d(x, few) - F.adaptive_avg_pool2d(F.interpolate(big, size=(h, w), mode="area"), few)
+    off = means(x, few) - means(means(big, (h, w)), few)
     return big + F.interpolate(off, size=big.shape[2:], mode="bilinear", align_corners=False)
 
 

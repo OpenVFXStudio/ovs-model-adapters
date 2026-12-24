@@ -179,6 +179,20 @@ def head(out: int):
     return nn.Sequential(nn.Conv2d(DIM, 2 * DIM, 3, padding=1), nn.ReLU(), nn.Conv2d(2 * DIM, out, 3, padding=1))
 
 
+def means(x, size):
+    """`adaptive_avg_pool2d`, which PyTorch does on Apple's graphics only where the sizes divide: there the same means by hand."""
+    if x.device.type != "mps" or not (x.shape[2] % size[0] or x.shape[3] % size[1]):
+        return F.adaptive_avg_pool2d(x, size)
+    for dim, few in ((2, size[0]), (3, size[1])):
+        many = x.shape[dim]
+        at = torch.arange(few)[:, None]
+        k = torch.arange(many)[None]
+        of = ((k >= at * many // few) & (k < -(-(at + 1) * many // few))).float()
+        of = (of / of.sum(1, keepdim=True)).to(x)
+        x = of @ x if dim == 2 else x @ of.T
+    return x
+
+
 def likeness(one, many):
     """How like every place of `one` is to every place of each of `many`, at five sizes of `many`."""
     n, c, h, w = many.shape
@@ -186,7 +200,7 @@ def likeness(one, many):
     out = []
     for level in range(LEVELS):
         if level:
-            many = F.interpolate(many, scale_factor=0.5, mode="area")
+            many = means(many, (many.shape[2] // 2, many.shape[3] // 2))
         out.append(((one @ many.flatten(2)) / math.sqrt(c)).view(n * h * w, 1, *many.shape[2:]))
     return out
 
