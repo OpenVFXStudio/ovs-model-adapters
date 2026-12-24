@@ -7,4 +7,4 @@
 
 | 모델 | NVIDIA | AMD | Intel | Mac | 그래픽카드 없음 | 라이선스 |
 | --- | :-: | :-: | :-: | :-: | :-: | --- |
-| [Real-ESRGAN (fast)](../models/real-esrgan/README.md)<br><sub>영상을 키우고 윤곽을 깨끗하게 해요.</sub> | ✓ | CPU | CPU | ○ | ✓ | BSD-3-Clause |
+| [Real-ESRGAN (fast)](../models/real-esrgan/README.md)<br><sub>영상을 키우고 윤곽을 깨끗하게 해요.</sub> | ✓ | CPU | CPU | ✓ | ✓ | BSD-3-Clause |

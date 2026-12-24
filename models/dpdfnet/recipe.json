@@ -92,7 +92,18 @@
       "limits": "In one of our 30 test sounds (a strong fan) the voice came out 1.03 dB quieter, just over our limit of 1 dB; under strong noise its high notes get up to 3 dB quieter. Judged by measuring only, nobody has listened yet. A very deep voice (under about 100 Hz) can come out thinner."
     },
     "mps": {
-      "state": "not-tried"
+      "state": "tried",
+      "tried": [
+        {
+          "date": "2026-12-24",
+          "system": "macos",
+          "card": "Apple M1 Pro with 32 GB",
+          "work": "13.9 s of speech with a steady fan and hum",
+          "seconds": 8,
+          "note": "On the processor. 15.1 dB near to the clean speech, from 3.8. 0.15 GB of memory. Measured only; the voice was a computer's."
+        }
+      ],
+      "limits": "Runs on the processor, which is quick enough. Judged by measuring only, nobody has listened yet."
     },
     "rocm": {
       "state": "does-not-run",

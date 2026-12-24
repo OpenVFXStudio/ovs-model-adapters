@@ -122,7 +122,18 @@
       ]
     },
     "mps": {
-      "state": "not-tried"
+      "state": "tried",
+      "tried": [
+        {
+          "date": "2026-12-24",
+          "system": "macos",
+          "card": "Apple M1 Pro with 32 GB",
+          "work": "6.8 s of Korean speech, in OVS",
+          "seconds": 12,
+          "note": "23 s the first time. 5.6 s of English in 9 s. Every word right, each with its time; the times were not compared with known ones. 6.3 GB of memory."
+        }
+      ],
+      "vramGb": 7
     },
     "rocm": {
       "state": "does-not-run",

@@ -7,5 +7,5 @@
 
 | 모델 | NVIDIA | AMD | Intel | Mac | 그래픽카드 없음 | 라이선스 |
 | --- | :-: | :-: | :-: | :-: | :-: | --- |
-| [DPDFNet-8 48 kHz](../models/dpdfnet/README.md)<br><sub>말소리에서 잡음을 지워요.</sub> | ✓ | CPU | CPU | ○ | ✓ | Apache-2.0 |
-| [Voice Isolator v1.5](../models/voice-isolator/README.md)<br><sub>말소리에서 잡음과 음악 같은 다른 소리를 지우고, 말한 곳의 울림은 그대로 둬요.</sub> | ✓ | CPU | CPU | ○ | ○ | Apache-2.0 |
+| [DPDFNet-8 48 kHz](../models/dpdfnet/README.md)<br><sub>말소리에서 잡음을 지워요.</sub> | ✓ | CPU | CPU | ✓ | ✓ | Apache-2.0 |
+| [Voice Isolator v1.5](../models/voice-isolator/README.md)<br><sub>말소리에서 잡음과 음악 같은 다른 소리를 지우고, 말한 곳의 울림은 그대로 둬요.</sub> | ✓ | CPU | CPU | ✓ | ○ | Apache-2.0 |

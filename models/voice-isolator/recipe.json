@@ -82,8 +82,18 @@
       "limits": "Slow: several times as long as the sound itself. Not measured yet."
     },
     "mps": {
-      "state": "not-tried",
-      "limits": "Runs on the processor, not on Apple's graphics."
+      "state": "tried",
+      "limits": "Runs on the processor, not on Apple's graphics: about five times as long as the sound itself. Judged by measuring only, nobody has listened yet.",
+      "tried": [
+        {
+          "date": "2026-12-24",
+          "system": "macos",
+          "card": "Apple M1 Pro with 32 GB",
+          "work": "13.9 s of speech with a steady fan and hum",
+          "seconds": 69,
+          "note": "On the processor. 15.6 dB near to the clean speech, from 3.8. 4 GB of memory. The time holds starting Python and the model. Measured only; the voice was a computer's."
+        }
+      ]
     },
     "rocm": {
       "state": "does-not-run",

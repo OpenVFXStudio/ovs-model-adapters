@@ -7,4 +7,4 @@
 
 | Model | NVIDIA | AMD | Intel | Mac | No card | Licence |
 | --- | :-: | :-: | :-: | :-: | :-: | --- |
-| [Real-ESRGAN (fast)](../models/real-esrgan/README.md)<br><sub>Makes a video larger and its edges cleaner, quickly and on small graphics cards.</sub> | ✓ | CPU | CPU | ○ | ✓ | BSD-3-Clause |
+| [Real-ESRGAN (fast)](../models/real-esrgan/README.md)<br><sub>Makes a video larger and its edges cleaner, quickly and on small graphics cards.</sub> | ✓ | CPU | CPU | ✓ | ✓ | BSD-3-Clause |

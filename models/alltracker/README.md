@@ -18,7 +18,7 @@ In Open VFX Studio, open the model library, pick it and press **Install**. Or gi
 | NVIDIA (CUDA) | Tried | 32 frames of 320x240 at side 768, 9 points, 4.6 s (2026-12-23, RTX 5090, Windows, driver 621.24). Middle distance 0.1 px, 95 % within 0.24 px; 10 of 51 covered places called seen. 6.0 GB of the card's memory.<br>Says of about one covered point in five that it is seen.<br>7 GB of graphics memory. |
 | AMD (ROCm) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Intel (XPU) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
-| Mac (MPS) | Not tried yet | 6 GB of memory. |
+| Mac (MPS) | Tried | Something followed through 3 s of 1280 x 720 film, with SAM 2.1, in OVS, 58 s (2026-12-24, Apple M1 Pro with 32 GB, macOS). Middle distance 0.3 px, 95 % within 0.8 px (of 1920 across). Works in 9 GB of memory, not in 8. Nothing passed in front of it, so covered places were not tried.<br>9 GB of memory. |
 | No card | Not tried yet | Slow: for short pieces. Works at 512 pixels on the longer side instead of 768.<br>6 GB of memory. |
 
 *Not tried yet*: it is made for that card, and nobody has written down a run there. OVS says so and asks before it installs. Removing a model takes its files with it.

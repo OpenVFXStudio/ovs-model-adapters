@@ -7,4 +7,4 @@
 
 | Model | NVIDIA | AMD | Intel | Mac | No card | Licence |
 | --- | :-: | :-: | :-: | :-: | :-: | --- |
-| [RIFE 4.26](../models/rife/README.md)<br><sub>Makes the frames between two frames, so slow motion does not stutter.</sub> | ✓ | CPU | CPU | ○ | ✓ | MIT |
+| [RIFE 4.26](../models/rife/README.md)<br><sub>Makes the frames between two frames, so slow motion does not stutter.</sub> | ✓ | CPU | CPU | ✓ | ✓ | MIT |

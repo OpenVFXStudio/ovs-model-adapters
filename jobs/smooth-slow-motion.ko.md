@@ -7,4 +7,4 @@
 
 | 모델 | NVIDIA | AMD | Intel | Mac | 그래픽카드 없음 | 라이선스 |
 | --- | :-: | :-: | :-: | :-: | :-: | --- |
-| [RIFE 4.26](../models/rife/README.md)<br><sub>두 프레임 사이의 프레임을 만들어 슬로 모션이 끊기지 않게 해요.</sub> | ✓ | CPU | CPU | ○ | ✓ | MIT |
+| [RIFE 4.26](../models/rife/README.md)<br><sub>두 프레임 사이의 프레임을 만들어 슬로 모션이 끊기지 않게 해요.</sub> | ✓ | CPU | CPU | ✓ | ✓ | MIT |

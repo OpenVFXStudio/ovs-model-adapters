@@ -83,7 +83,18 @@
       "limits": "Slow: for short pieces. Works at 512 pixels on the longer side instead of 768."
     },
     "mps": {
-      "state": "not-tried"
+      "state": "tried",
+      "tried": [
+        {
+          "date": "2026-12-24",
+          "system": "macos",
+          "card": "Apple M1 Pro with 32 GB",
+          "work": "Something followed through 3 s of 1280 x 720 film, with SAM 2.1, in OVS",
+          "seconds": 58,
+          "note": "Middle distance 0.3 px, 95 % within 0.8 px (of 1920 across). Works in 9 GB of memory, not in 8. Nothing passed in front of it, so covered places were not tried."
+        }
+      ],
+      "vramGb": 9
     },
     "rocm": {
       "state": "does-not-run",

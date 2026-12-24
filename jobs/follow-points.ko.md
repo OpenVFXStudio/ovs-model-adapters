@@ -7,4 +7,4 @@
 
 | 모델 | NVIDIA | AMD | Intel | Mac | 그래픽카드 없음 | 라이선스 |
 | --- | :-: | :-: | :-: | :-: | :-: | --- |
-| [AllTracker](../models/alltracker/README.md)<br><sub>영상 속 점들이 앞뒤로 어디에 있는지 끝까지 따라가고, 가려진 때도 알려 줘요.</sub> | ✓ | CPU | CPU | ○ | ○ | MIT |
+| [AllTracker](../models/alltracker/README.md)<br><sub>영상 속 점들이 앞뒤로 어디에 있는지 끝까지 따라가고, 가려진 때도 알려 줘요.</sub> | ✓ | CPU | CPU | ✓ | ○ | MIT |

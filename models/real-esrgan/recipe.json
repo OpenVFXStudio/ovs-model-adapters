@@ -110,7 +110,17 @@
       ]
     },
     "mps": {
-      "state": "not-tried"
+      "state": "tried",
+      "tried": [
+        {
+          "date": "2026-12-24",
+          "system": "macos",
+          "card": "Apple M1 Pro with 32 GB",
+          "work": "1 s of 640 x 360 film made 1920 x 1080, in OVS",
+          "seconds": 12.9,
+          "note": "1.4 GB of memory. The pictures are those of the processor, 1 of 255 apart at most. The time holds starting Python and the model."
+        }
+      ]
     },
     "rocm": {
       "state": "does-not-run",

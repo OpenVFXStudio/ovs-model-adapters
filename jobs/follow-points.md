@@ -7,4 +7,4 @@
 
 | Model | NVIDIA | AMD | Intel | Mac | No card | Licence |
 | --- | :-: | :-: | :-: | :-: | :-: | --- |
-| [AllTracker](../models/alltracker/README.md)<br><sub>Follows points through a whole video, forwards and back from the frame they are on, and says when one is hidden.</sub> | ✓ | CPU | CPU | ○ | ○ | MIT |
+| [AllTracker](../models/alltracker/README.md)<br><sub>Follows points through a whole video, forwards and back from the frame they are on, and says when one is hidden.</sub> | ✓ | CPU | CPU | ✓ | ○ | MIT |
