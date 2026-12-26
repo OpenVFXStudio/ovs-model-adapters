@@ -112,7 +112,8 @@
           "seconds": 14.7,
           "note": "The time holds 9 seconds of loading; the next line of 4 seconds took 2.9 seconds. Copying a voice from a clip ran too; how alike it is was not judged. At most 5.9 GB of the card."
         }
-      ]
+      ],
+      "limits": "Made for cards with 8 GB or more. On a smaller card it is much slower or stops."
     },
     "cpu": {
       "state": "not-tried",
