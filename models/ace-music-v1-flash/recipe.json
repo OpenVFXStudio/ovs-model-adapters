@@ -161,8 +161,19 @@
   "output": "audio",
   "builds": {
     "cuda": {
-      "state": "not-tried",
-      "adapter": "adapter-cuda.py"
+      "state": "tried",
+      "adapter": "adapter-cuda.py",
+      "tried": [
+        {
+          "date": "2026-12-27",
+          "system": "windows",
+          "card": "RTX 5090",
+          "driver": "621.24",
+          "work": "20 seconds of instrumental music",
+          "seconds": 34.8,
+          "note": "The time holds 6 seconds of loading. A song with lyrics of about 20 seconds took 38.3 seconds. At most 12.6 GB of the card."
+        }
+      ]
     },
     "cpu": {
       "state": "does-not-run",

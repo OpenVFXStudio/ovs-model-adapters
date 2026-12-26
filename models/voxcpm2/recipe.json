@@ -101,7 +101,18 @@
   "output": "audio",
   "builds": {
     "cuda": {
-      "state": "not-tried"
+      "state": "tried",
+      "tried": [
+        {
+          "date": "2026-12-27",
+          "system": "windows",
+          "card": "RTX 5090",
+          "driver": "621.24",
+          "work": "5.8 seconds of speech from a voice described in words",
+          "seconds": 14.7,
+          "note": "The time holds 9 seconds of loading; the next line of 4 seconds took 2.9 seconds. Copying a voice from a clip ran too; how alike it is was not judged. At most 5.9 GB of the card."
+        }
+      ]
     },
     "cpu": {
       "state": "not-tried",

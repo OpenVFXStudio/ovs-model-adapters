@@ -15,7 +15,7 @@ In Open VFX Studio, open the model library, pick it and press **Install**. Or gi
 
 | Graphics card | State | |
 | --- | --- | --- |
-| NVIDIA (CUDA) | Not tried yet | 7 GB of graphics memory. |
+| NVIDIA (CUDA) | Tried | 5.8 seconds of speech from a voice described in words, 14.7 s (2026-12-27, RTX 5090, Windows, driver 621.24). The time holds 9 seconds of loading; the next line of 4 seconds took 2.9 seconds. Copying a voice from a clip ran too; how alike it is was not judged. At most 5.9 GB of the card.<br>7 GB of graphics memory. |
 | AMD (ROCm) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Intel (XPU) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Mac (MPS) | Not tried yet | 7 GB of memory. |

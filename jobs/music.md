@@ -7,4 +7,4 @@
 
 | Model | NVIDIA | AMD | Intel | Mac | No card | Licence |
 | --- | :-: | :-: | :-: | :-: | :-: | --- |
-| [ACE Music v1 Flash](../models/ace-music-v1-flash/README.md)<br><sub>Whole songs with singing in many languages, or instrumental music, up to 10 minutes, from a description and lyrics.</sub> | ○ | – | – | – | – | ACE Music v1 Flash Community License |
+| [ACE Music v1 Flash](../models/ace-music-v1-flash/README.md)<br><sub>Whole songs with singing in many languages, or instrumental music, up to 10 minutes, from a description and lyrics.</sub> | ✓ | – | – | – | – | ACE Music v1 Flash Community License |

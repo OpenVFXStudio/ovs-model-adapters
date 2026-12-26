@@ -7,4 +7,4 @@
 
 | Model | NVIDIA | AMD | Intel | Mac | No card | Licence |
 | --- | :-: | :-: | :-: | :-: | :-: | --- |
-| [VoxCPM2](../models/voxcpm2/README.md)<br><sub>Speech in 30 languages, in a voice you describe in words or one it hears in a short clip.</sub> | ○ | CPU | CPU | ○ | ○ | Apache-2.0 |
+| [VoxCPM2](../models/voxcpm2/README.md)<br><sub>Speech in 30 languages, in a voice you describe in words or one it hears in a short clip.</sub> | ✓ | CPU | CPU | ○ | ○ | Apache-2.0 |

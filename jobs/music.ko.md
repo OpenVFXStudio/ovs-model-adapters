@@ -7,4 +7,4 @@
 
 | 모델 | NVIDIA | AMD | Intel | Mac | 그래픽카드 없음 | 라이선스 |
 | --- | :-: | :-: | :-: | :-: | :-: | --- |
-| [ACE Music v1 Flash](../models/ace-music-v1-flash/README.md)<br><sub>설명과 가사로 노래 한 곡이나 연주곡을 만들어요.</sub> | ○ | – | – | – | – | ACE Music v1 Flash Community License |
+| [ACE Music v1 Flash](../models/ace-music-v1-flash/README.md)<br><sub>설명과 가사로 노래 한 곡이나 연주곡을 만들어요.</sub> | ✓ | – | – | – | – | ACE Music v1 Flash Community License |

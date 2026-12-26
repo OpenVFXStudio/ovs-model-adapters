@@ -98,7 +98,18 @@
   "output": "audio",
   "builds": {
     "cuda": {
-      "state": "not-tried"
+      "state": "tried",
+      "tried": [
+        {
+          "date": "2026-12-27",
+          "system": "windows",
+          "card": "RTX 5090",
+          "driver": "621.24",
+          "work": "8 seconds of rain on a tin roof, 100 steps",
+          "seconds": 17.2,
+          "note": "The time holds 5 seconds of loading; the next sound took 9.7 seconds. At most 9.2 GB of the card."
+        }
+      ]
     },
     "cpu": {
       "state": "not-tried",

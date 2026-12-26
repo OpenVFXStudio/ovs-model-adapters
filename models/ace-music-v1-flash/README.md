@@ -15,13 +15,11 @@ In Open VFX Studio, open the model library, pick it and press **Install**. Or gi
 
 | Graphics card | State | |
 | --- | --- | --- |
-| NVIDIA (CUDA) | Not tried yet | 14 GB of graphics memory. |
+| NVIDIA (CUDA) | Tried | 20 seconds of instrumental music, 34.8 s (2026-12-27, RTX 5090, Windows, driver 621.24). The time holds 6 seconds of loading. A song with lyrics of about 20 seconds took 38.3 seconds. At most 12.6 GB of the card.<br>14 GB of graphics memory. |
 | AMD (ROCm) | Does not run | OVS has no PyTorch for this card yet. |
 | Intel (XPU) | Does not run | OVS has no PyTorch for this card yet. |
 | Mac (MPS) | Does not run | This adapter runs on NVIDIA cards only. |
 | No card | Does not run | This adapter runs on NVIDIA cards only. |
-
-*Not tried yet*: it is made for that card, and nobody has written down a run there. OVS says so and asks before it installs. Removing a model takes its files with it.
 
 ## Good to know
 

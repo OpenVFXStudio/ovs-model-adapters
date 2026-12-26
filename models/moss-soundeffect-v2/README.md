@@ -15,7 +15,7 @@ In Open VFX Studio, open the model library, pick it and press **Install**. Or gi
 
 | Graphics card | State | |
 | --- | --- | --- |
-| NVIDIA (CUDA) | Not tried yet | 10 GB of graphics memory. |
+| NVIDIA (CUDA) | Tried | 8 seconds of rain on a tin roof, 100 steps, 17.2 s (2026-12-27, RTX 5090, Windows, driver 621.24). The time holds 5 seconds of loading; the next sound took 9.7 seconds. At most 9.2 GB of the card.<br>10 GB of graphics memory. |
 | AMD (ROCm) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Intel (XPU) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Mac (MPS) | Not tried yet | 10 GB of memory. |
