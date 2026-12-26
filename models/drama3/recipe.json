@@ -1,0 +1,180 @@
+{
+  "id": "drama3",
+  "name": "Fish Audio Drama 3",
+  "kind": "audio",
+  "capabilities": [
+    "text-to-speech"
+  ],
+  "needsOvs": "0.2.0",
+  "summary": "Acted speech in more than 80 languages: laughs, whispers and moods from short notes in the text, in the voice of a clip you give.",
+  "summaryKo": "80개가 넘는 언어로 연기하듯 말해요. 글에 짧게 적으면 웃고 속삭이고 화내요. 짧은 녹음을 주면 그 목소리로 말해요.",
+  "guide": "Fish Audio Drama 3 (Oct 2026; 35B mixture-of-experts, 3B active; leads open-weights TTS on the Artificial Analysis arena), run here from the int4 weights fishaudio/drama-3-int4 with the makers' own code. Speaks 80+ languages at 44.1 kHz mono and acts: emotion, laughs, sighs, whispers. Built with Fish Audio.\nVOICE: give 'reference' (an audio asset: a clean 5-15 s clip of one speaker; up to 30 s is read) AND 'reference_text' (the exact words spoken in that clip; required with a reference: get them with a speech-to-text model if you do not have them). The output copies the reference's sound and bandwidth, so use a clean 44.1 kHz clip; a 16 kHz clip gives duller speech. Without a reference the model picks a voice itself. Same voice across many lines: always the same clip, the same reference_text and a fixed seed (default 7).\nDELIVERY (inline, free natural language; no fixed list, any short description works): (1) Style prefix at the start of a line sets the whole line: '[with bright eager excitement] We won!', '[icy calm, as if you already accepted it] Fine.', '[amused] ...', '[suspenseful, low and slow] ...'. (2) Point tags where an event or pause should land: [laughs], [laughing], [sighs], [gasps], [pause], [hesitates], [clears throat], [whispering], [softly], [serious], [to herself]. Example: 'Well [sighs] fine, you win. [laughs]'. (3) Scoped tags around words: 'Promise me <whisper>you won't tell her</whisper>.', also <slow>...</slow> and <emphasis>...</emphasis>. (4) Director's note: 'Direction: icy calm, as if you already accepted it. Put the rise on \"goodbye\". Line: So this is goodbye.' (5) Several speakers in one text: <|speaker:0|> ... <|speaker:1|> ... (only speaker 0 takes the reference voice here). Language hint (not spoken): '... [language: en]'. Tags are never read aloud; keep them short and in English.\nWRITING: whole sentences with punctuation; one call can be a line or a paragraph (text over about 300 bytes is split at sentence ends and generated in chunks that see the earlier chunks, so the voice stays the same). 'max_seconds' caps one chunk (default 45).\nSETTINGS: the defaults are what Fish Audio recommends with its own way of drawing: temperature 1.0, top_p 1.0, top_k 0 (no cap). Lower the temperature (0.7) if takes drift: steadier, but flatter; raise it (up to about 1.1) for more acting.\nCHECK EVERY TAKE (listen or speech-to-text): with tags a take occasionally cuts its last words or adds a sound; make it again with another seed. The first call after a while also loads the model.\nLICENCE: Fish Audio Community License v1.0: free for research and non-commercial use, and for commercial use up to 500,000 USD of revenue a year; no hosted speech service; never the voice of an identifiable real person without their consent; do not train other speech models with what it makes. Built with Fish Audio.\nModel: https://huggingface.co/fishaudio/drama-3 , int4 weights: https://huggingface.co/fishaudio/drama-3-int4 , report: https://arxiv.org/abs/2610.18010 , code: https://github.com/fishaudio/fish-speech",
+  "license": "Fish Audio Community License v1.0",
+  "commercial": true,
+  "reviewed": true,
+  "vramGb": 28,
+  "diskGb": 24,
+  "platforms": {},
+  "python": {
+    "torch": true,
+    "packages": [
+      "safetensors==0.8.0",
+      "tokenizers==0.23.3",
+      "numpy==2.5.5"
+    ],
+    "lock": "lock-cuda.txt"
+  },
+  "files": [
+    {
+      "repo": "fishaudio/drama-3-int4",
+      "revision": "a6f588691a13b6607cb09f9800556487ab7aa0fe",
+      "allow": [
+        "codec.pth",
+        "config.json",
+        "model-00001-of-00012.safetensors",
+        "model-00002-of-00012.safetensors",
+        "model-00003-of-00012.safetensors",
+        "model-00004-of-00012.safetensors",
+        "model-00005-of-00012.safetensors",
+        "model-00006-of-00012.safetensors",
+        "model-00007-of-00012.safetensors",
+        "model-00008-of-00012.safetensors",
+        "model-00009-of-00012.safetensors",
+        "model-00010-of-00012.safetensors",
+        "model-00011-of-00012.safetensors",
+        "model-00012-of-00012.safetensors",
+        "model.safetensors.index.json",
+        "tokenizer.json"
+      ],
+      "sha256": {
+        "codec.pth": "74fc41c5a7151c6f350af8bd7e5d6e3accfcc7f3dfbfac23afd35af07052bb2f",
+        "config.json": "496b5d5a033c6497f2db68a6cdfcbe07c37fbe3c43e9c703b3d4f03e7073f5fd",
+        "model-00001-of-00012.safetensors": "1d17414dc1abf63ff063a590b2447d24f6ea7f18d5dd14d00576232231bd1eee",
+        "model-00002-of-00012.safetensors": "77d83c82a83bc02b4893ab22257415806aa8400d2ba31416d26e27d9052b88bc",
+        "model-00003-of-00012.safetensors": "607da15109e98ab1b1de60fc3bb9db3246ce71cd974310f66e5b259c7190d53e",
+        "model-00004-of-00012.safetensors": "476ebbc278d262ba9c9f43dbed0a7194fdd783c3046f418eebafa475fe910a9f",
+        "model-00005-of-00012.safetensors": "204b11abc1e223c05b9b025941b4d9b9e9b71c1d410656d3292d9e1cb909ac53",
+        "model-00006-of-00012.safetensors": "2aa11e163646420fd3cbbe4d28fe258ce64868299c3f4cc08109eda78f69ca40",
+        "model-00007-of-00012.safetensors": "135e10983dee048cb5fd9b1aa54731bb26e7de71a5fb3788a3aa770dfd2b8ab0",
+        "model-00008-of-00012.safetensors": "72ae08e3f7e6bd2f352c882b17e386b74ec898eb0d5f61bb2707b6b6d6c656b1",
+        "model-00009-of-00012.safetensors": "fe327f32b05c4783e63ba63e09e63d4e25c092983533763082e3cdfb5bbfd03c",
+        "model-00010-of-00012.safetensors": "82fc8904de8bdb7d1e30e30a8293075f8a123e9db1cffe5e3a866be286d66121",
+        "model-00011-of-00012.safetensors": "8c627d0980146857c8742ed6841041a9350774d7974796231a8f063bd7d11206",
+        "model-00012-of-00012.safetensors": "2b72dc82f247f36881859ce05d36c8f6b02dfe9fd5fa3237c579b958c07b28a7",
+        "model.safetensors.index.json": "b4efab813630b87ad65f91d6b3b7efb258d92dcc2dee901e7a42697c10b55011",
+        "tokenizer.json": "0e9b9db76b2f0389b04b6ef057a2ac3b89100b7e96f2dd7034d19580a09654d6"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "text",
+      "type": "text",
+      "label": "Text",
+      "required": true,
+      "hint": "What to say, with delivery tags inline: '[amused] Yep. [laughs] ...', '<whisper>...</whisper>'."
+    },
+    {
+      "id": "reference",
+      "type": "asset",
+      "label": "Voice to copy",
+      "required": false,
+      "accepts": [
+        "audio"
+      ],
+      "hint": "A clean 5-15 s clip of one speaker (44.1 kHz is best). Needs its transcript below."
+    },
+    {
+      "id": "reference_text",
+      "type": "text",
+      "label": "Words in the voice clip",
+      "required": false,
+      "hint": "The exact words spoken in the reference clip (required with a reference)."
+    },
+    {
+      "id": "seed",
+      "type": "integer",
+      "label": "Seed",
+      "required": false,
+      "default": 7,
+      "min": 1,
+      "max": 2147483647,
+      "hint": "Same seed, text and voice: same take."
+    },
+    {
+      "id": "temperature",
+      "type": "number",
+      "label": "Temperature",
+      "required": false,
+      "default": 1,
+      "min": 0.1,
+      "max": 1.5,
+      "hint": "1.0 is what the makers recommend; 0.7 is steadier and flatter."
+    },
+    {
+      "id": "top_p",
+      "type": "number",
+      "label": "Top-p",
+      "required": false,
+      "default": 1,
+      "min": 0.1,
+      "max": 1,
+      "hint": "1.0: no cut (what the makers recommend)."
+    },
+    {
+      "id": "top_k",
+      "type": "integer",
+      "label": "Top-k",
+      "required": false,
+      "default": 0,
+      "min": 0,
+      "max": 4097,
+      "hint": "0: no cap (what the makers recommend)."
+    },
+    {
+      "id": "max_seconds",
+      "type": "number",
+      "label": "Longest chunk (s)",
+      "required": false,
+      "default": 45,
+      "min": 2,
+      "max": 47,
+      "hint": "Cap on one generated chunk."
+    }
+  ],
+  "output": "audio",
+  "builds": {
+    "cuda": {
+      "state": "tried",
+      "adapter": "adapter-cuda.py",
+      "limits": "Needs a card with 32 GB.",
+      "tried": [
+        {
+          "date": "2026-12-27",
+          "system": "windows",
+          "card": "RTX 5090",
+          "driver": "621.24",
+          "work": "22 seconds of speech from a paragraph, in two parts",
+          "seconds": 18.6,
+          "note": "Loading takes 11 seconds more. Six lines, among them Korean, a whisper in the voice of a clip and two speakers, were written down again by a listening model without a wrong word; how alike a copied voice is was not judged. At most 26.4 GB of the card, about 28 GB with what PyTorch holds."
+        }
+      ]
+    },
+    "cpu": {
+      "state": "does-not-run",
+      "why": "This adapter runs on NVIDIA cards only."
+    },
+    "mps": {
+      "state": "does-not-run",
+      "why": "This adapter runs on NVIDIA cards only."
+    },
+    "rocm": {
+      "state": "does-not-run",
+      "why": "OVS has no PyTorch for this card yet."
+    },
+    "xpu": {
+      "state": "does-not-run",
+      "why": "OVS has no PyTorch for this card yet."
+    }
+  }
+}
