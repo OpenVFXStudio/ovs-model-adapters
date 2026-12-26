@@ -18,7 +18,7 @@ In Open VFX Studio, open the model library, pick it and press **Install**. Or gi
 | NVIDIA (CUDA) | Tried | 5.8 seconds of speech from a voice described in words, 14.7 s (2026-12-27, RTX 5090, Windows, driver 621.24). The time holds 9 seconds of loading; the next line of 4 seconds took 2.9 seconds. Copying a voice from a clip ran too; how alike it is was not judged. At most 5.9 GB of the card.<br>Made for cards with 8 GB or more. On a smaller card it is much slower or stops.<br>7 GB of graphics memory. |
 | AMD (ROCm) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Intel (XPU) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
-| Mac (MPS) | Not tried yet | 7 GB of memory. |
+| Mac (MPS) | Tried | 6.7 seconds of speech from a voice described in words, 36.6 s (2026-12-27, Apple M1 Pro, macOS, driver macOS 27.3). The time holds 12 seconds of loading; a second run took 35.0 seconds. At most 14 GB of memory.<br>Takes about 14 GB of memory on a Mac. Tried with 32 GB.<br>14 GB of memory. |
 | No card | Not tried yet | Slow without a card. Not measured yet.<br>7 GB of memory. |
 
 *Not tried yet*: it is made for that card, and nobody has written down a run there. OVS says so and asks before it installs. Removing a model takes its files with it.

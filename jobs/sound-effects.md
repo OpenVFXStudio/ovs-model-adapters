@@ -7,4 +7,4 @@
 
 | Model | NVIDIA | AMD | Intel | Mac | No card | Licence |
 | --- | :-: | :-: | :-: | :-: | :-: | --- |
-| [MOSS-SoundEffect v2](../models/moss-soundeffect-v2/README.md)<br><sub>Sound effects and ambience of up to 30 seconds from a description: weather, animals, machines, steps, doors.</sub> | ✓ | CPU | CPU | ○ | ○ | Apache-2.0 |
+| [MOSS-SoundEffect v2](../models/moss-soundeffect-v2/README.md)<br><sub>Sound effects and ambience of up to 30 seconds from a description: weather, animals, machines, steps, doors.</sub> | ✓ | CPU | CPU | ✓ | ○ | Apache-2.0 |

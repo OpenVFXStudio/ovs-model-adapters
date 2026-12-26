@@ -117,7 +117,21 @@
       "limits": "Slow without a card. Not measured yet."
     },
     "mps": {
-      "state": "not-tried"
+      "state": "tried",
+      "adapter": "adapter-mps.py",
+      "tried": [
+        {
+          "date": "2026-12-27",
+          "system": "macos",
+          "card": "Apple M1 Pro",
+          "driver": "macOS 27.3",
+          "work": "5 seconds of rain on a tin roof with thunder, 100 steps",
+          "seconds": 505,
+          "note": "The time holds 7 seconds of loading; 50 steps took 252 seconds. At most 12.2 GB of memory. Judged by its picture, nobody has listened yet."
+        }
+      ],
+      "limits": "Slow on a Mac: about 5 seconds a step on an M1 Pro, whatever the length, so over 8 minutes for a sound.",
+      "vramGb": 12.5
     },
     "rocm": {
       "state": "does-not-run",

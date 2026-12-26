@@ -18,7 +18,7 @@ In Open VFX Studio, open the model library, pick it and press **Install**. Or gi
 | NVIDIA (CUDA) | Tried | 8 seconds of rain on a tin roof, 100 steps, 17.2 s (2026-12-27, RTX 5090, Windows, driver 621.24). The time holds 5 seconds of loading; the next sound took 9.7 seconds. At most 9.2 GB of the card.<br>Made for cards with 12 GB or more; close other programs on a 10 GB card. On a smaller card it is much slower or stops.<br>10 GB of graphics memory. |
 | AMD (ROCm) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
 | Intel (XPU) | Without the card | OVS has no PyTorch for this card yet; the model runs on the processor. |
-| Mac (MPS) | Not tried yet | 10 GB of memory. |
+| Mac (MPS) | Tried | 5 seconds of rain on a tin roof with thunder, 100 steps, 505 s (2026-12-27, Apple M1 Pro, macOS, driver macOS 27.3). The time holds 7 seconds of loading; 50 steps took 252 seconds. At most 12.2 GB of memory. Judged by its picture, nobody has listened yet.<br>Slow on a Mac: about 5 seconds a step on an M1 Pro, whatever the length, so over 8 minutes for a sound.<br>12.5 GB of memory. |
 | No card | Not tried yet | Slow without a card. Not measured yet.<br>10 GB of memory. |
 
 *Not tried yet*: it is made for that card, and nobody has written down a run there. OVS says so and asks before it installs. Removing a model takes its files with it.

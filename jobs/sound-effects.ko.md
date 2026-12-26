@@ -7,4 +7,4 @@
 
 | 모델 | NVIDIA | AMD | Intel | Mac | 그래픽카드 없음 | 라이선스 |
 | --- | :-: | :-: | :-: | :-: | :-: | --- |
-| [MOSS-SoundEffect v2](../models/moss-soundeffect-v2/README.md)<br><sub>설명을 쓰면 효과음과 주변 소리를 30초까지 만들어요.</sub> | ✓ | CPU | CPU | ○ | ○ | Apache-2.0 |
+| [MOSS-SoundEffect v2](../models/moss-soundeffect-v2/README.md)<br><sub>설명을 쓰면 효과음과 주변 소리를 30초까지 만들어요.</sub> | ✓ | CPU | CPU | ✓ | ○ | Apache-2.0 |
