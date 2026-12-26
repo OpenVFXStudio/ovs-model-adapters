@@ -27,6 +27,9 @@
 | [깊이와 포즈](jobs/depth-and-pose.ko.md) | 3 | Depth Anything V2 (small), DWPose (body, hands and face), ViTPose (body pose) |
 | [자막](jobs/captions.ko.md) | 2 | Cohere Transcribe 2, Whisper large-v3 turbo |
 | [그림](jobs/pictures.ko.md) | 1 | Z-Image Turbo |
+| [말소리](jobs/speech.ko.md) | 1 | VoxCPM2 |
+| [음악](jobs/music.ko.md) | 1 | ACE Music v1 Flash |
+| [효과음](jobs/sound-effects.ko.md) | 1 | MOSS-SoundEffect v2 |
 
 ## 이 목록은 이렇게 관리해요
 

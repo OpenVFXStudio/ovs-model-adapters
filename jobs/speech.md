@@ -1,0 +1,10 @@
+<!-- Made from the entries by scripts/collection.mjs in OpenVFXStudio/Open-VFX-Studio. Change recipe.json, not this page. -->
+# Speech
+
+[All models](../README.md) · [한국어](speech.ko.md)
+
+✓ tried on a real PC (its page says which) · ○ made for it, not tried yet: OVS asks before it installs · CPU: works without the card, slower · – does not run
+
+| Model | NVIDIA | AMD | Intel | Mac | No card | Licence |
+| --- | :-: | :-: | :-: | :-: | :-: | --- |
+| [VoxCPM2](../models/voxcpm2/README.md)<br><sub>Speech in 30 languages, in a voice you describe in words or one it hears in a short clip.</sub> | ○ | CPU | CPU | ○ | ○ | Apache-2.0 |

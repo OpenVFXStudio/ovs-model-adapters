@@ -1,0 +1,122 @@
+{
+  "id": "voxcpm2",
+  "name": "VoxCPM2",
+  "kind": "audio",
+  "capabilities": [
+    "text-to-speech"
+  ],
+  "needsOvs": "0.2.0",
+  "summary": "Speech in 30 languages, in a voice you describe in words or one it hears in a short clip.",
+  "summaryKo": "글을 30개 언어로 말해요. 목소리는 말로 설명하거나, 짧은 녹음을 들려줘서 정해요.",
+  "guide": "VoxCPM2 (OpenBMB, 2B, Apache-2.0) speaks text in 30 languages at 48 kHz; no language tag is needed. Three ways to choose the voice, from the model card: (1) Voice design: describe the voice in words (the 'voice' input), e.g. 'A young woman, gentle and sweet voice'; OVS puts it in parentheses before the text, as the card does. Results vary between runs: try 1-3 seeds and keep the one you like, then reuse it as a reference. (2) Cloning: give a short clean clip of the voice ('reference', an audio asset of the project); 'voice' then steers the style only ('slightly faster, cheerful tone'). (3) Same voice across many lines: always pass the same reference clip and the same seed. Settings: cfg 2.0 and 10 steps are the card's defaults (12 is a little cleaner). Write full sentences with punctuation; spell out numbers, dates and symbols. Long text: one or two sentences per call keeps the pacing natural; join the takes on the timeline. Check every take by listening (or with a speech-to-text model): a take can drop or repeat a word; try another seed. The denoiser and the text normalizer of the repository are not used. Model card: https://huggingface.co/openbmb/VoxCPM2 ; code and docs: https://github.com/OpenBMB/VoxCPM , https://voxcpm.readthedocs.io . The adapter holds the speaking part of the makers' package voxcpm 2.0.3.",
+  "license": "Apache-2.0",
+  "commercial": true,
+  "reviewed": true,
+  "vramGb": 7,
+  "diskGb": 4.96,
+  "platforms": {},
+  "python": {
+    "torch": true,
+    "packages": [
+      "transformers==5.27.1",
+      "safetensors==0.8.0",
+      "einops==0.8.2",
+      "pydantic==2.14.4",
+      "numpy==2.5.5"
+    ],
+    "lock": "lock.txt"
+  },
+  "files": [
+    {
+      "repo": "openbmb/VoxCPM2",
+      "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+      "allow": [
+        "audiovae.pth",
+        "config.json",
+        "model.safetensors",
+        "special_tokens_map.json",
+        "tokenizer.json",
+        "tokenizer_config.json"
+      ],
+      "sha256": {
+        "audiovae.pth": "94b5d51e107e0507d4acc976cfdadb64edd6fd06d1f751dadbf2fd1594274bf1",
+        "config.json": "405f0dcd92f7feba6011ed4eac5c8d4f74cba9712f07fd5cfa3063bbdd95402c",
+        "model.safetensors": "f7f964cfa9da23653baec6e6f7750719977ad944ed9f95fe52fe3a620506891d",
+        "special_tokens_map.json": "068594063e37662c02b21acf42ebb334ef6a74fb810e68a2368f88f08351de76",
+        "tokenizer.json": "f8984687e4a92a3503d521396d454b7d68e9fdaab2a0288eb3536c7c1aa4bc20",
+        "tokenizer_config.json": "e78a3ebb48a0b9437efd1823b6b726c823da89e49dd8bcc90c02419d9baa772b"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "text",
+      "type": "text",
+      "label": "Text",
+      "required": true,
+      "hint": "What to say, in full sentences with punctuation. Spell out numbers and symbols."
+    },
+    {
+      "id": "reference",
+      "type": "asset",
+      "label": "Voice to copy",
+      "required": false,
+      "hint": "An audio asset: a short clean clip (5-15 s) of the voice to speak in."
+    },
+    {
+      "id": "voice",
+      "type": "text",
+      "label": "Voice or style in words",
+      "required": false,
+      "hint": "Without a reference: the voice (e.g. 'A calm man in his forties, warm and low'). With one: the style (e.g. 'slightly faster, cheerful')."
+    },
+    {
+      "id": "seed",
+      "type": "integer",
+      "label": "Seed",
+      "required": false,
+      "min": 0,
+      "max": 2147483647,
+      "hint": "Same seed, text and voice: same take."
+    },
+    {
+      "id": "steps",
+      "type": "integer",
+      "label": "Steps",
+      "required": false,
+      "min": 4,
+      "max": 30,
+      "hint": "Diffusion steps; 10 is the card's default, 12 a little cleaner."
+    },
+    {
+      "id": "cfg",
+      "type": "number",
+      "label": "Guidance",
+      "required": false,
+      "min": 1,
+      "max": 4,
+      "hint": "2.0 is the card's default."
+    }
+  ],
+  "output": "audio",
+  "builds": {
+    "cuda": {
+      "state": "not-tried"
+    },
+    "cpu": {
+      "state": "not-tried",
+      "limits": "Slow without a card. Not measured yet."
+    },
+    "mps": {
+      "state": "not-tried"
+    },
+    "rocm": {
+      "state": "does-not-run",
+      "why": "OVS has no PyTorch for this card yet; the model runs on the processor."
+    },
+    "xpu": {
+      "state": "does-not-run",
+      "why": "OVS has no PyTorch for this card yet; the model runs on the processor."
+    }
+  }
+}

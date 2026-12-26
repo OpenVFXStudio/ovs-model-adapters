@@ -1,0 +1,5 @@
+ACE Music v1 Flash is licensed under the ACE Music v1 Flash Community License Agreement, Copyright © 2026 TimeDomain, Inc. All Rights Reserved.
+
+The weights come from their makers and are not here. adapter-cuda.py holds a part of the makers' package acemusic 0.3.3,
+https://github.com/ACE-Music/ACE-Music-V1-Flash at commit 9354d79f0c4bb25ceb14e4a96ebf69d5f9c74c3c (Apache-2.0, see LICENSE),
+changed as its first lines say. ACE Music: https://acemusic.ai

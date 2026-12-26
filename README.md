@@ -28,6 +28,9 @@ the people who made it, on Hugging Face or GitHub.
 | [Depth and pose](jobs/depth-and-pose.md) | 3 | Depth Anything V2 (small), DWPose (body, hands and face), ViTPose (body pose) |
 | [Captions](jobs/captions.md) | 2 | Cohere Transcribe 2, Whisper large-v3 turbo |
 | [Pictures](jobs/pictures.md) | 1 | Z-Image Turbo |
+| [Speech](jobs/speech.md) | 1 | VoxCPM2 |
+| [Music](jobs/music.md) | 1 | ACE Music v1 Flash |
+| [Sound effects](jobs/sound-effects.md) | 1 | MOSS-SoundEffect v2 |
 
 ## How this list is kept
 

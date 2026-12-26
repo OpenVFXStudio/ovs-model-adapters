@@ -1,0 +1,184 @@
+{
+  "id": "ace-music-v1-flash",
+  "name": "ACE Music v1 Flash",
+  "kind": "audio",
+  "capabilities": [
+    "text-to-music",
+    "text-to-audio"
+  ],
+  "needsOvs": "0.2.0",
+  "summary": "Whole songs with singing in many languages, or instrumental music, up to 10 minutes, from a description and lyrics.",
+  "summaryKo": "설명과 가사로 노래 한 곡이나 연주곡을 만들어요. 여러 언어로 부르고, 길이는 10분까지예요.",
+  "guide": "ACE Music V1 Flash (Dec 2026), run here with the makers' own code (their package acemusic 0.3.3, commit 9354d79) and full BF16 weights, two loop passes, midpoint sampler with 16 steps (the evaluated defaults), the whole song rendered in one pass, decoder in float32. Output: 48 kHz stereo 24-bit WAV, levelled to -16 LUFS by the official export.\nDESCRIPTION: say what a listener would hear, in English, one or two concrete sentences or a tag list (typically about 350 characters). In order of effect: genre/style, voice (or 'instrumental'), the instruments that carry it, mood and how the energy changes, production, tempo. No artist names; no contradictions ('slow, high-energy').\nINSTRUMENTAL / FILM CUE: leave lyrics empty and say 'Instrumental' and 'No vocals'. A list of section tags with no sung lines sets the structure: [Intro - Sub Drone], [Build - Low Strings], [Outro - Held Note].\nLYRICS: one sung phrase per line, in the song's language, sections with tags and a short arrangement note: [Chorus - Full Band, Stacked Harmonies]. Write repeated choruses out. Background vocals in (parentheses). Description and lyrics together at most 4096 characters.\nEXACT VALUES: set length, bpm, key and beats per bar in their fields; words in the description are only hints. The piece can end a little before the length asked for.\nWhen a prompt is nearly right, try a few seeds before rewriting it.\nLANGUAGE: the model finds the lyrics' language itself; name it in its field when the singing comes out in another one.\nLICENCE: ACE Music v1 Flash Community License, on the model page; free for commercial use up to 500,000 USD of revenue a year. The code is Apache-2.0.\nMade by ACE Music: https://acemusic.ai . Model: https://huggingface.co/ACE-Music/ACE-Music-V1-Flash , prompting: https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/PROMPTING.md",
+  "license": "ACE Music v1 Flash Community License",
+  "commercial": true,
+  "reviewed": true,
+  "vramGb": 14,
+  "diskGb": 10.55,
+  "platforms": {},
+  "python": {
+    "torch": true,
+    "packages": [
+      "transformers==5.27.1",
+      "safetensors==0.8.0",
+      "scipy==1.18.1",
+      "pyyaml==6.0.4",
+      "numpy==2.5.5"
+    ],
+    "lock": "lock-cuda.txt"
+  },
+  "files": [
+    {
+      "repo": "ACE-Music/ACE-Music-V1-Flash",
+      "revision": "24af681c6be59f85cca8213a898de2e0b854ea04",
+      "allow": [
+        "LICENSE",
+        "config.json",
+        "decoder/config.json",
+        "decoder/weights.safetensors",
+        "dit/config.json",
+        "dit/tokenizer/merges.txt",
+        "dit/tokenizer/tokenizer.json",
+        "dit/tokenizer/tokenizer_config.json",
+        "dit/tokenizer/vocab.json",
+        "dit/weights.safetensors",
+        "lm/chat_template.jinja",
+        "lm/config.json",
+        "lm/loop/config.json",
+        "lm/loop/weights.safetensors",
+        "lm/model.safetensors",
+        "lm/preprocessor_config.json",
+        "lm/processor_config.json",
+        "lm/tokenizer.json",
+        "lm/tokenizer_config.json"
+      ],
+      "sha256": {
+        "LICENSE": "a1a67b8bb86ac2b13a203a5029acf119c79b72f6e7c8715d848d5fe1316a4f16",
+        "config.json": "5b421ab6ad6abcdfa6ca82b9025d7fb8e2492f9b3cc0650544e4cea8ea639c6c",
+        "decoder/config.json": "f1a440488800691f618fa7a8141dab9802a286f539e0a1ab6be0c885f36fd080",
+        "decoder/weights.safetensors": "e36eb8810b8eb80ab82de01996c911a3633eeb4b7ddb0c54c7ca469219790d77",
+        "dit/config.json": "4a99c114858753c95bc1a11f5a5abcb3b5d3373dd9adbc8c4575ba08682979b4",
+        "dit/tokenizer/merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+        "dit/tokenizer/tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+        "dit/tokenizer/tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c",
+        "dit/tokenizer/vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+        "dit/weights.safetensors": "338b34787ac0dd4b35310de62f6025bd0a1fd4a33e89daf0aa602cc2f1252db9",
+        "lm/chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+        "lm/config.json": "fc4de93e15cbfeda620e3bc1d9d149005fab6d785988f68235aa57f03a7c9a45",
+        "lm/loop/config.json": "f29204824559f53becbb0ac54f29e12ffcc2ea61339c6b63314dbffe9e66a4cf",
+        "lm/loop/weights.safetensors": "c89242cc2f040dc5c845f7c200cc2eb699a5158362968727b1d09ee0beb42c75",
+        "lm/model.safetensors": "f0349b60748138c2fb4cfade8c14ef9bfb6cb42336664b50470fef64fd213f88",
+        "lm/preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "lm/processor_config.json": "d601e2fe0de1bc11852de3aa843f01a1677ca84f4dc743916c9ce4b8d30fb384",
+        "lm/tokenizer.json": "180dc437638af067d84fa6fc44cc14a0073785b6451684dd2a0c25115b4814e9",
+        "lm/tokenizer_config.json": "1c1b379d36cfe15f429377390bbd59f8668051231a5e1ffe0ea0ee32ca3f8937"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "caption",
+      "type": "text",
+      "label": "Description of the music",
+      "required": true,
+      "hint": "What a listener hears, in English: genre, instruments, mood, how it develops, the mix. For a score cue say 'Instrumental' and 'No vocals'."
+    },
+    {
+      "id": "lyrics",
+      "type": "text",
+      "label": "Lyrics (empty = instrumental)",
+      "required": false,
+      "hint": "Sung lines in sections: [Verse 1], [Chorus - Full Band]. Only tags and no lines: an instrumental with that structure."
+    },
+    {
+      "id": "language",
+      "type": "text",
+      "label": "Language of the lyrics",
+      "required": false,
+      "hint": "A code such as en, ko, ja, es or fr. Empty: found from the lyrics."
+    },
+    {
+      "id": "duration",
+      "type": "number",
+      "label": "Length (s)",
+      "required": false,
+      "min": 5,
+      "max": 600,
+      "hint": "Empty: the model decides (30 s or more). It may end a little early."
+    },
+    {
+      "id": "bpm",
+      "type": "number",
+      "label": "Tempo (BPM)",
+      "required": false,
+      "min": 30,
+      "max": 300,
+      "hint": "Fixes the tempo; words in the description are only a hint."
+    },
+    {
+      "id": "keyscale",
+      "type": "text",
+      "label": "Key",
+      "required": false,
+      "hint": "Fixes the key, e.g. 'D minor', 'F# minor', 'B♭ major'."
+    },
+    {
+      "id": "timesignature",
+      "type": "choice",
+      "label": "Beats per bar",
+      "required": false,
+      "options": [
+        "auto",
+        "3",
+        "4",
+        "6"
+      ],
+      "default": "auto"
+    },
+    {
+      "id": "score_first",
+      "type": "choice",
+      "label": "Write a score first",
+      "required": false,
+      "options": [
+        "no",
+        "yes"
+      ],
+      "default": "no",
+      "hint": "yes: the model writes melody and chords (ABC notation) before the music; lyrics come out a little more exact, sound quality measures slightly lower."
+    },
+    {
+      "id": "seed",
+      "type": "integer",
+      "label": "Seed",
+      "required": false,
+      "default": 7,
+      "min": 0,
+      "max": 2147483647,
+      "hint": "Each seed is a different piece for the same description."
+    }
+  ],
+  "output": "audio",
+  "builds": {
+    "cuda": {
+      "state": "not-tried",
+      "adapter": "adapter-cuda.py"
+    },
+    "cpu": {
+      "state": "does-not-run",
+      "why": "This adapter runs on NVIDIA cards only."
+    },
+    "mps": {
+      "state": "does-not-run",
+      "why": "This adapter runs on NVIDIA cards only."
+    },
+    "rocm": {
+      "state": "does-not-run",
+      "why": "OVS has no PyTorch for this card yet."
+    },
+    "xpu": {
+      "state": "does-not-run",
+      "why": "OVS has no PyTorch for this card yet."
+    }
+  }
+}
