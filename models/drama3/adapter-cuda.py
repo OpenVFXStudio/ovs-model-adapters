@@ -12,7 +12,7 @@
 # ours.
 """Fish Audio Drama 3 (int4) for OVS: acted speech in more than 80 languages, in the voice of a clip. Built with Fish Audio.
 
-Weights: https://huggingface.co/fishaudio/drama-3-int4
+Weights: https://huggingface.co/fishaudio/drama-3-int4, or in fewer bits https://huggingface.co/LattifAI/Drama-3-GGUF
 """
 import json
 import os
@@ -39,10 +39,12 @@ from typing import List
 from typing import Literal
 from typing import Optional
 from typing import Union
+import numpy as np
 
-from ovs_engine.util import ffmpeg, model_dir
+from ovs_engine.util import build_settings, ffmpeg, model_dir
 
 REPO = "fishaudio/drama-3-int4"
+GGUF_REPO = "LattifAI/Drama-3-GGUF"  # the same network in fewer bits, for smaller cards
 CARD = "cuda:0"
 _STATE = {}
 
@@ -52,7 +54,6 @@ def told(rounds):
     report, part, parts = _STATE["report"], _STATE["part"], _STATE["parts"]
     for i in rounds:
         if i % 20 == 0:
-            report.check()
             report.message("Speaking part %d of %d: %.0f s so far" % (part + 1, parts, i * 2048 / 44100))
         yield i
 
@@ -857,9 +858,6 @@ class DAC(nn.Module):
         indices_lens = torch.ceil(audio_lengths / self.frame_length).long()
         return indices, indices_lens
 
-    def from_indices(self, indices: torch.Tensor):
-        z = self.quantizer.decode(indices)
-        return self.decoder(z)
 
     def forward(
         self,
@@ -2118,7 +2116,7 @@ class FishOmniBackbone(nn.Module):
 
     def embed(self, input_ids: Tensor) -> Tensor:
         embeddings = self.model.embed_tokens
-        return embeddings(input_ids.to(embeddings.weight.device))
+        return embeddings(input_ids.to(self.lm_head.weight.device))
 
     def forward(
         self,
@@ -3539,6 +3537,298 @@ def fill_backbone(backbone, root, heard):
         raise ValueError("%d tensors are not in the weights, such as %s" % (len(missing), min(missing)))
 
 
+# ---- GGUF: ggml's packed blocks, unpacked on the card. The layouts and the tables are those of the package `gguf` of
+# ggml-org (MIT, see NOTICE), written anew for torch. A block holds 256 weights: each kind takes the blocks as bytes
+# [n, size] and gives whole numbers [n, groups, -1] and what each group is multiplied by [n, groups].
+
+
+def half(b):
+    return b.contiguous().view(torch.float16).float()
+
+
+def word(b):
+    return b.contiguous().view(torch.int16).int() & 0xFFFF
+
+
+def bits(b, steps, mask):
+    """Each number shifted down by each of `steps`, with the bits of `mask` kept, in a new last dimension."""
+    tables = _STATE.setdefault("tables", {})
+    key = tuple(steps), b.dtype, b.device  # kept: nothing may be copied to the card while a graph is captured
+    if key not in tables:
+        tables[key] = torch.tensor(steps, dtype=b.dtype, device=b.device)
+    return (b.unsqueeze(-1) >> tables[key]) & mask
+
+
+def table(name, device):
+    """A codebook of ggml with every pattern of signs already in it: eight (IQ3_XXS: four) signed bytes in one number."""
+    tables = _STATE.setdefault("tables", {})
+    if name not in tables:
+        from gguf import quants
+
+        bytes7 = torch.frombuffer(bytearray(quants.IQ2_XXS.ksigns), dtype=torch.uint8).int()
+        if name == "signs":
+            tables[name] = bytes7.to(device)
+            return tables[name]
+        kind = getattr(quants, name)
+        kind.init_grid()
+        grid = torch.from_numpy(kind.grid.copy()).view(1, *kind.grid_shape)
+        if name == "IQ1_S":  # -1, 0 or 1, moved up or down by an eighth: here in eighths
+            made = torch.cat([8 * grid + 1, 8 * grid - 1])
+        else:
+            signs = {"IQ2_S": torch.arange(256), "IQ3_XXS": torch.arange(16)}.get(name, bytes7)
+            made = grid * (1 - 2 * bits(signs.int(), range(grid.shape[-1]), 1)).unsqueeze(1)
+        whole = torch.int32 if grid.shape[-1] == 4 else torch.int64
+        tables[name] = made.to(torch.int8).contiguous().view(whole).flatten().to(device)
+    return tables[name]
+
+
+def looked_up(name, picks, groups):
+    found = table(name, picks.device).index_select(0, picks.flatten())
+    return found.view(torch.int8).view(len(picks), groups, -1)
+
+
+def q3_k(b):
+    low, high = bits(b[:, 96:104], (0, 4), 15).mT.flatten(1), bits(b[:, 104:108], (0, 2, 4, 6), 3).mT.flatten(1)
+    two = bits(b[:, 32:96].view(-1, 2, 32), (0, 2, 4, 6), 3).mT.flatten(1)
+    top = bits(b[:, :32], range(8), 1).mT.flatten(1)
+    q = (two | top << 2).view(torch.int8) - 4
+    return q.view(-1, 16, 16), half(b[:, 108:]) * ((low | high << 4).float() - 32)
+
+
+def q6_k(b):
+    low = bits(b[:, :128].view(-1, 2, 64), (0, 4), 15).mT.flatten(1)
+    high = bits(b[:, 128:192].view(-1, 2, 32), (0, 2, 4, 6), 3).mT.flatten(1)
+    q = (low | high << 4).view(torch.int8) - 32
+    return q.view(-1, 16, 16), b[:, 192:208].contiguous().view(torch.int8) * half(b[:, 208:])
+
+
+def q8_0(b):
+    return b[:, 2:].contiguous().view(torch.int8).unsqueeze(1), half(b[:, :2])
+
+
+def iq2_xxs(b):
+    words = b[:, 2:].contiguous().view(torch.int32).view(-1, 8, 2)
+    picks = b[:, 2:].view(-1, 8, 8)[..., :4].int() | bits(words[..., 1], (0, 7, 14, 21), 127) << 8
+    return looked_up("IQ2_XXS", picks, 8), half(b[:, :2]) * 0.25 * (0.5 + (words[..., 1] >> 28 & 15))
+
+
+def iq2_xs(b):
+    return looked_up("IQ2_XS", word(b[:, 2:66]), 16), half(b[:, :2]) * 0.25 * (0.5 + bits(b[:, 66:], (0, 4), 15).flatten(1))
+
+
+def iq2_s(b):
+    picks = b[:, 2:34].int() | bits(b[:, 66:74].int(), (0, 2, 4, 6), 3).flatten(1) << 8 | b[:, 34:66].int() << 10
+    return looked_up("IQ2_S", picks, 16), half(b[:, :2]) * 0.25 * (0.5 + bits(b[:, 74:], (0, 4), 15).flatten(1))
+
+
+def iq3_xxs(b):
+    words = b[:, 66:].contiguous().view(torch.int32)
+    signs = table("signs", b.device)[bits(words, (0, 7, 14, 21), 127).flatten(1)]
+    picks = b[:, 2:66].int() | bits(signs, (0, 4), 15).flatten(1) << 8
+    return looked_up("IQ3_XXS", picks, 8), half(b[:, :2]) * 0.5 * (0.5 + (words >> 28 & 15))
+
+
+def iq1_s(b):
+    words = word(b[:, 34:])
+    picks = (b[:, 2:34].int() | bits(words, (0, 3, 6, 9), 7).flatten(1) << 8).view(-1, 8, 4) | (words >> 15 << 11).unsqueeze(-1)
+    return looked_up("IQ1_S", picks, 8), half(b[:, :2]) * 0.125 * (2 * (words >> 12 & 7) + 1)
+
+
+def iq1_m(b):
+    words = word(b[:, 48:])
+    top = words >> 12
+    whole = top[:, :1] | top[:, 1:2] << 4 | top[:, 2:3] << 8 | top[:, 3:] << 12
+    scale = half(whole.to(torch.int32).view(torch.uint8).view(-1, 4)[:, :2])
+    picks = b[:, :32].int() | bits(b[:, 32:48].int(), (0, 4), 15).flatten(1) << 8
+    return looked_up("IQ1_S", picks, 16), scale * 0.125 * (2 * bits(words, (0, 3, 6, 9), 7).flatten(1) + 1)
+
+
+def q4_k(b):
+    d, m, both = b[:, 4:8], b[:, 8:12], b[:, 12:16]
+    scale = torch.cat([d & 63, both & 15 | d >> 2 & 48], 1) * half(b[:, :2])
+    least = torch.cat([m & 63, both >> 4 | m >> 2 & 48], 1) * half(b[:, 2:4])
+    q = bits(b[:, 16:].view(-1, 4, 32), (0, 4), 15).mT.reshape(-1, 8, 32)
+    return q, scale, least
+
+
+KINDS = {
+    "Q3_K": (q3_k, 110),
+    "Q4_K": (q4_k, 144),
+    "Q6_K": (q6_k, 210),
+    "Q8_0": (q8_0, 34),
+    "IQ1_S": (iq1_s, 50),
+    "IQ1_M": (iq1_m, 56),
+    "IQ2_XXS": (iq2_xxs, 66),
+    "IQ2_XS": (iq2_xs, 74),
+    "IQ2_S": (iq2_s, 82),
+    "IQ3_XXS": (iq3_xxs, 98),
+}
+
+
+def unpack(kind, packed, dtype):
+    """Packed rows [..., bytes] -> [..., weights] in dtype."""
+    read, size = KINDS[kind]
+    whole, scale, *least = read(packed.reshape(-1, size))
+    values = whole.to(dtype) * scale.unsqueeze(-1).to(dtype)
+    if least:
+        values = values - least[0].unsqueeze(-1).to(dtype)
+    return values.view(*packed.shape[:-1], -1)
+
+
+class PackedExperts(MoEExperts):
+    """The experts of one layer as the GGUF holds them; only those a token picks are unpacked."""
+
+    def __init__(self, w13, w2):
+        nn.Module.__init__(self)
+        self.num_experts, self.hidden = w2[1].shape[:2]
+        self.kinds = w13[0], w2[0]
+        self.register_buffer("w13", w13[1])
+        self.register_buffer("w2", w2[1])
+
+    def expert_weights(self, index, dtype):
+        return unpack(self.kinds[0], self.w13[index], dtype), unpack(self.kinds[1], self.w2[index], dtype)
+
+
+class PackedEmbedding(nn.Module):
+    """The embeddings as the GGUF holds them; only the rows asked for are unpacked."""
+
+    def __init__(self, kind, rows):
+        super().__init__()
+        self.kind = kind
+        self.register_buffer("rows", rows)
+
+    def forward(self, ids):
+        return unpack(self.kind, self.rows[ids], torch.bfloat16)
+
+
+class Gguf:
+    """The tensors of a GGUF file, read when asked for."""
+
+    def __init__(self, file):
+        from gguf import GGUFReader
+
+        self.reader = GGUFReader(str(file))
+        self.places = {tensor.name: tensor for tensor in self.reader.tensors}
+
+    def packed(self, name, rows=slice(None)):
+        """What kind it is, and its rows on the card as they are in the file."""
+        tensor = self.places[name]
+        return tensor.tensor_type.name, torch.from_numpy(np.array(tensor.data[rows])).to(CARD)
+
+    def whole(self, name, rows=slice(None)):
+        kind, data = self.packed(name, rows)
+        if kind == "BF16":
+            return data.contiguous().view(torch.bfloat16).float()
+        return data.float() if kind in ("F32", "F16") else unpack(kind, data, torch.float32)
+
+
+# Names in the GGUF: what llama.cpp calls the parts of this network.
+GGUF_LAYER = {
+    "input_layernorm": "attn_norm",
+    "post_attention_layernorm": "post_attention_norm",
+    "mlp.gate": "ffn_gate_inp",
+    "mlp.shared_expert.gate_proj": "ffn_gate_shexp",
+    "mlp.shared_expert.up_proj": "ffn_up_shexp",
+    "mlp.shared_expert.down_proj": "ffn_down_shexp",
+    "mlp.shared_expert_gate": "ffn_gate_inp_shexp",
+    "self_attn.q_proj": "attn_q",
+    "self_attn.k_proj": "attn_k",
+    "self_attn.v_proj": "attn_v",
+    "self_attn.o_proj": "attn_output",
+    "self_attn.q_norm": "attn_q_norm",
+    "self_attn.k_norm": "attn_k_norm",
+    "linear_attn.in_proj_qkv": "attn_qkv",
+    "linear_attn.in_proj_z": "attn_gate",
+    "linear_attn.in_proj_b": "ssm_beta",
+    "linear_attn.in_proj_a": "ssm_alpha",
+    "linear_attn.conv1d": "ssm_conv1d",
+    "linear_attn.norm": "ssm_norm",
+    "linear_attn.out_proj": "ssm_out",
+}
+GGUF_TOWER = {
+    "semantic_embedding": "embd",
+    "codebook_embedding": "embd",
+    "enorm": "enorm",
+    "hnorm": "hnorm",
+    "eh_proj": "eh_proj",
+    "final_layernorm": "out_norm",
+    "transformer_layer.attention.wo": "attn_out",
+    "transformer_layer.attention.q_norm": "attn_q_norm",
+    "transformer_layer.attention.k_norm": "attn_k_norm",
+    "transformer_layer.attention_norm": "ln1",
+    "transformer_layer.ffn_norm": "ln2",
+    "transformer_layer.feed_forward.w1": "ffn_gate",
+    "transformer_layer.feed_forward.w2": "ffn_down",
+    "transformer_layer.feed_forward.w3": "ffn_up",
+}
+
+
+def put(place, value, name):
+    if place.numel() != value.numel():
+        raise ValueError("%s is %s in the file, %s here" % (name, tuple(value.shape), tuple(place.shape)))
+    place.copy_(value.view(place.shape))
+
+
+@torch.no_grad()
+def fill_backbone_gguf(backbone, file, heard):
+    """The GGUF into the backbone: experts and embeddings stay as packed as they are, the rest is unpacked to bfloat16."""
+    head = backbone.lm_head.weight
+    put(head, file.whole("output.weight", heard), "output")
+    put(backbone.model.norm.weight, file.whole("output_norm.weight") - 1, "output_norm")
+    backbone.model.embed_tokens = PackedEmbedding(*file.packed("token_embd.weight"))
+    for i, layer in enumerate(backbone.model.layers):
+        at = "blk.%d." % i
+        gate, up = (file.packed(at + "ffn_%s_exps.weight" % part) for part in ("gate", "up"))
+        if gate[0] != up[0]:
+            raise ValueError("the experts of layer %d are not packed the way this adapter reads" % i)
+        w13 = gate[0], torch.cat([gate[1], up[1]], 1)
+        layer.mlp.experts = PackedExperts(w13, file.packed(at + "ffn_down_exps.weight"))
+        for name, place in layer.named_parameters():
+            part, _, kind = name.rpartition(".")
+            if kind == "dt_bias":
+                value = file.whole(at + "ssm_dt.bias")
+            elif kind == "A_log":
+                value = (-file.whole(at + "ssm_a")).log()
+            else:
+                value = file.whole(at + GGUF_LAYER[part] + "." + kind)
+                if part.endswith(("_layernorm", "q_norm", "k_norm")):
+                    value = value - 1  # llama.cpp keeps 1 + weight
+            if part.startswith("linear_attn"):
+                value = heads_back(layer.linear_attn, part.rpartition(".")[2], value)
+            put(place, value, at + name)
+
+
+def heads_back(mixer, part, value):
+    """llama.cpp lays the value heads out as 0, 2, 4 .. 1, 3, 5 ..: back to 0, 1, 2 .."""
+    if part == "norm":
+        return value
+    each = mixer.num_v_heads // mixer.num_k_heads
+    if part == "out_proj":
+        return value.view(len(value), each, mixer.num_k_heads, -1).transpose(1, 2).flatten(1)
+    keys = len(value) - mixer.value_dim if part in ("in_proj_qkv", "conv1d") else 0
+    heads = value[keys:].reshape(each, mixer.num_k_heads, -1).transpose(0, 1).reshape(value[keys:].shape)
+    return torch.cat([value[:keys], heads])
+
+
+@torch.no_grad()
+def fill_tower_gguf(tower, file):
+    """The network that speaks the codes, from the file beside the GGUF."""
+    at = "a.gen.code."
+    books = tower.codebook_embeddings.weight.chunk(len(tower.codebook_heads) + 1)
+    for i, place in enumerate(books):  # one at a time, as a small card has little room left
+        put(place, file.whole(at + "embd.weight", i), "embd")
+    for i, head in enumerate(tower.codebook_heads):
+        put(head.weight, file.whole(at + "head.weight", i), "head")
+    for i, layer in enumerate([*tower.shared_layers, *tower.residual_layers]):
+        for name, place in layer.named_parameters():
+            part, _, _ = name.rpartition(".")
+            if part.endswith("wqkv"):
+                value = torch.cat([file.whole("%sblk.%d.attn_%s.weight" % (at, i, p)) for p in ("q", "gate", "k", "v")])
+            else:
+                value = file.whole("%sblk.%d.%s.weight" % (at, i, GGUF_TOWER[part]))
+            put(place, value - 1 if part.endswith("norm") else value, name)
+
+
 def load_codec(file):
     """The codec of modded_dac_vq.yaml, in float32."""
     weights = torch.load(file, map_location="cpu", mmap=True, weights_only=True)
@@ -3564,33 +3854,59 @@ def load_codec(file):
         if isinstance(part, WindowLimitedTransformer):  # worked out, not in the weights
             turns = precompute_freqs_cis(327680, part.config.head_dim, part.config.rope_base)
             part.register_buffer("freqs_cis", turns, persistent=False)
-    return codec.to(CARD, torch.float32).train(False).requires_grad_(False)
+    codec.to(CARD, torch.float32).train(False).requires_grad_(False)
+    hearing(codec, "cpu")
+    return codec
 
 
-def load(report):
+def hearing(codec, device):
+    """The half of the codec that hears a clip: on the card only while it does."""
+    for part in (codec.encoder, codec.quantizer.downsample, codec.quantizer.pre_module):
+        part.to(device)
+    torch.cuda.empty_cache()
+
+
+def load(report, clip=None):
+    """The network, the codec and the codes of the clip, which is heard first: that needs room of its own on the card."""
+    if "codec" not in _STATE:
+        torch.backends.cudnn.allow_tf32 = torch.backends.cuda.matmul.allow_tf32 = False  # the codec in full float32
+        _STATE.update(codec=load_codec(model_dir(REPO) / "codec.pth"), voices={})
+    voice = hear(_STATE["codec"], clip) if clip else None
     if "model" not in _STATE:
         from tokenizers import Tokenizer
 
-        report.message("Loading Drama 3 (about 24 GB)")
+        report.message("Loading Drama 3")
         started, root = time.time(), model_dir(REPO)
-        torch.backends.cudnn.allow_tf32 = torch.backends.cuda.matmul.allow_tf32 = False  # the codec in full float32
-        config = FishOmniConfig.from_dict(json.loads((root / "config.json").read_text(encoding="utf-8")))
+        settings = json.loads((root / "config.json").read_text(encoding="utf-8"))
+        name = build_settings().get("gguf")
+        file = Gguf(model_dir(GGUF_REPO) / name) if name else None
+        if file:  # some of the files leave out the experts that are picked least
+            settings["text_config"]["num_experts"] = file.places["blk.0.ffn_gate_inp.weight"].data.shape[0]
+        config = FishOmniConfig.from_dict(settings)
         with torch.device("meta"):
             backbone = FishOmniBackbone(config.text, dtype=torch.bfloat16)
             tower = FishOmniAudioDecoder(config, dtype=torch.bfloat16)
             heard = [config.eos_token_id, *range(tower.semantic_begin, tower.semantic_end + 1)]  # in the tower's order
             backbone.lm_head = nn.Linear(config.text.hidden_size, len(heard), bias=False, dtype=torch.bfloat16)
-        backbone.to_empty(device=CARD)
-        fill_backbone(backbone, root, sorted(heard))
-        tower.to_empty(device=CARD)
-        load_audio_decoder_weights(tower, tensors(root, ("audio_decoder",)))
+        if file:
+            backbone.model.embed_tokens = nn.Identity()
+            for layer in backbone.model.layers:
+                layer.mlp.experts = nn.Identity()
+            backbone.to_empty(device=CARD)
+            fill_backbone_gguf(backbone, file, sorted(heard))
+            tower.to_empty(device=CARD)
+            fill_tower_gguf(tower, Gguf(model_dir(GGUF_REPO) / "mmproj-drama3-q8_0.gguf"))
+        else:
+            backbone.to_empty(device=CARD)
+            fill_backbone(backbone, root, sorted(heard))
+            tower.to_empty(device=CARD)
+            load_audio_decoder_weights(tower, tensors(root, ("audio_decoder",)))
         tower.reference_sampling = "argmax"  # the makers' own way of drawing, with its settings below
-        codec = load_codec(root / "codec.pth")
         tokenizer = Tokenizer.from_file(str(root / "tokenizer.json"))
         model = FishOmniModel(config, backbone, tower, tokenizer).train(False).requires_grad_(False)
-        _STATE.update(model=model, codec=codec, voices={})
+        _STATE["model"] = model
         print("[drama3] loaded in %.1f s, %.1f GB" % (time.time() - started, torch.cuda.memory_allocated() / 1e9))
-    return _STATE["model"], _STATE["codec"]
+    return _STATE["model"], _STATE["codec"], voice
 
 
 def hear(codec, file):
@@ -3602,9 +3918,21 @@ def hear(codec, file):
         if done.returncode or not done.stdout:
             raise ValueError("no sound could be read from the voice clip")
         sound = torch.frombuffer(bytearray(done.stdout), dtype=torch.float32).to(CARD)
+        hearing(codec, CARD)
         codes, lengths = codec.encode(sound[None, None], torch.tensor([len(sound)], device=CARD))
+        hearing(codec, "cpu")
         _STATE["voices"] = {key: codes[0, :, : int(lengths[0])].cpu()}
     return _STATE["voices"][key]
+
+
+def sounded(codec, codes, step=256, before=64):
+    """The sound of the codes, a few seconds at a time. The decoder looks back only, and by less than before."""
+    hidden, sound = codec.quantizer.decode(codes), []
+    for start in range(0, hidden.shape[-1], step):
+        lead = min(start, before)
+        piece = codec.decoder(hidden[..., start - lead : start + step])[0, 0]
+        sound.append(piece[lead * codec.hop_length :].float().cpu())
+    return torch.cat(sound)
 
 
 def prompt_for(model, text, voice, history):
@@ -3637,8 +3965,8 @@ def generate(inputs, out, report):
     settings["top_k"] = int(number(inputs, "top_k", 0))
     longest = max(8, min(DRAMA3_DEFAULT_MAX_NEW_TOKENS, int(number(inputs, "max_seconds", 45) * 44100 / 2048)))
 
-    model, codec = load(report)
-    voice = ([words], [hear(codec, str(clip))]) if clip else ([], [])
+    model, codec, heard = load(report, str(clip) if clip else None)
+    voice = ([words], [heard]) if clip else ([], [])
     parts, history, sound = split_drama3_text(text) or [text], Drama3History(), []
     _STATE.update(report=report, parts=len(parts))
     torch.cuda.reset_peak_memory_stats()
@@ -3655,7 +3983,7 @@ def generate(inputs, out, report):
             codes = frames[:, 1:].T.contiguous()
             history.push(part, codes)
             torch.cuda.empty_cache()
-            sound.append(codec.from_indices(codes[None].to(CARD))[0, 0].float().cpu())
+            sound.append(sounded(codec, codes[None].to(CARD)))
         report.progress(0.1 + 0.85 * (i + 1) / len(parts))
     if not sound:
         raise RuntimeError("the model made no sound for this text; try another seed")
