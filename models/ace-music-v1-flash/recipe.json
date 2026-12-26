@@ -173,7 +173,8 @@
           "seconds": 34.8,
           "note": "The time holds 6 seconds of loading. A song with lyrics of about 20 seconds took 38.3 seconds. At most 12.6 GB of the card."
         }
-      ]
+      ],
+      "limits": "Made for cards with 16 GB or more. On a smaller card it is much slower or stops."
     },
     "cpu": {
       "state": "does-not-run",

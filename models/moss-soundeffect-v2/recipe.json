@@ -109,7 +109,8 @@
           "seconds": 17.2,
           "note": "The time holds 5 seconds of loading; the next sound took 9.7 seconds. At most 9.2 GB of the card."
         }
-      ]
+      ],
+      "limits": "Made for cards with 12 GB or more; close other programs on a 10 GB card. On a smaller card it is much slower or stops."
     },
     "cpu": {
       "state": "not-tried",
