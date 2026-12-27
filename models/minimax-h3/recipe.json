@@ -8,7 +8,7 @@
   ],
   "summary": "Video with its own sound, 4.5 to 14 seconds: from words, from a first picture, or on the way from a first picture to a last one.",
   "summaryKo": "소리까지 있는 4.5~14초 영상을 만들어요. 글로만, 첫 그림으로, 또는 첫 그림에서 마지막 그림까지 이어서 만들 수 있어요.",
-  "guide": "MiniMax H3, the checkpoint for words and for first and last pictures (FL2VA). Output: 768p (the short edge; 9:16 is 768x1344), 24 fps, 32 kHz stereo sound made with the picture. The length goes to the nearest of 4.46, 5.17, 5.88, 6.58, 7.29, 8.0 ... 14.38 s.\nPICTURES: none = from words; first_frame = the video starts on it; last_frame = it ends on it; both = one continuous way from the first to the last (best as a single shot). They are cropped to the aspect, never stretched; aspect auto takes the picture's own shape.\nPROMPT: English, as H3's own guide says: a timeline of [Shot 1] ... with the style first (Live-action, cinematic / 2D animation, ...), who and what, the actions in order, the camera in words (The camera pushes in with small amplitude at slow speed), speech as (S1) says: <d>[English] line</d>. Put the sounds into 'sound' (1 to 4 sentences) and the music into 'music' (instruments, tempo; empty = none). OVS puts plain words into H3's layout and says where the pictures stand; a prompt already in the layout (integrated_multimodal_description / overall_soundscape / non_diegetic_music) stays as it is. For first and last pictures describe the way between them, not the two pictures again. There is no negative prompt and no guidance.\nSIZE: 30 steps, the makers' number. Fewer are faster and worse: ask the user first. Needs an NVIDIA card of 24 GB or more and 32 GB of RAM or more.\nLicence: MiniMax's community licence. It is free, also for paid work of companies under 20 million US dollars a year that show the name; in the EU, the UK, South Korea and the USA it asks for MiniMax's own permission first (their form: https://platform.minimax.io/h3-license).\nPrompt guide: https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md . Model card: https://huggingface.co/MiniMaxAI/MiniMax-H3 . Smaller weights: https://huggingface.co/unsloth/MiniMax-H3-GGUF .",
+  "guide": "MiniMax H3, the checkpoint for words and for first and last pictures (FL2VA). Output: 768p (the short edge; 9:16 is 768x1344), 24 fps, 32 kHz stereo sound made with the picture. The length goes to the nearest of 4.46, 5.17, 5.88, 6.58, 7.29, 8.0 ... 14.38 s.\nPICTURES: none = from words; first_frame = the video starts on it; last_frame = it ends on it; both = one continuous way from the first to the last (best as a single shot). They are cropped to the aspect, never stretched; aspect auto takes the picture's own shape.\nPROMPT: English, as H3's own guide says: a timeline of [Shot 1] ... with the style first (Live-action, cinematic / 2D animation, ...), who and what, the actions in order, the camera in words (The camera pushes in with small amplitude at slow speed), speech as (S1) says: <d>[English] line</d>. Put the sounds into 'sound' (1 to 4 sentences) and the music into 'music' (instruments, tempo; empty = none). OVS puts plain words into H3's layout and says where the pictures stand; a prompt already in the layout (integrated_multimodal_description / overall_soundscape / non_diegetic_music) stays as it is. For first and last pictures describe the way between them, not the two pictures again. There is no negative prompt and no guidance.\nSIZE: 30 steps, the makers' number. Fewer are faster and worse: ask the user first. Needs an NVIDIA card of 24 GB or more and 48 GB of RAM or more (with 32 GB: \"RAM for waiting models\" set to More in the settings).\nLicence: MiniMax's community licence. It is free, also for paid work of companies under 20 million US dollars a year that show the name \"MiniMax H3\"; in the EU, the UK, South Korea and the USA it asks for MiniMax's own permission first (their form: https://platform.minimax.io/h3-license).\nPrompt guide: https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md . Model card: https://huggingface.co/MiniMaxAI/MiniMax-H3 . Smaller weights: https://huggingface.co/unsloth/MiniMax-H3-GGUF .",
   "license": "MiniMax H3 Community License",
   "vramGb": 24,
   "diskGb": 46,
@@ -147,7 +147,18 @@
   "needsOvs": "0.2.2",
   "builds": {
     "cuda": {
-      "state": "not-tried"
+      "state": "tried",
+      "tried": [
+        {
+          "date": "2026-12-27",
+          "system": "windows",
+          "card": "RTX 5090",
+          "driver": "621.24",
+          "work": "5.17 seconds from a first and a last picture, 1344x768, 30 steps",
+          "seconds": 793,
+          "note": "The time holds 26 seconds of loading; from words alone, with a spoken line, 666 seconds. Up to 28 GB of the card."
+        }
+      ]
     },
     "rocm": {
       "state": "does-not-run",

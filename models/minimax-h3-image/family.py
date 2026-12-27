@@ -12,7 +12,7 @@ import os
 import time
 
 import torch
-from PIL import Image
+from PIL import Image, ImageOps
 from torch import nn
 
 ID = "minimax-h3-image"
@@ -85,8 +85,12 @@ def _gguf_file(path, variant):
 
 
 def _sub(path, part):
-    d = os.path.join(path, part)
-    return d if os.path.isdir(d) else path
+    """The folder `part` of the makers' repository. OVS hands over <snapshot>/<name of the part here>, which is another
+    folder when the makers call it differently (vae_diffusers for the part vae)."""
+    for d in (os.path.join(path, part), os.path.join(os.path.dirname(path), part), path):
+        if os.path.isfile(os.path.join(d, "config.json")):
+            return d
+    raise FileNotFoundError("no %s/config.json near %s" % (part, path))
 
 
 # ---------------------------------------------------------------- weights
@@ -307,8 +311,8 @@ def _retry(part, call, vae=None):
         torch.cuda.empty_cache()
         if not tiles:
             continue
-        if vae is None or not callable(getattr(vae, "enable_tiling", None)):
-            break
+        if vae is None or getattr(vae, "use_tiling", False) or not callable(getattr(vae, "enable_tiling", None)):
+            break  # H3's own VAEs work in tiles from the start
         _RUN["report"].message("In tiles: short of graphics memory")
         vae.enable_tiling()
         try:
@@ -350,6 +354,8 @@ def _hook_text_encoder(te):
     inner, whole = te.model, te.model.forward
 
     def forward(**k):
+        if not _RUN:  # used by a pipeline of its own (kit.pipe), not by `run`
+            return whole(**k)
         r = _RUN["report"]
         r.phase("prompt")
         k["output_hidden_states"] = False
@@ -369,6 +375,8 @@ def _hook_text_encoder(te):
 
 def _hook_transformer(tr):
     def before(module, args, kwargs):
+        if not _RUN:
+            return
         r = _RUN["report"]
         if not _RUN["step"]:
             _turn("transformer")
@@ -379,6 +387,8 @@ def _hook_transformer(tr):
         r.message("Step %d of %d" % (_RUN["step"], _RUN["steps"]))
 
     def after(module, args, kwargs, out):
+        if not _RUN:
+            return
         r = _RUN["report"]
         r.step()
         r.progress(0.05 + 0.85 * _RUN["step"] / _RUN["steps"])
@@ -390,12 +400,16 @@ def _hook_vae(part, vae, tells):
     encode, decode = vae.encode, vae.decode
 
     def enc(x, *a, **k):
+        if not _RUN:
+            return encode(x, *a, **k)
         _turn(part)
         x = x.to(device=_dev(), dtype=torch.float32)
         with torch.no_grad():
             return _retry(part, lambda: encode(x, *a, **k), vae)
 
     def dec(z, *a, **k):
+        if not _RUN:
+            return decode(z, *a, **k)
         r = _RUN["report"]
         _turn(part)
         if not _RUN["decoding"]:
@@ -417,7 +431,16 @@ def _once(part, hook):
 
 def _picture(v):
     path = v.get("path") if isinstance(v, dict) else v
-    return Image.open(path).convert("RGB") if path else None
+    # A phone writes beside the picture which way up it is.
+    return ImageOps.exif_transpose(Image.open(path)).convert("RGB") if path else None
+
+
+def _fits(report):
+    """Its parts go onto the card whole, one after another: said before minutes of reading the prompt."""
+    for part in PARTS:
+        if report.place(part) == "offload":
+            raise RuntimeError("The graphics card is too small for the version of the %s that is installed. Install a smaller one."
+                               % part.replace("_", " "))
 
 
 def _snap(x):
@@ -470,6 +493,7 @@ def run(pipe, inputs, out, report):
     prompt = str(inputs.get("prompt") or "").strip()
     if not prompt:
         raise RuntimeError("MiniMax H3-Image needs a prompt")
+    _fits(report)
     pictures = [p for p in (_picture(inputs.get(k)) for k in ("image", "image2", "image3")) if p]
     w, h = size(inputs, pictures)
     seed = int(inputs.get("seed") or 0)

@@ -56,24 +56,6 @@
       "precision": "bf16",
       "variants": [
         {
-          "id": "q8_0",
-          "precision": "q8",
-          "format": "gguf",
-          "file": "minimax_h3_fl2va_pruned-Q8_0.gguf",
-          "files": {
-            "repo": "unsloth/MiniMax-H3-GGUF",
-            "revision": "babc040eff0084465460ead58fdb8ec44296f8dd",
-            "allow": [
-              "minimax_h3_fl2va_pruned-Q8_0.gguf"
-            ],
-            "sha256": {
-              "minimax_h3_fl2va_pruned-Q8_0.gguf": "1c77759fd30e4b41dd4fb341d684518177f544428c6186fd9f5fd96f8ebf55d4"
-            }
-          },
-          "vramGb": 32,
-          "diskGb": 21.44
-        },
-        {
           "id": "q6_k",
           "precision": "q6",
           "format": "gguf",
@@ -155,7 +137,7 @@
               "vae/diffusion_pytorch_model.safetensors.index.json": "15f6d44553c3c616b0dc999920aa784f92ecee7e4201f1f99ac405cfbf3061ca"
             }
           },
-          "vramGb": 5.2,
+          "vramGb": 2.8,
           "diskGb": 10.42
         }
       ]
@@ -180,7 +162,7 @@
               "audio_vae/diffusion_pytorch_model.safetensors": "52c59e67ba8de5477c81bfbced0327aabf500f1bfdeefd5ee754529241cb26cb"
             }
           },
-          "vramGb": 0.61,
+          "vramGb": 0.31,
           "diskGb": 0.61
         }
       ]

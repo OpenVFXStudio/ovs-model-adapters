@@ -131,7 +131,7 @@
               "vae_diffusers/diffusion_pytorch_model.safetensors": "5bb2809698c3989033f719ece2243f277fefedef1dd9a1d05f3d4136b2f93b35"
             }
           },
-          "vramGb": 2.34,
+          "vramGb": 1.17,
           "diskGb": 2.34
         }
       ]

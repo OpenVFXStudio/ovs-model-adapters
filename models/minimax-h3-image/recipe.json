@@ -9,7 +9,7 @@
   ],
   "summary": "Pictures from words, and one to three pictures changed as you say: restored, coloured, turned to night, put together.",
   "summaryKo": "글로 그림을 만들고, 그림 한 장에서 세 장까지 말한 대로 고쳐요. 복원하고, 색을 입히고, 밤으로 바꾸고, 하나로 합쳐요.",
-  "guide": "MiniMax H3-Image makes and changes pictures with one model, in the 6 steps it was made for (that is its full quality; no negative prompt, no guidance).\nPROMPT: English, the whole picture in detail (who and what, the place, light, camera, style); a few words work and give less. To change pictures, give them and write what to do, naming them <Picture 1>, <Picture 2> ... in their order, what changes and what stays ('Turn <Picture 1> into the same scene at night: keep the cabin, the lake and the camera exactly; stars, warm light in the windows').\nSIZE: auto = the first picture's shape when one is given, else 16:9. 4 megapixels, or 16, its best and slower. Needs an NVIDIA card of 24 GB, or 20 GB with the smallest version, and 32 GB of RAM or more.\nGoes well with MiniMax H3: make the first and the last picture here, the video there.\nLicence: MiniMax's community licence. It is free, also for paid work of companies under 20 million US dollars a year that show the name; in the EU, the UK, South Korea and the USA it asks for MiniMax's own permission first (their form: https://platform.minimax.io/h3-license).\nModel card: https://huggingface.co/MiniMaxAI/MiniMax-H3-Image . Smaller weights: https://huggingface.co/unsloth/MiniMax-H3-Image-GGUF .",
+  "guide": "MiniMax H3-Image makes and changes pictures with one model, in the 6 steps it was made for (that is its full quality; no negative prompt, no guidance).\nPROMPT: English, the whole picture in detail (who and what, the place, light, camera, style); a few words work and give less. To change pictures, give them and write what to do, naming them <Picture 1>, <Picture 2> ... in their order, what changes and what stays ('Turn <Picture 1> into the same scene at night: keep the cabin, the lake and the camera exactly; stars, warm light in the windows').\nSIZE: auto = the first picture's shape when one is given, else 16:9. 4 megapixels, or 16, its best and slower. Needs an NVIDIA card of 24 GB, or 20 GB with the smallest version, and 32 GB of RAM or more.\nGoes well with MiniMax H3: make the first and the last picture here, the video there.\nLicence: MiniMax's community licence. It is free, also for paid work of companies under 1 million US dollars a year that show the name \"MiniMax-H3-Image\"; in the EU, the UK, South Korea and the USA it asks for MiniMax's own permission first (ask at https://platform.minimax.io/console/license). So does a service that lets others use the model.\nModel card: https://huggingface.co/MiniMaxAI/MiniMax-H3-Image . Smaller weights: https://huggingface.co/unsloth/MiniMax-H3-Image-GGUF .",
   "license": "MiniMax H3-Image Community License",
   "vramGb": 20,
   "diskGb": 37,
@@ -137,7 +137,18 @@
   "needsOvs": "0.2.2",
   "builds": {
     "cuda": {
-      "state": "not-tried"
+      "state": "tried",
+      "tried": [
+        {
+          "date": "2026-12-27",
+          "system": "windows",
+          "card": "RTX 5090",
+          "driver": "621.24",
+          "work": "a picture from words, 2752x1536, 6 steps",
+          "seconds": 43.1,
+          "note": "The time holds the loading; the next picture took 19.8 seconds, changing a picture 52.2. At most 21.1 GB of the card."
+        }
+      ]
     },
     "rocm": {
       "state": "does-not-run",

@@ -3,7 +3,7 @@
 
 [All models](../README.md) · [한국어](remove-the-background.ko.md)
 
-✓ tried on a real PC (its page says which) · ○ made for it, not tried yet: OVS offers to test it after the install · CPU: works without the card, slower · – does not run
+✓ tried on a real PC (its page says which) · ○ made for it, not tried yet: OVS offers to test it after the install · CPU: works without the card, slower · – not with this connection
 
 | Model | NVIDIA | AMD | Intel | Mac | No card | Licence |
 | --- | :-: | :-: | :-: | :-: | :-: | --- |

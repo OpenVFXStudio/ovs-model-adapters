@@ -18,10 +18,10 @@ In Open VFX Studio, open the model library, pick it and press **Install**. Or gi
 | NVIDIA (CUDA), int4 | Tried | 22 seconds of speech from a paragraph, in two parts, 18.6 s (2026-12-27, RTX 5090, Windows, driver 621.24). Loading takes 11 seconds more. Six lines, among them Korean, a whisper in the voice of a clip and two speakers, were written down again by a listening model without a wrong word; how alike a copied voice is was not judged. At most 26.4 GB of the card, about 28 GB with what PyTorch holds.<br>Fish Audio's own int4 weights: the best quality. For a card with 32 GB.<br>28 GB of graphics memory. 24 GB to download. |
 | NVIDIA (CUDA), 4-bit | Tried | 28.7 seconds of speech in six lines, held to 23.9 GB of the card, 37.1 s (2026-12-27, RTX 5090, Windows, driver 621.24). Not run on a card with 24 GB: a 5090 was held to that much. It took 23.4 GB. The six lines, among them Korean, a whisper in the voice of a clip and two speakers, were written down again by a listening model without a wrong word; how it sounds was not judged.<br>For a card with 24 GB, which it nearly fills: close other programs that use the card. Slower than int4.<br>23 GB of graphics memory. 21.4 GB to download. |
 | NVIDIA (CUDA), 2-bit | Tried | 28.7 seconds of speech in six lines, held to 15.4 GB of the card, 27 s (2026-12-27, RTX 5090, Windows, driver 621.24). Not run on a card with 16 GB: a 5090 was held to that much. It took 14.9 GB. The six lines, among them Korean, a whisper in the voice of a clip and two speakers, were written down again by a listening model without a wrong word; how it sounds was not judged.<br>For a card with 16 GB, which it nearly fills: close other programs that use the card. A quarter of its experts are left out and the rest strongly packed, so rare languages and fine acting can suffer.<br>15 GB of graphics memory. 12.7 GB to download. |
-| AMD (ROCm) | Does not run | OVS has no PyTorch for this card yet. |
-| Intel (XPU) | Does not run | OVS has no PyTorch for this card yet. |
-| Mac (MPS) | Does not run | This adapter runs on NVIDIA cards only. |
-| No card | Does not run | This adapter runs on NVIDIA cards only. |
+| AMD (ROCm) | Not with this connection | OVS has no PyTorch for this card yet. |
+| Intel (XPU) | Not with this connection | OVS has no PyTorch for this card yet. |
+| Mac (MPS) | Not with this connection | This adapter runs on NVIDIA cards only. |
+| No card | Not with this connection | This adapter runs on NVIDIA cards only. |
 
 It comes in several versions, the best first. OVS takes the first one your card holds; you or your agent can choose another.
 

@@ -16,10 +16,10 @@ In Open VFX Studio, open the model library, pick it and press **Install**. Or gi
 | Graphics card | State | |
 | --- | --- | --- |
 | NVIDIA (CUDA) | Tried | A picture from words (2026-12-07, RTX 5090, Windows). The driver and the time were not written down.<br>20 GB of graphics memory. |
-| AMD (ROCm) | Does not run | It needs an NVIDIA card. |
-| Intel (XPU) | Does not run | It needs an NVIDIA card. |
+| AMD (ROCm) | Not with this connection | It needs an NVIDIA card. |
+| Intel (XPU) | Not with this connection | It needs an NVIDIA card. |
 | Mac (MPS) | Tried | One picture of 1024×1024 with lettering, quality Balanced (transformer Q8, text encoder bf16), 298 s (2026-12-27, Apple M1 Pro, macOS, driver macOS 27.3). The time holds 18 seconds of loading; a second run took 298 seconds. At most 25 GB of memory.<br>Slow: about 30 seconds a step on an M1 Pro, nine steps a picture. Takes about 25 GB of memory on a Mac; a Mac with less than 32 GB was not tried.<br>20 GB of memory. |
-| No card | Does not run | It needs a graphics card. |
+| No card | Not with this connection | It needs a graphics card. |
 
 It has several parts, and OVS takes the largest size of each that your card holds. You or your agent can choose others.
 

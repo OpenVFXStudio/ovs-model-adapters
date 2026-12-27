@@ -15,13 +15,11 @@ In Open VFX Studio, open the model library, pick it and press **Install**. Or gi
 
 | Graphics card | State | |
 | --- | --- | --- |
-| NVIDIA (CUDA) | Not tried yet | 24 GB of graphics memory. |
-| AMD (ROCm) | Does not run | Written for NVIDIA cards. |
-| Intel (XPU) | Does not run | Written for NVIDIA cards. |
-| Mac (MPS) | Does not run | Written for NVIDIA cards. |
-| No card | Does not run | Too large for the processor. |
-
-*Not tried yet*: it is made for that card, and nobody has written down a run there. OVS offers to test it after the install, and your agent can mend one that fails. Removing a model takes its files with it.
+| NVIDIA (CUDA) | Tried | 5.17 seconds from a first and a last picture, 1344x768, 30 steps, 793 s (2026-12-27, RTX 5090, Windows, driver 621.24). The time holds 26 seconds of loading; from words alone, with a spoken line, 666 seconds. Up to 28 GB of the card.<br>24 GB of graphics memory. |
+| AMD (ROCm) | Not with this connection | Written for NVIDIA cards. |
+| Intel (XPU) | Not with this connection | Written for NVIDIA cards. |
+| Mac (MPS) | Not with this connection | Written for NVIDIA cards. |
+| No card | Not with this connection | Too large for the processor. |
 
 It has several parts, and OVS takes the largest size of each that your card holds. You or your agent can choose others.
 
@@ -29,16 +27,15 @@ It has several parts, and OVS takes the largest size of each that your card hold
 | --- | --- | --- | --- |
 | text_encoder | q4_k_m | 18.4 GB | 18.22 GB |
 | text_encoder | q2_k_m | 13.3 GB | 13.1 GB |
-| transformer | q8_0 | 32 GB | 21.44 GB |
 | transformer | q6_k | 27.2 GB | 16.59 GB |
 | transformer | q5_0 | 24.5 GB | 13.92 GB |
 | transformer | q4_k | 22 GB | 11.42 GB |
-| vae | fp32 | 5.2 GB | 10.42 GB |
-| audio_vae | fp32 | 0.61 GB | 0.61 GB |
+| vae | fp32 | 2.8 GB | 10.42 GB |
+| audio_vae | fp32 | 0.31 GB | 0.61 GB |
 
 ## Good to know
 
-MiniMax H3, the checkpoint for words and for first and last pictures (FL2VA). Output: 768p (the short edge; 9:16 is 768x1344), 24 fps, 32 kHz stereo sound made with the picture. The length goes to the nearest of 4.46, 5.17, 5.88, 6.58, 7.29, 8.0 ... 14.38 s. PICTURES: none = from words; first_frame = the video starts on it; last_frame = it ends on it; both = one continuous way from the first to the last (best as a single shot). They are cropped to the aspect, never stretched; aspect auto takes the picture's own shape. PROMPT: English, as H3's own guide says: a timeline of [Shot 1] ... with the style first (Live-action, cinematic / 2D animation, ...), who and what, the actions in order, the camera in words (The camera pushes in with small amplitude at slow speed), speech as (S1) says: <d>[English] line</d>. Put the sounds into 'sound' (1 to 4 sentences) and the music into 'music' (instruments, tempo; empty = none). OVS puts plain words into H3's layout and says where the pictures stand; a prompt already in the layout (integrated_multimodal_description / overall_soundscape / non_diegetic_music) stays as it is. For first and last pictures describe the way between them, not the two pictures again. There is no negative prompt and no guidance. SIZE: 30 steps, the makers' number. Fewer are faster and worse: ask the user first. Needs an NVIDIA card of 24 GB or more and 32 GB of RAM or more. Licence: MiniMax's community licence. It is free, also for paid work of companies under 20 million US dollars a year that show the name; in the EU, the UK, South Korea and the USA it asks for MiniMax's own permission first (their form: https://platform.minimax.io/h3-license). Prompt guide: https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md . Model card: https://huggingface.co/MiniMaxAI/MiniMax-H3 . Smaller weights: https://huggingface.co/unsloth/MiniMax-H3-GGUF .
+MiniMax H3, the checkpoint for words and for first and last pictures (FL2VA). Output: 768p (the short edge; 9:16 is 768x1344), 24 fps, 32 kHz stereo sound made with the picture. The length goes to the nearest of 4.46, 5.17, 5.88, 6.58, 7.29, 8.0 ... 14.38 s. PICTURES: none = from words; first_frame = the video starts on it; last_frame = it ends on it; both = one continuous way from the first to the last (best as a single shot). They are cropped to the aspect, never stretched; aspect auto takes the picture's own shape. PROMPT: English, as H3's own guide says: a timeline of [Shot 1] ... with the style first (Live-action, cinematic / 2D animation, ...), who and what, the actions in order, the camera in words (The camera pushes in with small amplitude at slow speed), speech as (S1) says: <d>[English] line</d>. Put the sounds into 'sound' (1 to 4 sentences) and the music into 'music' (instruments, tempo; empty = none). OVS puts plain words into H3's layout and says where the pictures stand; a prompt already in the layout (integrated_multimodal_description / overall_soundscape / non_diegetic_music) stays as it is. For first and last pictures describe the way between them, not the two pictures again. There is no negative prompt and no guidance. SIZE: 30 steps, the makers' number. Fewer are faster and worse: ask the user first. Needs an NVIDIA card of 24 GB or more and 48 GB of RAM or more (with 32 GB: "RAM for waiting models" set to More in the settings). Licence: MiniMax's community licence. It is free, also for paid work of companies under 20 million US dollars a year that show the name "MiniMax H3"; in the EU, the UK, South Korea and the USA it asks for MiniMax's own permission first (their form: https://platform.minimax.io/h3-license). Prompt guide: https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md . Model card: https://huggingface.co/MiniMaxAI/MiniMax-H3 . Smaller weights: https://huggingface.co/unsloth/MiniMax-H3-GGUF .
 
 ## What is downloaded
 
@@ -47,7 +44,6 @@ MiniMax H3, the checkpoint for words and for first and last pictures (FL2VA). Ou
   - [unsloth/MiniMax-H3-GGUF](https://huggingface.co/unsloth/MiniMax-H3-GGUF/tree/babc040eff0084465460ead58fdb8ec44296f8dd) at `babc040eff00`: qwen3vl_32b_minimax_h3-Q4_K_M.gguf
   - [unsloth/MiniMax-H3-GGUF](https://huggingface.co/unsloth/MiniMax-H3-GGUF/tree/babc040eff0084465460ead58fdb8ec44296f8dd) at `babc040eff00`: qwen3vl_32b_minimax_h3-Q2_K_M.gguf
 - For the part transformer, one of:
-  - [unsloth/MiniMax-H3-GGUF](https://huggingface.co/unsloth/MiniMax-H3-GGUF/tree/babc040eff0084465460ead58fdb8ec44296f8dd) at `babc040eff00`: minimax_h3_fl2va_pruned-Q8_0.gguf
   - [unsloth/MiniMax-H3-GGUF](https://huggingface.co/unsloth/MiniMax-H3-GGUF/tree/babc040eff0084465460ead58fdb8ec44296f8dd) at `babc040eff00`: minimax_h3_fl2va_pruned-Q6_K.gguf
   - [unsloth/MiniMax-H3-GGUF](https://huggingface.co/unsloth/MiniMax-H3-GGUF/tree/babc040eff0084465460ead58fdb8ec44296f8dd) at `babc040eff00`: minimax_h3_fl2va_pruned-Q5_0.gguf
   - [unsloth/MiniMax-H3-GGUF](https://huggingface.co/unsloth/MiniMax-H3-GGUF/tree/babc040eff0084465460ead58fdb8ec44296f8dd) at `babc040eff00`: minimax_h3_fl2va_pruned-Q4_K.gguf
