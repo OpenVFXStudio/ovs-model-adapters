@@ -27,7 +27,8 @@ the people who made it, on Hugging Face or GitHub.
 | [Smooth slow motion](jobs/smooth-slow-motion.md) | 1 | RIFE 4.26 |
 | [Depth and pose](jobs/depth-and-pose.md) | 3 | Depth Anything V2 (small), DWPose (body, hands and face), ViTPose (body pose) |
 | [Captions](jobs/captions.md) | 2 | Cohere Transcribe 2, Whisper large-v3 turbo |
-| [Pictures](jobs/pictures.md) | 1 | Z-Image Turbo |
+| [Pictures](jobs/pictures.md) | 2 | MiniMax H3-Image, Z-Image Turbo |
+| [Video](jobs/video.md) | 1 | MiniMax H3 |
 | [Speech](jobs/speech.md) | 2 | Fish Audio Drama 3, VoxCPM2 |
 | [Music](jobs/music.md) | 1 | ACE Music v1 Flash |
 | [Sound effects](jobs/sound-effects.md) | 1 | MOSS-SoundEffect v2 |

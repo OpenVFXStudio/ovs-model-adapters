@@ -7,4 +7,5 @@
 
 | Model | NVIDIA | AMD | Intel | Mac | No card | Licence |
 | --- | :-: | :-: | :-: | :-: | :-: | --- |
-| [Z-Image Turbo](../models/z-image-turbo/README.md)<br><sub>Images in a few seconds, with readable lettering. OVS has the adapter; the model is downloaded.</sub> | ✓ | – | – | ✓ | – | Apache-2.0 |
+| [MiniMax H3-Image](../models/minimax-h3-image/README.md)<br><sub>Pictures from words, and one to three pictures changed as you say: restored, coloured, turned to night, put together.</sub> | ○ | – | – | – | – | MiniMax H3-Image Community License (not for commercial use) |
+| [Z-Image Turbo](../models/z-image-turbo/README.md)<br><sub>Images in a few seconds, with readable lettering.</sub> | ✓ | – | – | ✓ | – | Apache-2.0 |

@@ -1,0 +1,189 @@
+{
+  "id": "minimax-h3",
+  "name": "MiniMax H3",
+  "packages": [
+    {
+      "name": "gguf",
+      "licence": "MIT"
+    }
+  ],
+  "rules": 5,
+  "parts": {
+    "text_encoder": {
+      "role": "encoder",
+      "precision": "bf16",
+      "variants": [
+        {
+          "id": "q4_k_m",
+          "precision": "q4",
+          "format": "gguf",
+          "file": "qwen3vl_32b_minimax_h3-Q4_K_M.gguf",
+          "files": {
+            "repo": "unsloth/MiniMax-H3-GGUF",
+            "revision": "babc040eff0084465460ead58fdb8ec44296f8dd",
+            "allow": [
+              "qwen3vl_32b_minimax_h3-Q4_K_M.gguf"
+            ],
+            "sha256": {
+              "qwen3vl_32b_minimax_h3-Q4_K_M.gguf": "11e6efe70a57ce7f4838c47bdbd1a1c4b8ce10e2b7747f1b065990b70f4b05fc"
+            }
+          },
+          "vramGb": 18.4,
+          "diskGb": 18.22
+        },
+        {
+          "id": "q2_k_m",
+          "precision": "q4",
+          "format": "gguf",
+          "file": "qwen3vl_32b_minimax_h3-Q2_K_M.gguf",
+          "files": {
+            "repo": "unsloth/MiniMax-H3-GGUF",
+            "revision": "babc040eff0084465460ead58fdb8ec44296f8dd",
+            "allow": [
+              "qwen3vl_32b_minimax_h3-Q2_K_M.gguf"
+            ],
+            "sha256": {
+              "qwen3vl_32b_minimax_h3-Q2_K_M.gguf": "a8ccadccd57ef34c838ffb8a7da8368bb554721b2760274a1d3b0df63960b997"
+            }
+          },
+          "vramGb": 13.3,
+          "diskGb": 13.1
+        }
+      ]
+    },
+    "transformer": {
+      "role": "denoiser",
+      "precision": "bf16",
+      "variants": [
+        {
+          "id": "q8_0",
+          "precision": "q8",
+          "format": "gguf",
+          "file": "minimax_h3_fl2va_pruned-Q8_0.gguf",
+          "files": {
+            "repo": "unsloth/MiniMax-H3-GGUF",
+            "revision": "babc040eff0084465460ead58fdb8ec44296f8dd",
+            "allow": [
+              "minimax_h3_fl2va_pruned-Q8_0.gguf"
+            ],
+            "sha256": {
+              "minimax_h3_fl2va_pruned-Q8_0.gguf": "1c77759fd30e4b41dd4fb341d684518177f544428c6186fd9f5fd96f8ebf55d4"
+            }
+          },
+          "vramGb": 32,
+          "diskGb": 21.44
+        },
+        {
+          "id": "q6_k",
+          "precision": "q6",
+          "format": "gguf",
+          "file": "minimax_h3_fl2va_pruned-Q6_K.gguf",
+          "files": {
+            "repo": "unsloth/MiniMax-H3-GGUF",
+            "revision": "babc040eff0084465460ead58fdb8ec44296f8dd",
+            "allow": [
+              "minimax_h3_fl2va_pruned-Q6_K.gguf"
+            ],
+            "sha256": {
+              "minimax_h3_fl2va_pruned-Q6_K.gguf": "cf9453a5654833fbf4e432d71ae53ad2f58ff8f735aa64d4770f1e182c0a5868"
+            }
+          },
+          "vramGb": 27.2,
+          "diskGb": 16.59
+        },
+        {
+          "id": "q5_0",
+          "precision": "q5",
+          "format": "gguf",
+          "file": "minimax_h3_fl2va_pruned-Q5_0.gguf",
+          "files": {
+            "repo": "unsloth/MiniMax-H3-GGUF",
+            "revision": "babc040eff0084465460ead58fdb8ec44296f8dd",
+            "allow": [
+              "minimax_h3_fl2va_pruned-Q5_0.gguf"
+            ],
+            "sha256": {
+              "minimax_h3_fl2va_pruned-Q5_0.gguf": "e7e7d16af6fe7cbb832441ce8b517155fa32c7ba03d8d1aab086ea64e82104dc"
+            }
+          },
+          "vramGb": 24.5,
+          "diskGb": 13.92
+        },
+        {
+          "id": "q4_k",
+          "precision": "q4",
+          "format": "gguf",
+          "file": "minimax_h3_fl2va_pruned-Q4_K.gguf",
+          "files": {
+            "repo": "unsloth/MiniMax-H3-GGUF",
+            "revision": "babc040eff0084465460ead58fdb8ec44296f8dd",
+            "allow": [
+              "minimax_h3_fl2va_pruned-Q4_K.gguf"
+            ],
+            "sha256": {
+              "minimax_h3_fl2va_pruned-Q4_K.gguf": "dd948e08ad0ba3c71bd42f368e283dd82e790f5122a63b276e22a3e0283d0c10"
+            }
+          },
+          "vramGb": 22,
+          "diskGb": 11.42
+        }
+      ]
+    },
+    "vae": {
+      "role": "encoder",
+      "precision": "fp32",
+      "variants": [
+        {
+          "id": "fp32",
+          "precision": "bf16",
+          "format": "diffusers",
+          "files": {
+            "repo": "MiniMaxAI/MiniMax-H3",
+            "revision": "12253298adb81e36757eabebb81d2ba1c0cc70cc",
+            "allow": [
+              "vae/config.json",
+              "vae/diffusion_pytorch_model-00001-of-00003.safetensors",
+              "vae/diffusion_pytorch_model-00002-of-00003.safetensors",
+              "vae/diffusion_pytorch_model-00003-of-00003.safetensors",
+              "vae/diffusion_pytorch_model.safetensors.index.json"
+            ],
+            "sha256": {
+              "vae/config.json": "78f67deec3d63aae807f2bfe7154bc1e26f6372cb20b63265fcbae1b62bb5745",
+              "vae/diffusion_pytorch_model-00001-of-00003.safetensors": "72f4c6be84ac0674f27398cde991dd9d719762f3952c4921aa66b2ce542f6374",
+              "vae/diffusion_pytorch_model-00002-of-00003.safetensors": "2e05e8bc23fa4071043e17fd242be8acd0685e781a43987432b2eae925be4198",
+              "vae/diffusion_pytorch_model-00003-of-00003.safetensors": "c05d6ac4b1a33de372799d708531da6320f6a3ce6d1ce6d895e770988e004a39",
+              "vae/diffusion_pytorch_model.safetensors.index.json": "15f6d44553c3c616b0dc999920aa784f92ecee7e4201f1f99ac405cfbf3061ca"
+            }
+          },
+          "vramGb": 5.2,
+          "diskGb": 10.42
+        }
+      ]
+    },
+    "audio_vae": {
+      "role": "encoder",
+      "precision": "fp32",
+      "variants": [
+        {
+          "id": "fp32",
+          "precision": "bf16",
+          "format": "diffusers",
+          "files": {
+            "repo": "MiniMaxAI/MiniMax-H3",
+            "revision": "12253298adb81e36757eabebb81d2ba1c0cc70cc",
+            "allow": [
+              "audio_vae/config.json",
+              "audio_vae/diffusion_pytorch_model.safetensors"
+            ],
+            "sha256": {
+              "audio_vae/config.json": "9a3c645ff892b376c6f5f4c8685964cd75474731af594ff058492a0000caabb6",
+              "audio_vae/diffusion_pytorch_model.safetensors": "52c59e67ba8de5477c81bfbced0327aabf500f1bfdeefd5ee754529241cb26cb"
+            }
+          },
+          "vramGb": 0.61,
+          "diskGb": 0.61
+        }
+      ]
+    }
+  }
+}

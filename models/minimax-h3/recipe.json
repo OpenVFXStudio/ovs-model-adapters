@@ -1,0 +1,169 @@
+{
+  "id": "minimax-h3",
+  "name": "MiniMax H3",
+  "kind": "video",
+  "capabilities": [
+    "text-to-video",
+    "image-to-video"
+  ],
+  "summary": "Video with its own sound, 4.5 to 14 seconds: from words, from a first picture, or on the way from a first picture to a last one.",
+  "summaryKo": "소리까지 있는 4.5~14초 영상을 만들어요. 글로만, 첫 그림으로, 또는 첫 그림에서 마지막 그림까지 이어서 만들 수 있어요.",
+  "guide": "MiniMax H3, the checkpoint for words and for first and last pictures (FL2VA). Output: 768p (the short edge; 9:16 is 768x1344), 24 fps, 32 kHz stereo sound made with the picture. The length goes to the nearest of 4.46, 5.17, 5.88, 6.58, 7.29, 8.0 ... 14.38 s.\nPICTURES: none = from words; first_frame = the video starts on it; last_frame = it ends on it; both = one continuous way from the first to the last (best as a single shot). They are cropped to the aspect, never stretched; aspect auto takes the picture's own shape.\nPROMPT: English, as H3's own guide says: a timeline of [Shot 1] ... with the style first (Live-action, cinematic / 2D animation, ...), who and what, the actions in order, the camera in words (The camera pushes in with small amplitude at slow speed), speech as (S1) says: <d>[English] line</d>. Put the sounds into 'sound' (1 to 4 sentences) and the music into 'music' (instruments, tempo; empty = none). OVS puts plain words into H3's layout and says where the pictures stand; a prompt already in the layout (integrated_multimodal_description / overall_soundscape / non_diegetic_music) stays as it is. For first and last pictures describe the way between them, not the two pictures again. There is no negative prompt and no guidance.\nSIZE: 30 steps, the makers' number. Fewer are faster and worse: ask the user first. Needs an NVIDIA card of 24 GB or more and 32 GB of RAM or more.\nLicence: MiniMax's community licence. It is free, also for paid work of companies under 20 million US dollars a year that show the name; in the EU, the UK, South Korea and the USA it asks for MiniMax's own permission first (their form: https://platform.minimax.io/h3-license).\nPrompt guide: https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md . Model card: https://huggingface.co/MiniMaxAI/MiniMax-H3 . Smaller weights: https://huggingface.co/unsloth/MiniMax-H3-GGUF .",
+  "license": "MiniMax H3 Community License",
+  "vramGb": 24,
+  "diskGb": 46,
+  "files": [
+    {
+      "repo": "MiniMaxAI/MiniMax-H3",
+      "revision": "12253298adb81e36757eabebb81d2ba1c0cc70cc",
+      "allow": [
+        "audio_scheduler/scheduler_config.json",
+        "processor/chat_template.json",
+        "processor/merges.txt",
+        "processor/preprocessor_config.json",
+        "processor/tokenizer.json",
+        "processor/tokenizer_config.json",
+        "processor/video_preprocessor_config.json",
+        "processor/vocab.json",
+        "scheduler/scheduler_config.json",
+        "tokenizer/merges.txt",
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json",
+        "tokenizer/vocab.json"
+      ],
+      "sha256": {
+        "audio_scheduler/scheduler_config.json": "804780f7133477067bd6bbfbc02dc8b3cf9feeb400f97c08f5b1d5f6cbab3840",
+        "processor/chat_template.json": "5c72a170d2a4a1a3bc5adad2e689ae28138a9700e5b8c96c0266331e86c0acce",
+        "processor/merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "processor/preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "processor/tokenizer.json": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+        "processor/tokenizer_config.json": "a07e942ac874baa13758de8d1fbdb186683cc03416b5589e1b6671c6b3057c68",
+        "processor/video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+        "processor/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "scheduler/scheduler_config.json": "8fa6c3aa70dc9e691e1a6df899fd1b6f75f70481a27cee6e18a303817075c304",
+        "tokenizer/merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "tokenizer/tokenizer.json": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+        "tokenizer/tokenizer_config.json": "a07e942ac874baa13758de8d1fbdb186683cc03416b5589e1b6671c6b3057c68",
+        "tokenizer/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "prompt",
+      "type": "text",
+      "label": "Prompt",
+      "required": true,
+      "hint": "What happens, shot by shot, with camera and light. English."
+    },
+    {
+      "id": "first_frame",
+      "type": "asset",
+      "label": "First picture",
+      "required": false,
+      "accepts": [
+        "image"
+      ]
+    },
+    {
+      "id": "last_frame",
+      "type": "asset",
+      "label": "Last picture",
+      "required": false,
+      "accepts": [
+        "image"
+      ]
+    },
+    {
+      "id": "seconds",
+      "type": "number",
+      "label": "Length (seconds)",
+      "required": false,
+      "default": 5,
+      "min": 4,
+      "max": 14.4
+    },
+    {
+      "id": "aspect",
+      "type": "choice",
+      "label": "Aspect",
+      "required": false,
+      "options": [
+        "auto",
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4",
+        "21:9"
+      ],
+      "default": "auto",
+      "hint": "auto: the picture's own shape, or 16:9 from words"
+    },
+    {
+      "id": "sound",
+      "type": "text",
+      "label": "Sounds",
+      "required": false,
+      "hint": "What is heard, 1 to 4 sentences."
+    },
+    {
+      "id": "music",
+      "type": "text",
+      "label": "Music",
+      "required": false,
+      "hint": "Instruments and tempo. Empty: no music."
+    },
+    {
+      "id": "steps",
+      "type": "integer",
+      "label": "Steps",
+      "required": false,
+      "default": 30,
+      "min": 4,
+      "max": 50,
+      "hint": "30 is the makers' number. Fewer are faster and worse."
+    },
+    {
+      "id": "seed",
+      "type": "integer",
+      "label": "Seed",
+      "required": false,
+      "min": 0,
+      "max": 2147483647
+    }
+  ],
+  "output": "video",
+  "commercial": false,
+  "reviewed": true,
+  "platforms": {},
+  "python": {
+    "torch": true,
+    "packages": [
+      "gguf"
+    ]
+  },
+  "family": "minimax-h3",
+  "needsOvs": "0.2.2",
+  "builds": {
+    "cuda": {
+      "state": "not-tried"
+    },
+    "rocm": {
+      "state": "does-not-run",
+      "why": "Written for NVIDIA cards."
+    },
+    "xpu": {
+      "state": "does-not-run",
+      "why": "Written for NVIDIA cards."
+    },
+    "mps": {
+      "state": "does-not-run",
+      "why": "Written for NVIDIA cards."
+    },
+    "cpu": {
+      "state": "does-not-run",
+      "why": "Too large for the processor."
+    }
+  }
+}

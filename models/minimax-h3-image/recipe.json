@@ -1,0 +1,159 @@
+{
+  "id": "minimax-h3-image",
+  "name": "MiniMax H3-Image",
+  "kind": "image",
+  "capabilities": [
+    "text-to-image",
+    "image-edit",
+    "image-to-image"
+  ],
+  "summary": "Pictures from words, and one to three pictures changed as you say: restored, coloured, turned to night, put together.",
+  "summaryKo": "글로 그림을 만들고, 그림 한 장에서 세 장까지 말한 대로 고쳐요. 복원하고, 색을 입히고, 밤으로 바꾸고, 하나로 합쳐요.",
+  "guide": "MiniMax H3-Image makes and changes pictures with one model, in the 6 steps it was made for (that is its full quality; no negative prompt, no guidance).\nPROMPT: English, the whole picture in detail (who and what, the place, light, camera, style); a few words work and give less. To change pictures, give them and write what to do, naming them <Picture 1>, <Picture 2> ... in their order, what changes and what stays ('Turn <Picture 1> into the same scene at night: keep the cabin, the lake and the camera exactly; stars, warm light in the windows').\nSIZE: auto = the first picture's shape when one is given, else 16:9. 4 megapixels, or 16, its best and slower. Needs an NVIDIA card of 24 GB, or 20 GB with the smallest version, and 32 GB of RAM or more.\nGoes well with MiniMax H3: make the first and the last picture here, the video there.\nLicence: MiniMax's community licence. It is free, also for paid work of companies under 20 million US dollars a year that show the name; in the EU, the UK, South Korea and the USA it asks for MiniMax's own permission first (their form: https://platform.minimax.io/h3-license).\nModel card: https://huggingface.co/MiniMaxAI/MiniMax-H3-Image . Smaller weights: https://huggingface.co/unsloth/MiniMax-H3-Image-GGUF .",
+  "license": "MiniMax H3-Image Community License",
+  "vramGb": 20,
+  "diskGb": 37,
+  "files": [
+    {
+      "repo": "MiniMaxAI/MiniMax-H3-Image",
+      "revision": "8ced60068623def5b74b4d10558117cb61d6482d",
+      "allow": [
+        "processor/chat_template.json",
+        "processor/merges.txt",
+        "processor/preprocessor_config.json",
+        "processor/tokenizer.json",
+        "processor/tokenizer_config.json",
+        "processor/video_preprocessor_config.json",
+        "processor/vocab.json",
+        "scheduler/scheduler_config.json",
+        "tokenizer/merges.txt",
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json",
+        "tokenizer/vocab.json"
+      ],
+      "sha256": {
+        "processor/chat_template.json": "5c72a170d2a4a1a3bc5adad2e689ae28138a9700e5b8c96c0266331e86c0acce",
+        "processor/merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "processor/preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "processor/tokenizer.json": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+        "processor/tokenizer_config.json": "a07e942ac874baa13758de8d1fbdb186683cc03416b5589e1b6671c6b3057c68",
+        "processor/video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+        "processor/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "scheduler/scheduler_config.json": "ce1792ea34cef021fec782abf9f45125f6bf0438f7c424e567ce28b246ad0a08",
+        "tokenizer/merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "tokenizer/tokenizer.json": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+        "tokenizer/tokenizer_config.json": "a07e942ac874baa13758de8d1fbdb186683cc03416b5589e1b6671c6b3057c68",
+        "tokenizer/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "prompt",
+      "type": "text",
+      "label": "Prompt",
+      "required": true,
+      "hint": "The whole picture in detail, or what to change, naming <Picture 1>, <Picture 2>. English."
+    },
+    {
+      "id": "image",
+      "type": "asset",
+      "label": "Picture 1",
+      "required": false,
+      "accepts": [
+        "image"
+      ],
+      "hint": "To change. Leave empty to make a new one."
+    },
+    {
+      "id": "image2",
+      "type": "asset",
+      "label": "Picture 2",
+      "required": false,
+      "accepts": [
+        "image"
+      ]
+    },
+    {
+      "id": "image3",
+      "type": "asset",
+      "label": "Picture 3",
+      "required": false,
+      "accepts": [
+        "image"
+      ]
+    },
+    {
+      "id": "aspect",
+      "type": "choice",
+      "label": "Aspect",
+      "required": false,
+      "options": [
+        "auto",
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4",
+        "3:2",
+        "2:3",
+        "21:9"
+      ],
+      "default": "auto",
+      "hint": "auto: the first picture's own shape, or 16:9 from words"
+    },
+    {
+      "id": "megapixels",
+      "type": "choice",
+      "label": "Size (megapixels)",
+      "required": false,
+      "options": [
+        "4",
+        "16"
+      ],
+      "default": "4",
+      "hint": "16 is its best and slower"
+    },
+    {
+      "id": "seed",
+      "type": "integer",
+      "label": "Seed",
+      "required": false,
+      "min": 0,
+      "max": 2147483647
+    }
+  ],
+  "output": "image",
+  "commercial": false,
+  "reviewed": true,
+  "platforms": {},
+  "python": {
+    "torch": true,
+    "packages": [
+      "gguf"
+    ]
+  },
+  "family": "minimax-h3-image",
+  "needsOvs": "0.2.2",
+  "builds": {
+    "cuda": {
+      "state": "not-tried"
+    },
+    "rocm": {
+      "state": "does-not-run",
+      "why": "Written for NVIDIA cards."
+    },
+    "xpu": {
+      "state": "does-not-run",
+      "why": "Written for NVIDIA cards."
+    },
+    "mps": {
+      "state": "does-not-run",
+      "why": "Written for NVIDIA cards."
+    },
+    "cpu": {
+      "state": "does-not-run",
+      "why": "Too large for the processor."
+    }
+  }
+}
