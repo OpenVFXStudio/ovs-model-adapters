@@ -120,7 +120,20 @@
       "limits": "Slow without a card. Not measured yet."
     },
     "mps": {
-      "state": "not-tried"
+      "state": "tried",
+      "tried": [
+        {
+          "date": "2026-12-27",
+          "system": "macos",
+          "card": "Apple M1 Pro",
+          "driver": "macOS 27.3",
+          "work": "6.7 seconds of speech from a voice described in words",
+          "seconds": 36.6,
+          "note": "The time holds 12 seconds of loading; a second run took 35.0 seconds. At most 14 GB of memory."
+        }
+      ],
+      "limits": "Takes about 14 GB of memory on a Mac. Tried with 32 GB.",
+      "vramGb": 14
     },
     "rocm": {
       "state": "does-not-run",

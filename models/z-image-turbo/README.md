@@ -18,10 +18,8 @@ OVS has the adapter already; the model is downloaded when you install it. In Ope
 | NVIDIA (CUDA) | Tried | A picture from words (2026-12-07, RTX 5090, Windows). The driver and the time were not written down.<br>20 GB of graphics memory. |
 | AMD (ROCm) | Does not run | It needs an NVIDIA card. |
 | Intel (XPU) | Does not run | It needs an NVIDIA card. |
-| Mac (MPS) | Not tried yet | 20 GB of memory. |
+| Mac (MPS) | Tried | One picture of 1024×1024 with lettering, quality Balanced (transformer Q8, text encoder bf16), 298 s (2026-12-27, Apple M1 Pro, macOS, driver macOS 27.3). The time holds 18 seconds of loading; a second run took 298 seconds. At most 25 GB of memory.<br>Slow: about 30 seconds a step on an M1 Pro, nine steps a picture. Takes about 25 GB of memory on a Mac; a Mac with less than 32 GB was not tried.<br>20 GB of memory. |
 | No card | Does not run | It needs a graphics card. |
-
-*Not tried yet*: it is made for that card, and nobody has written down a run there. OVS says so and asks before it installs. Removing a model takes its files with it.
 
 ## Good to know
 
@@ -31,4 +29,4 @@ Prompt: one long, detailed description in natural sentences (subject, setting, l
 
 - [Tongyi-MAI/Z-Image-Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo/tree/f332072aa78be7aecdf3ee76d5c247082da564a6) at `f332072aa78b`: model_index.json, scheduler/*, tokenizer/*, transformer/config.json
 
-Each file's SHA-256 is in [recipe.json](recipe.json). Needs Open VFX Studio 0.2.0 or newer.
+Each file's SHA-256 is in [recipe.json](recipe.json). Needs Open VFX Studio 0.2.1 or newer.

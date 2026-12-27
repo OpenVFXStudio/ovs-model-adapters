@@ -21,7 +21,7 @@ In Open VFX Studio, open the model library, pick it and press **Install**. Or gi
 | Mac (MPS) | Tried | Something followed through 3 s of 1280 x 720 film, with SAM 2.1, in OVS, 58 s (2026-12-24, Apple M1 Pro with 32 GB, macOS). Middle distance 0.3 px, 95 % within 0.8 px (of 1920 across). Works in 9 GB of memory, not in 8. Nothing passed in front of it, so covered places were not tried.<br>9 GB of memory. |
 | No card | Not tried yet | Slow: for short pieces. Works at 512 pixels on the longer side instead of 768.<br>6 GB of memory. |
 
-*Not tried yet*: it is made for that card, and nobody has written down a run there. OVS says so and asks before it installs. Removing a model takes its files with it.
+*Not tried yet*: it is made for that card, and nobody has written down a run there. OVS offers to test it after the install, and your agent can mend one that fails. Removing a model takes its files with it.
 
 ## Good to know
 

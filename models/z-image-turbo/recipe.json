@@ -67,7 +67,7 @@
   ],
   "output": "image",
   "shipped": true,
-  "needsOvs": "0.2.0",
+  "needsOvs": "0.2.1",
   "builds": {
     "cuda": {
       "state": "tried",
@@ -90,7 +90,19 @@
       "why": "It needs an NVIDIA card."
     },
     "mps": {
-      "state": "not-tried"
+      "state": "tried",
+      "tried": [
+        {
+          "date": "2026-12-27",
+          "system": "macos",
+          "card": "Apple M1 Pro",
+          "driver": "macOS 27.3",
+          "work": "One picture of 1024×1024 with lettering, quality Balanced (transformer Q8, text encoder bf16)",
+          "seconds": 298,
+          "note": "The time holds 18 seconds of loading; a second run took 298 seconds. At most 25 GB of memory."
+        }
+      ],
+      "limits": "Slow: about 30 seconds a step on an M1 Pro, nine steps a picture. Takes about 25 GB of memory on a Mac; a Mac with less than 32 GB was not tried."
     },
     "cpu": {
       "state": "does-not-run",

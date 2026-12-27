@@ -21,7 +21,7 @@ In Open VFX Studio, open the model library, pick it and press **Install**. Or gi
 | Mac (MPS) | Tried | 13.9 s of speech with a steady fan and hum, 69 s (2026-12-24, Apple M1 Pro with 32 GB, macOS). On the processor. 15.6 dB near to the clean speech, from 3.8. 4 GB of memory. The time holds starting Python and the model. Measured only; the voice was a computer's.<br>Runs on the processor, not on Apple's graphics: about five times as long as the sound itself. Judged by measuring only, nobody has listened yet.<br>4 GB of memory. |
 | No card | Not tried yet | Slow: several times as long as the sound itself. Not measured yet.<br>4 GB of memory. |
 
-*Not tried yet*: it is made for that card, and nobody has written down a run there. OVS says so and asks before it installs. Removing a model takes its files with it.
+*Not tried yet*: it is made for that card, and nobody has written down a run there. OVS offers to test it after the install, and your agent can mend one that fails. Removing a model takes its files with it.
 
 ## Good to know
 
