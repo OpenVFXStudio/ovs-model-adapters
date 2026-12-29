@@ -172,6 +172,15 @@
           "work": "20 seconds of instrumental music",
           "seconds": 34.8,
           "note": "The time holds 6 seconds of loading. A song with lyrics of about 20 seconds took 38.3 seconds. At most 12.6 GB of the card."
+        },
+        {
+          "date": "2026-12-30",
+          "system": "windows",
+          "card": "RTX 5090",
+          "driver": "621.24",
+          "work": "3 minutes 35 seconds of instrumental music",
+          "seconds": 73,
+          "note": "The time holds some 6 seconds of loading; a song with lyrics of 60 seconds took 30 seconds. At most 13.2 GB of the card."
         }
       ],
       "limits": "Made for cards with 16 GB or more. On a smaller card it is much slower or stops."

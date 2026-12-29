@@ -15,7 +15,7 @@ In Open VFX Studio, open the model library, pick it and press **Install**. Or gi
 
 | Graphics card | State | |
 | --- | --- | --- |
-| NVIDIA (CUDA) | Tried | 20 seconds of instrumental music, 34.8 s (2026-12-27, RTX 5090, Windows, driver 621.24). The time holds 6 seconds of loading. A song with lyrics of about 20 seconds took 38.3 seconds. At most 12.6 GB of the card.<br>Made for cards with 16 GB or more. On a smaller card it is much slower or stops.<br>14 GB of graphics memory. |
+| NVIDIA (CUDA) | Tried | 20 seconds of instrumental music, 34.8 s (2026-12-27, RTX 5090, Windows, driver 621.24). The time holds 6 seconds of loading. A song with lyrics of about 20 seconds took 38.3 seconds. At most 12.6 GB of the card.<br>3 minutes 35 seconds of instrumental music, 73 s (2026-12-30, RTX 5090, Windows, driver 621.24). The time holds some 6 seconds of loading; a song with lyrics of 60 seconds took 30 seconds. At most 13.2 GB of the card.<br>Made for cards with 16 GB or more. On a smaller card it is much slower or stops.<br>14 GB of graphics memory. |
 | AMD (ROCm) | Not with this connection | OVS has no PyTorch for this card yet. |
 | Intel (XPU) | Not with this connection | OVS has no PyTorch for this card yet. |
 | Mac (MPS) | Not with this connection | This adapter runs on NVIDIA cards only. |

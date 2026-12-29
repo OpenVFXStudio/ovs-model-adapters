@@ -10,7 +10,8 @@
 # Changed: taken from the package `acemusic` 0.3.3 (commit 9354d79f0c4bb25ceb14e4a96ebf69d5f9c74c3c), only what making a
 # whole song with PyTorch needs. Left out: vLLM, MLX, C++ and MUSA, torch.compile and Triton, the 4-bit encoders and the
 # low-memory modes, the draft model, LoRA, covers, several songs at once, pausing and streaming, the service. The language
-# of the lyrics, when the plan names none, is told by a few lines of our own instead of the package py3langid.
+# of the lyrics, when the plan names none, is told by a few lines of our own instead of the package py3langid. One token of
+# the language model runs as one captured job for the card (`CapturedStep`, ours).
 """ACE Music v1 Flash for OVS: a song or instrumental music from a description and, if wanted, lyrics.
 
 Model card: https://huggingface.co/ACE-Music/ACE-Music-V1-Flash. The weights have a licence of their own (ACE Music v1
@@ -46,6 +47,7 @@ from torch.nn.utils.parametrizations import weight_norm
 from torch.nn.utils.parametrize import remove_parametrizations
 from transformers import AutoTokenizer
 from transformers import Qwen3_5TextConfig
+from transformers.modeling_utils import ALL_ATTENTION_FUNCTIONS
 from transformers.models.qwen3_5 import modeling_qwen3_5 as qwen
 from typing import Any
 from typing import Optional
@@ -2554,8 +2556,9 @@ class Boundary(nn.Module):
             loop.write = (hidden_states @ loop.projection.T) * loop.scale
             length = hidden_states.shape[1]
             # The first token of this call. The model hands every layer the text positions.
-            start = int(position_ids[0, 0]) if position_ids is not None else 0
-            state = loop.initial_state[start : start + length].to(hidden_states.dtype)
+            # (OVS: looked up on the card, so that a captured step can read it.)
+            state = loop.initial_state[:length] if position_ids is None else loop.initial_state[position_ids[0]]
+            state = state.to(hidden_states.dtype)
         else:
             if loop.write is None:
                 raise RuntimeError("the second core visit ran without the first one in the same forward")
@@ -2790,6 +2793,7 @@ class AceMusicFlashTransformersLM(LMStages):
         )
         self.cache_keyword = cache_keyword(self.model.forward)
         self.masks = {}
+        self.step = None  # OVS: the captured step of one token
 
     def mask(self, stage):
         """Tokens the stage may emit, as a boolean row of forbidden ids.
@@ -2851,6 +2855,7 @@ class AceMusicFlashTransformersLM(LMStages):
                 remaining,
             )
             emit("cache", stage=stage, candidate=len(prefix), hit=None, enabled=False)
+            fast = self.captured(cache, len(prefix))
             for index in range(remaining):
                 if cancel is not None and cancel.exists():
                     raise Paused
@@ -2878,13 +2883,137 @@ class AceMusicFlashTransformersLM(LMStages):
                         emit("delta", stage=stage, ids=[token], text=text)
                         if token in self.cot_stops:
                             return "stop", token
-                if index + 1 < remaining:
+                if index + 1 < remaining and fast is not None:
+                    logits = fast(token)
+                elif index + 1 < remaining:
                     step = torch.tensor([[token]], dtype=torch.long, device=self.device)
                     logits = self.model(input_ids=step, **cached).logits[0, -1].float()
         return "length", None
 
+    def captured(self, cache, length):
+        """OVS: the step of one token as one job for the card (below), or None where that cannot be had."""
+        if self.device.type != "cuda" or self.step is False:
+            return None
+        try:
+            if self.step is None:
+                self.step = CapturedStep(self.model, self.config, self.context, self.cache_keyword)
+            self.step.begin(cache, length)
+            return self.step
+        except Exception as e:  # another version of a library: slower, but it makes music
+            log.info("the fast way cannot start ({}: {}); one token at a time instead", type(e).__name__, str(e)[:200])
+            self.step = False
+            torch.cuda.empty_cache()
+            return None
+
 
 # ==== the makers' code ends ====
+
+
+class StepCache:
+    """What the model remembers, in tensors that never move: a captured step reads and writes the same places each time."""
+
+    def __init__(self, cache, types, rows):
+        self.rows, self.layers = rows, []
+        for layer, kind in zip(cache.layers, types):
+            if kind == "linear_attention":
+                self.layers.append([layer.conv_states[0].clone(), layer.recurrent_states[0].clone()])
+            else:
+                k = layer.keys
+                self.layers.append([k.new_zeros(*k.shape[:2], rows, k.shape[3]) for _ in range(2)])
+        self.at = torch.zeros(1, dtype=torch.long, device=self.layers[0][0].device)  # where the next token goes
+        self.order = torch.arange(rows, device=self.at.device)
+
+    def fill(self, cache, length):
+        for (a, b), layer in zip(self.layers, cache.layers):
+            if getattr(layer, "conv_states", None):
+                a.copy_(layer.conv_states[0])
+                b.copy_(layer.recurrent_states[0])
+            else:
+                a[:, :, :length] = layer.keys
+                b[:, :, :length] = layer.values
+        self.at.fill_(length)
+
+    # What the layers ask of a cache of Transformers, for one more token.
+    def get_conv_state(self, layer, state_idx=0):
+        return self.layers[layer][0]
+
+    def get_recurrent_state(self, layer, state_idx=0):
+        return self.layers[layer][1]
+
+    def update_recurrent_state(self, state, layer, state_idx=0):
+        self.layers[layer][1].copy_(state)
+
+    def is_recording_past(self, layer):
+        return False
+
+    def increase_count(self, *_):
+        pass
+
+    def update(self, keys, values, layer, **_):
+        for whole, new in zip(self.layers[layer], (keys, values)):
+            whole.index_copy_(2, self.at, new)
+        return self.layers[layer]
+
+
+class CapturedStep:
+    """One token through the model as one captured CUDA graph.
+
+    A token runs 32 layer visits. PyTorch starts each of their many small jobs by itself, and the card waits for the
+    processor most of the time (26 tokens a second on an RTX 5090 at a quarter of its power). Captured once and replayed,
+    all of them start at once. The layers are Transformers' own, with their arithmetic; only the attention looks over all
+    places of the memory and leaves out those not written yet, since a captured step has one shape."""
+
+    def __init__(self, model, config, rows, keyword):
+        self.model, self.config, self.rows, self.keyword = model, config, rows, keyword
+        self.cache = self.graph = None
+
+    def attend(self, module, query, key, value, mask, scaling, dropout=0.0, **_):
+        kv, dim = key.shape[1], key.shape[3]
+        scores = torch.matmul(query[0].reshape(kv, -1, dim), key[0].transpose(1, 2)).float() * scaling
+        scores = scores.masked_fill(self.cache.order > self.cache.at, float("-inf"))
+        weights = torch.softmax(scores, dim=-1).to(value.dtype)
+        return torch.matmul(weights, value[0]).reshape(1, 1, -1, dim), None
+
+    def run(self):
+        body = self.model.model
+        hidden = body.embed_tokens(self.token)
+        places = self.cache.at.view(1, 1)
+        turn = body.rotary_emb(hidden, places[None].expand(3, 1, 1))
+        for layer in body.layers:
+            hidden = layer(
+                hidden, position_embeddings=turn, attention_mask=None, position_ids=places, **{self.keyword: self.cache}
+            )
+        self.cache.at.add_(1)
+        return body.norm(hidden)[0, -1]
+
+    def begin(self, cache, length):
+        if self.graph is None:
+            self.cache = StepCache(cache, self.config.layer_types, self.rows)
+            self.token = torch.zeros(1, 1, dtype=torch.long, device=self.cache.at.device)
+            had = self.config._attn_implementation
+            ALL_ATTENTION_FUNCTIONS.register("ovs_step", self.attend)
+            self.config._attn_implementation = "ovs_step"
+            try:
+                self.cache.fill(cache, length)
+                stream = torch.cuda.Stream()
+                torch.cuda.synchronize()
+                with torch.cuda.stream(stream):
+                    for _ in range(2):
+                        self.run()
+                    torch.cuda.synchronize()
+                    graph = torch.cuda.CUDAGraph()
+                    with torch.cuda.graph(graph, stream=stream):
+                        self.hidden = self.run()
+                torch.cuda.synchronize()
+                self.graph = graph
+            finally:
+                self.config._attn_implementation = had
+        self.cache.fill(cache, length)
+
+    def __call__(self, token):
+        self.token.fill_(token)
+        self.graph.replay()
+        return self.model.lm_head(self.hidden).float()
 
 
 def load(report):
